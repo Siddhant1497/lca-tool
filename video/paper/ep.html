@@ -82,7 +82,8 @@ function drawItem(g, t, it, sc, i) {
       const lt = t - T0, fr = L.anim.frameRate, tot = L.anim.totalFrames - 1;
       L.anim.goToAndStop(it.loop === false ? Math.min(tot, lt * fr) : (lt * fr) % tot, true);
       const sz = (it.size || 220) / 512, s = Math.min(1.08, sp(lt)) * sz, q = O ? eio(seg(t, O, O + .3)) : 0; if (q >= 1) break;
-      g.save(); g.globalAlpha *= seg(t, T0, T0 + .08) * (1 - q); g.translate(it.x ?? 860, it.y ?? 760); g.rotate(it.rot ?? 0); g.scale(s, s);
+      g.save(); g.globalAlpha *= seg(t, T0, T0 + .08) * (1 - q); const ly = it.y ?? 760, lx = (ly > 560 && ly < 1420) ? Math.min(it.x ?? 860, W - FB - 150 - (it.size || 220) * .45) : (it.x ?? 860);  // keep clear of the episode tabs
+      g.translate(lx, ly); g.rotate(it.rot ?? 0); g.scale(s, s);
       g.shadowColor = 'rgba(12,24,17,.35)'; g.shadowBlur = 30; g.shadowOffsetY = 14; g.drawImage(L.c, -256, -256); g.restore(); break; }
     case 'card': placed(g, t, T0, it.x, it.y, it.rot ?? (hash(i, sc.i) - .5) * .04, sh => {
       const w = it.w || 440, h = it.h || 300; paperShape(g, rectPath(-w / 2, -h / 2, w, h, 14), P.white, sh);
