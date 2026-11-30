@@ -1,0 +1,64 @@
+1
+00:00:00,789 --> 00:00:01,941
+Same building.
+
+2
+00:00:02,201 --> 00:00:03,267
+Same AC.
+
+3
+00:00:03,528 --> 00:00:06,835
+So why is your flat so much hotter than your neighbour's?
+
+4
+00:00:07,894 --> 00:00:09,111
+First, the sun.
+
+5
+00:00:09,371 --> 00:00:14,939
+West-facing flats take the harshest sun in the afternoon, right when the day is hottest.
+
+6
+00:00:15,788 --> 00:00:17,047
+Second, the glass.
+
+7
+00:00:17,307 --> 00:00:20,315
+Big, unshaded windows let the heat straight in.
+
+8
+00:00:20,576 --> 00:00:24,053
+Clear glass with no shade is the worst combination.
+
+9
+00:00:25,263 --> 00:00:26,478
+Third, the roof.
+
+10
+00:00:26,739 --> 00:00:31,966
+Top-floor flats sit under a slab that bakes all day and gives that heat back all night.
+
+11
+00:00:33,158 --> 00:00:34,438
+Fourth, the walls.
+
+12
+00:00:34,698 --> 00:00:40,094
+Thin walls with no insulation pass the outside heat straight into your living room.
+
+13
+00:00:41,052 --> 00:00:43,570
+The fixes are simpler than you think.
+
+14
+00:00:43,829 --> 00:00:51,018
+Shade the west windows from outside, add a white reflective roof coating, and run the ceiling fan before the AC.
+
+15
+00:00:52,104 --> 00:00:56,137
+Green buildings solve this on paper, before anyone moves in.
+
+16
+00:00:56,396 --> 00:00:59,618
+So before you buy, ask which way the flat faces.
+
