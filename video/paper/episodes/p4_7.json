@@ -13,7 +13,7 @@
  "voices": {},
  "narration": [
   "Two materials carry much of a building's embodied carbon: cement and steel.",
-  "Cement alone produces around 8 percent of global CO2, according to Chatham House. Most of that comes from making clinker, the heart of cement.",
+  "Cement alone produces around 7 to 8 percent of global CO2, according to Chatham House and the IEA. Most of that comes from making clinker, the heart of cement.",
   "So the fix starts with less clinker. Blended cements replace part of it with fly ash or slag, industrial by-products.",
   "A newer blend, limestone calcined clay cement, or LC3, can cut emissions by up to 40 percent compared with ordinary Portland cement.",
   "For steel, the route matters. Blast furnace steel emits about 2.3 tonnes of CO2 per tonne. Scrap melted in an electric arc furnace, about 0.7.",
@@ -25,6 +25,7 @@
   "seriesName": "THE CARBON YOU CAN'T SEE",
   "tabsAt": "Cement alone",
   "emph": [
+   "7",
    "8",
    "percent",
    "clinker",
@@ -75,17 +76,17 @@
      },
      {
       "type": "big",
-      "text": "~8%",
+      "text": "7–8%",
       "x": 90,
       "align": "left",
       "y": 800,
       "size": 210,
       "color": "sand",
-      "at": "around 8 percent"
+      "at": "7 to 8 percent"
      },
      {
       "type": "tag",
-      "text": "of global CO₂ · Chatham House",
+      "text": "of global CO₂ · Chatham House, IEA",
       "y": 890,
       "at": "Chatham House",
       "style": "plain",

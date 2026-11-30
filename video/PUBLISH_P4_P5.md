@@ -14,7 +14,7 @@ Add to every description that names a rating or credential: *LEED, IGBC, GRIHA, 
 | 4.4 | Why Your AC's Refrigerant Can Be Worse Than Its Electricity | (existing: SEO_PACK episode 4) | #refrigerant #AC #climate |
 | 4.5 | What Is an EPD? Environmental Product Declarations Explained | (existing: PUBLISH_WEEK1 Friday text) | #EPD #LCA #construction |
 | 4.6 | What Is a Life Cycle Assessment (LCA) for Buildings? | An LCA counts a building's environmental impact across its whole life, in EN 15978 stages A1–A3, A4–A5, B, C and D, following the four ISO 14040/14044 steps; LEED v4.1 rewards a 10% cut in three of six impact categories, one of them global warming. | #LCA #wholelifecarbon #EN15978 #LEED |
-| 4.7 | Low-Carbon Cement and Steel: What Actually Works | Cement is about 8% of global CO₂ (Chatham House), mostly from clinker; blended cements and LC3 (up to 40% lower, RMI) cut it. Steel: about 2.3 t CO₂/t by blast furnace vs 0.7 t for scrap EAF (worldsteel via IRENA). | #lowcarbon #cement #steel #embodiedcarbon |
+| 4.7 | Low-Carbon Cement and Steel: What Actually Works | Cement is about 7–8% of global CO₂ (Chatham House, IEA), mostly from clinker; blended cements and LC3 (up to 40% lower, RMI) cut it. Steel: about 2.3 t CO₂/t by blast furnace vs 0.7 t for scrap EAF (worldsteel via IRENA). | #lowcarbon #cement #steel #embodiedcarbon |
 
 Also link the long-form film *The Life of a Building* (A1 to D) from 4.6's description.
 

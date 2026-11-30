@@ -85,7 +85,7 @@ These are the checks behind each refined script in `projects/*/script.md`. Every
 - **Building life cycle stages (4.6)**: EN 15978: A1–A3 product, A4–A5 construction, B use, C end of life, D benefits beyond the system boundary (reported separately).
 - **Other impact categories (4.6)**: ozone depletion and acidification are among the standard LCIA categories (EN 15804 / TRACI / CML). No numbers.
 - **LEED v4.1 whole-building LCA (4.6)**: MR credit Building Life-Cycle Impact Reduction: at least 10% reduction vs baseline in three of six impact categories, one of which must be global warming potential (and no category more than 5% worse); 60-year service life (USGBC; One Click LCA help; CaGBC). The video says "can earn points", not a point count.
-- **Cement ≈ 8% of global CO₂; over half from clinker (4.7)**: Chatham House, *Making Concrete Change* (2018); Carbon Brief (2.8 Gt in 2015, ~8%). IRENA gives 6% of GHG on a broader basis.
+- **Cement ≈ 7–8% of global CO₂; over half from clinker (4.7; 4.1 shows ≈7%, consistent)**: Chatham House, *Making Concrete Change* (2018); Carbon Brief (2.8 Gt in 2015, ~8%). IRENA gives 6% of GHG on a broader basis.
 - **LC3 up to 40% lower CO₂ than OPC (4.7)**: RMI, *Unleashing the Potential of Limestone Calcined Clay Cement*; BIS IS 18189:2023 covers LC3 in India. Some sources give ~30%; the video says "up to 40 percent".
 - **Steel route intensity (4.7)**: BF-BOF ~2.3 t CO₂/t crude steel; scrap EAF ~0.7 t (World Steel Association data via IRENA, 2023). India's coal-DRI EAF is higher, so the video says "scrap melted in an electric arc furnace".
 - **Fly ash and slag as clinker substitutes (4.7)**: PPC (IS 1489) and PSC (IS 455). No numbers.
