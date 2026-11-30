@@ -9,8 +9,8 @@ Umbrella name on every video: **Green Building in 60 Seconds**. Each playlist ha
 | 1 | **Start Here: Sustainability, Simply** | Everyone, no background needed | What sustainability, climate change, carbon and green buildings are, and why they touch daily life | 8 (made) |
 | 2 | **Green Living at Home** | Families, renters, home buyers | Cooler rooms, lower bills, better air and water at home | 10 (made) |
 | 3 | **Green Building Ratings, Explained** | Home buyers, developers, students | What LEED, IGBC, GRIHA, EDGE, WELL and Fitwel check, and how to read a certificate | 8 (made) |
-| 4 | **The Carbon You Can't See** | Architects, engineers, manufacturers | Embodied carbon, net zero claims, EPDs, LCA | 8 (6 made) |
-| 5 | **Careers in Green Building** | Students, young professionals | Which credential to take, what the job involves, the skills to build | 6 (2 made) |
+| 4 | **The Carbon You Can't See** | Architects, engineers, manufacturers | Embodied carbon, net zero claims, EPDs, LCA | 7 + film (made) |
+| 5 | **Careers in Green Building** | Students, young professionals | Which credential to take, what the job involves, the skills to build | 6 (made) |
 | 6 | **ESG and Carbon Reporting** | Companies, CFO and ESG teams | Scope 1, 2 and 3, BRSR, the GHG Protocol, targets | 6 (made) |
 
 ---
@@ -60,25 +60,25 @@ Umbrella name on every video: **Green Building in 60 Seconds**. Each playlist ha
 
 | Ep | Title | Status |
 |---|---|---|
-| 4.1 | What is embodied carbon? (The concrete under your feet) | made (paper ep 1) |
-| 4.2 | Is "net zero" really net zero? | made (paper ep 2) |
-| 4.3 | Renovate or rebuild? | made (paper ep 3) |
-| 4.4 | Why AC refrigerant matters | made (paper ep 4) |
-| 4.5 | What is an EPD? | made (g60_3) |
-| 4.6 | What is an LCA? | to make |
-| 4.7 | Low-carbon cement and steel: what's changing | to make |
+| 4.1 | What is embodied carbon? (The concrete under your feet) | made (p4_1) |
+| 4.2 | Is "net zero" really net zero? | made (p4_2) |
+| 4.3 | Renovate or rebuild? | made (p4_3) |
+| 4.4 | Why AC refrigerant matters | made (p4_4) |
+| 4.5 | What is an EPD? | made (p4_5) |
+| 4.6 | What is an LCA? | made (p4_6) |
+| 4.7 | Low-carbon cement and steel | made (p4_7); hands over to Playlist 5 |
 | film | The Life of a Building (A1 to D) | made, long-form |
 
 ## Playlist 5: Careers in Green Building
 
 | Ep | Title | Status |
 |---|---|---|
-| 5.1 | What does a sustainability consultant do? | to make |
-| 5.2 | LEED Green Associate: 5 things to know | made (g60_2) |
-| 5.3 | IGBC AP or LEED AP? | made (g60_5) |
-| 5.4 | Energy simulation, explained | to make |
-| 5.5 | A day as an EDGE auditor | to make |
-| 5.6 | Skills to start a green building career | to make |
+| 5.1 | What does a sustainability consultant do? | made (p5_1) |
+| 5.2 | LEED Green Associate: 5 things to know | made (p5_2) |
+| 5.3 | IGBC AP or LEED AP? | made (p5_3) |
+| 5.4 | Energy simulation, explained | made (p5_4) |
+| 5.5 | A day as an EDGE auditor | made (p5_5) |
+| 5.6 | Skills to start a green career | made (p5_6); hands over to Playlist 6 |
 
 ## Playlist 6: ESG and Carbon Reporting
 

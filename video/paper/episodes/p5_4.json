@@ -1,0 +1,272 @@
+{
+ "html": "ep.html",
+ "out": "p5-4-energy-simulation-explained",
+ "fps": 60,
+ "size": [
+  1080,
+  1920
+ ],
+ "voice": "bm_george",
+ "speed": 1.06,
+ "outro": 5.0,
+ "series_file": "series_p5.json",
+ "voices": {},
+ "narration": [
+  "How do you know a building will save energy before it exists? You build it on a computer first.",
+  "Energy simulation models the building hour by hour, for all 8,760 hours of a year, using local weather data.",
+  "The model includes the walls, roof, windows and shading, the people, lights and equipment, and the air conditioning system.",
+  "Many tools run on EnergyPlus, the simulation engine developed by the US Department of Energy.",
+  "For LEED, the design is compared with a baseline building defined in ASHRAE 90.1 Appendix G. The difference is the saving that earns points.",
+  "In India, simulation can also show compliance with BEE's building energy code.",
+  "The best time to simulate is early, when moving a window costs nothing."
+ ],
+ "spec": {
+  "ep": 4,
+  "seriesName": "CAREERS IN GREEN BUILDING",
+  "tabsAt": "Energy simulation models",
+  "emph": [
+   "8,760",
+   "hour",
+   "EnergyPlus",
+   "baseline",
+   "early"
+  ],
+  "scenes": [
+   {
+    "plate": "sim_screen",
+    "items": [
+     {
+      "type": "head",
+      "lines": [
+       "Build it",
+       {
+        "s": "on screen.",
+        "i": 1,
+        "c": "sand"
+       }
+      ],
+      "at": 0.3,
+      "thump": 1
+     }
+    ]
+   },
+   {
+    "at": "Energy simulation models",
+    "page": "forest",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "ONE YEAR, HOUR BY HOUR",
+      "color": "sand"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Every",
+       {
+        "s": "hour.",
+        "i": 1,
+        "c": "sand"
+       }
+      ],
+      "at": 0.2,
+      "size": 120
+     },
+     {
+      "type": "big",
+      "text": "8,760",
+      "x": 90,
+      "align": "left",
+      "y": 800,
+      "size": 210,
+      "color": "sand",
+      "at": "8,760"
+     },
+     {
+      "type": "tag",
+      "text": "hours in a year · local weather data",
+      "y": 890,
+      "at": "local weather",
+      "style": "plain",
+      "size": 30
+     }
+    ]
+   },
+   {
+    "at": "The model includes",
+    "plate": "sim_screen",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "WHAT GOES IN"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Everything",
+       {
+        "s": "that uses energy.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "check",
+      "rows": [
+       {
+        "text": "walls, roof, windows, shading",
+        "at": "walls"
+       },
+       {
+        "text": "people, lights, equipment",
+        "at": "people"
+       },
+       {
+        "text": "the AC system",
+        "at": "air conditioning"
+       }
+      ],
+      "y": 740,
+      "gap": 105,
+      "serif": false,
+      "size": 32
+     }
+    ]
+   },
+   {
+    "at": "Many tools run",
+    "page": "cream",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "THE ENGINE"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "The",
+       {
+        "s": "engine.",
+        "i": 1,
+        "c": "terra"
+       }
+      ]
+     },
+     {
+      "type": "tag",
+      "text": "EnergyPlus",
+      "y": 760,
+      "at": "EnergyPlus",
+      "style": "serif",
+      "size": 40
+     },
+     {
+      "type": "tag",
+      "text": "developed by the US Department of Energy",
+      "y": 870,
+      "at": "Department of Energy",
+      "style": "caps",
+      "bg": "sand",
+      "size": 24
+     }
+    ]
+   },
+   {
+    "at": "For LEED",
+    "page": "cream",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "LEED ENERGY"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Design vs",
+       {
+        "s": "baseline.",
+        "i": 1,
+        "c": "terra"
+       }
+      ]
+     },
+     {
+      "type": "check",
+      "rows": [
+       {
+        "text": "baseline: ASHRAE 90.1 Appendix G",
+        "at": "ASHRAE"
+       },
+       {
+        "text": "difference = saving = points",
+        "at": "earns points"
+       }
+      ],
+      "y": 760,
+      "gap": 120,
+      "serif": false,
+      "size": 32
+     }
+    ]
+   },
+   {
+    "at": "In India",
+    "plate": "india_public",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "IN INDIA"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Code",
+       {
+        "s": "compliance.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "tag",
+      "text": "BEE building energy code",
+      "y": 730,
+      "at": "BEE"
+     }
+    ]
+   },
+   {
+    "at": "The best time",
+    "plate": "shade_window",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "THE TIP"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Simulate",
+       {
+        "s": "early.",
+        "i": 1,
+        "c": "sand"
+       }
+      ],
+      "at": 0.2,
+      "thump": 1
+     },
+     {
+      "type": "tag",
+      "text": "moving a window costs nothing",
+      "y": 730,
+      "at": "moving a window"
+     }
+    ]
+   }
+  ],
+  "next": "A day as an|EDGE auditor"
+ }
+}

@@ -1,0 +1,47 @@
+{
+  "model": "Juggernaut XL",
+  "width": 768,
+  "height": 1344,
+  "style": "layered cut paper art diorama, handcrafted paper craft illustration, many overlapping paper layers with soft drop shadows, textured recycled paper, muted earthy palette of forest green, terracotta, ochre and warm cream, soft warm studio light, elegant minimal composition, large calm empty sky in the upper third, vertical format, exquisite detail, no text",
+  "images": [
+    {
+      "name": "lca_life",
+      "seed": 1200,
+      "prompt": "a winding paper landscape showing a building's life in one scene: a quarry and a cement factory, a crane building an apartment block, the finished building with people, and a recycling yard with crushed concrete and steel"
+    },
+    {
+      "name": "cement_kiln",
+      "seed": 1213,
+      "prompt": "a cement plant with a long rotating kiln, a tall preheater tower with a little smoke, limestone piles and conveyor belts, warm evening light"
+    },
+    {
+      "name": "blended_bags",
+      "seed": 1226,
+      "prompt": "stacked cement bags on a wooden pallet beside a heap of grey fly ash and a heap of pale slag granules in a warehouse, no writing"
+    },
+    {
+      "name": "steel_eaf",
+      "seed": 1239,
+      "prompt": "inside a steel mill, an electric arc furnace glowing orange being charged with scrap metal from a crane bucket, sparks, steel beams stacked nearby"
+    },
+    {
+      "name": "consultant_desk",
+      "seed": 1252,
+      "prompt": "a sustainability consultant's desk with architectural drawings, a laptop showing a 3D building model, a hard hat, a daylight sketch and a small plant"
+    },
+    {
+      "name": "sim_screen",
+      "seed": 1265,
+      "prompt": "a large computer screen showing a 3D model of an office building with a sun path arc and colourful heat map surfaces, a keyboard and coffee cup on the desk"
+    },
+    {
+      "name": "auditor_site",
+      "seed": 1278,
+      "prompt": "an auditor in a hard hat and reflective vest holding a clipboard and checking a window frame on a nearly finished apartment building, scaffolding behind"
+    }
+  ],
+  "steps": 28,
+  "cfg": 6,
+  "sampler": "k_dpmpp_2m",
+  "negative": "text, letters, watermark, logo, signature, photo, photorealistic, blurry, deformed hands, extra fingers"
+}
