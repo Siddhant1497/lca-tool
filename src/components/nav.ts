@@ -16,6 +16,7 @@ export const NAV: NavItem[] = [
   { page: 'materials',  icon: 'layers',    label: 'Materials',      module: 'lca' },
   { page: 'results',    icon: 'chart',     label: 'LCA Results',    module: 'lca' },
   { page: 'compliance', icon: 'check',     label: 'Compliance',     module: 'lca' },
+  { page: 'resilience', icon: 'shield',    label: 'Resilience',     module: 'lca' },
   { page: 'export',     icon: 'file',      label: 'Export Report',  module: 'lca' },
 ];
 /** Nav filtered by enabled modules; a hidden section's header moves to its first visible item. */

@@ -21,6 +21,7 @@ const CarbonCalculator = lazy(() => import('./components/pages/CarbonCalculator'
 const Strategy = lazy(() => import('./components/pages/Strategy'));
 const CostBenefit = lazy(() => import('./components/pages/CostBenefit'));
 const ClientShare = lazy(() => import('./components/pages/ClientShare'));
+const Resilience = lazy(() => import('./components/pages/Resilience'));
 const Documentation = lazy(() => import('./components/pages/Documentation'));
 
 const PAGE_MAP = {
@@ -37,6 +38,7 @@ const PAGE_MAP = {
   materials:  MaterialInventory,
   results:    LCAResults,
   compliance: ComplianceReport,
+  resilience: Resilience,
   export:     ExportReport,
 } as const;
 

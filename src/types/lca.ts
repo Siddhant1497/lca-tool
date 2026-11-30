@@ -172,10 +172,21 @@ export interface ComplianceResult {
   recommendations: string[];
 }
 
-export type AppPage = 'hub'|'calculator'|'strategy'|'cba'|'docs'|'data'|'reports'|'share'|'dashboard'|'project'|'materials'|'results'|'compliance'|'export';
+export type AppPage = 'hub'|'calculator'|'strategy'|'cba'|'docs'|'data'|'reports'|'share'|'dashboard'|'project'|'materials'|'results'|'compliance'|'resilience'|'export';
+
+/** User inputs of the Resilience module (hazard ratings, chosen measures, checklist ticks, stress-test damage ratios). */
+export interface HazardInput { likelihood: number; consequence: number; measures: string[] }
+export interface ResilienceState {
+  hazards: Record<string, HazardInput>;
+  checklist: Record<string, boolean>;
+  /** Damage ratios (% of the building's A1–A5 embodied carbon) for the minor / moderate / major stress-test events. */
+  scenarios: [number, number, number];
+}
+export const defaultResilience = (): ResilienceState => ({ hazards: {}, checklist: {}, scenarios: [5, 20, 50] });
 
 export interface AppState {
   project: Project | null;
+  resilience?: ResilienceState;
   materialEntries: MaterialEntry[];
   baselineEntries: MaterialEntry[];
   hasBaseline: boolean;
