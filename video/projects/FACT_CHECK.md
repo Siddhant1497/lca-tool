@@ -79,6 +79,23 @@ These are the checks behind each refined script in `projects/*/script.md`. Every
 - **At least 90% cuts, residuals neutralised with removals (6.5)**: SBTi Corporate Net-Zero Standard (v1.x and v2.0, June 2026). Near-term target stated generally as "this decade".
 - **One carbon credit = 1 t CO₂e; India CCTS 2023 uses the same unit (6.6)**: BEE / Ministry of Power, Carbon Credit Trading Scheme 2023 (one carbon credit certificate = 1 tCO₂e reduced, removed or avoided). Risks named (additionality, permanence, double counting) are standard ICVCM / UN HLEG concerns; no numbers.
 
+## Playlists 4 and 5: The Carbon You Can't See (new episodes) and Careers in Green Building (checked 30 Nov 2026)
+
+- **LCA definition and four phases (4.6)**: ISO 14040:2006 (framework) and ISO 14044:2006 (requirements): goal and scope, inventory analysis, impact assessment, interpretation.
+- **Building life cycle stages (4.6)**: EN 15978: A1–A3 product, A4–A5 construction, B use, C end of life, D benefits beyond the system boundary (reported separately).
+- **Other impact categories (4.6)**: ozone depletion and acidification are among the standard LCIA categories (EN 15804 / TRACI / CML). No numbers.
+- **LEED v4.1 whole-building LCA (4.6)**: MR credit Building Life-Cycle Impact Reduction: at least 10% reduction vs baseline in three of six impact categories, one of which must be global warming potential (and no category more than 5% worse); 60-year service life (USGBC; One Click LCA help; CaGBC). The video says "can earn points", not a point count.
+- **Cement ≈ 8% of global CO₂; over half from clinker (4.7)**: Chatham House, *Making Concrete Change* (2018); Carbon Brief (2.8 Gt in 2015, ~8%). IRENA gives 6% of GHG on a broader basis.
+- **LC3 up to 40% lower CO₂ than OPC (4.7)**: RMI, *Unleashing the Potential of Limestone Calcined Clay Cement*; BIS IS 18189:2023 covers LC3 in India. Some sources give ~30%; the video says "up to 40 percent".
+- **Steel route intensity (4.7)**: BF-BOF ~2.3 t CO₂/t crude steel; scrap EAF ~0.7 t (World Steel Association data via IRENA, 2023). India's coal-DRI EAF is higher, so the video says "scrap melted in an electric arc furnace".
+- **Fly ash and slag as clinker substitutes (4.7)**: PPC (IS 1489) and PSC (IS 455). No numbers.
+- **EnergyPlus (5.4)**: whole-building simulation engine developed and funded by the US Department of Energy (energyplus.net).
+- **8,760 hours (5.4)**: hours in a non-leap year (365 × 24).
+- **LEED energy baseline (5.4)**: ASHRAE 90.1 Appendix G Performance Rating Method (LEED v4/v4.1 EA Optimize Energy Performance, Option 1).
+- **BEE building energy code (5.4, 5.6)**: ECSBC 2024 (Energy Conservation and Sustainable Building Code) has been published by BEE for commercial buildings. The video says "BEE's building energy code" without naming whether it supersedes ECBC 2017.
+- **Credentials named (5.6)**: IGBC AP (IGBC), LEED Green Associate (GBCI), GRIHA CP (GRIHA Council), EDGE Expert (IFC/GBCI). Names only.
+- **EDGE audit steps (5.5)**: process description from EDGE certification practice (design review of inputs and evidence, site visit, verification of measures, comments). No numbers; generic, no project names.
+
 ## Legal and platform notes
 
 1. **Trademarks.** LEED, EDGE, IGBC and GRIHA appear only as names, never as logos, which is nominative use. Every description includes a "not affiliated with or endorsed by" line. Don't add their logos or plaque photos showing logos.

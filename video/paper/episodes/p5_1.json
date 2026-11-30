@@ -1,0 +1,285 @@
+{
+ "html": "ep.html",
+ "out": "p5-1-what-does-a-consultant-do",
+ "fps": 60,
+ "size": [
+  1080,
+  1920
+ ],
+ "voice": "bm_george",
+ "speed": 1.06,
+ "outro": 5.0,
+ "series_file": "series_p5.json",
+ "voices": {},
+ "narration": [
+  "What does a sustainability consultant actually do all day? More than you'd think.",
+  "On a new project, they help the team choose a green rating, like LEED, IGBC, GRIHA or EDGE, and plan how to meet it.",
+  "They run energy and daylight simulations, so the design can be tested before it's built.",
+  "They calculate carbon: life cycle assessments for buildings and products, and greenhouse gas inventories for companies.",
+  "They review drawings and specifications, visit sites, and check that what was promised is what gets built.",
+  "And they write: reports, credit narratives and ESG disclosures that reviewers and investors will read.",
+  "Part engineer, part analyst, part translator. Next: the first credential many people take."
+ ],
+ "spec": {
+  "ep": 1,
+  "seriesName": "CAREERS IN GREEN BUILDING",
+  "tabsAt": "On a new project",
+  "emph": [
+   "rating",
+   "simulations",
+   "carbon",
+   "site",
+   "write"
+  ],
+  "scenes": [
+   {
+    "plate": "consultant_desk",
+    "items": [
+     {
+      "type": "head",
+      "lines": [
+       "What do",
+       {
+        "s": "they do?",
+        "i": 1,
+        "c": "sand"
+       }
+      ],
+      "at": 0.3,
+      "thump": 1
+     },
+     {
+      "type": "lottie",
+      "code": "1f914",
+      "x": 800,
+      "y": 1060,
+      "size": 220,
+      "at": "all day"
+     }
+    ]
+   },
+   {
+    "at": "On a new project",
+    "plate": "plaque",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "1 · RATINGS"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Pick it.",
+       {
+        "s": "Plan it.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "tag",
+      "text": "LEED · IGBC · GRIHA · EDGE",
+      "y": 730,
+      "at": "LEED",
+      "style": "caps"
+     },
+     {
+      "type": "tag",
+      "text": "plan how to meet it",
+      "y": 830,
+      "at": "plan how"
+     }
+    ]
+   },
+   {
+    "at": "They run energy",
+    "plate": "sim_screen",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "2 · SIMULATION"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Test it",
+       {
+        "s": "first.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "check",
+      "rows": [
+       {
+        "text": "energy simulation",
+        "at": "energy and"
+       },
+       {
+        "text": "daylight simulation",
+        "at": "daylight"
+       },
+       {
+        "text": "before it's built",
+        "at": "before it's built"
+       }
+      ],
+      "y": 740,
+      "gap": 105,
+      "serif": false,
+      "size": 32
+     }
+    ]
+   },
+   {
+    "at": "They calculate carbon",
+    "plate": "calc_desk",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "3 · CARBON"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Count",
+       {
+        "s": "the carbon.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "check",
+      "rows": [
+       {
+        "text": "building + product LCA",
+        "at": "life cycle"
+       },
+       {
+        "text": "company GHG inventories",
+        "at": "greenhouse gas"
+       }
+      ],
+      "y": 740,
+      "gap": 105,
+      "serif": false,
+      "size": 32
+     }
+    ]
+   },
+   {
+    "at": "They review drawings",
+    "plate": "auditor_site",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "4 · SITE"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Check",
+       {
+        "s": "it's built.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "check",
+      "rows": [
+       {
+        "text": "review drawings + specs",
+        "at": "review drawings"
+       },
+       {
+        "text": "visit sites",
+        "at": "visit sites"
+       },
+       {
+        "text": "promised = built",
+        "at": "what was promised"
+       }
+      ],
+      "y": 740,
+      "gap": 105,
+      "serif": false,
+      "size": 32
+     }
+    ]
+   },
+   {
+    "at": "And they write",
+    "plate": "annual_report",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "5 · WRITING"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Write it",
+       {
+        "s": "clearly.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "check",
+      "rows": [
+       {
+        "text": "reports",
+        "at": "reports"
+       },
+       {
+        "text": "credit narratives",
+        "at": "narratives"
+       },
+       {
+        "text": "ESG disclosures",
+        "at": "ESG"
+       }
+      ],
+      "y": 740,
+      "gap": 105,
+      "serif": false,
+      "size": 32
+     }
+    ]
+   },
+   {
+    "at": "Part engineer",
+    "page": "cream",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "THE JOB"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Engineer. Analyst.",
+       {
+        "s": "Translator.",
+        "i": 1,
+        "c": "terra"
+       }
+      ],
+      "at": 0.2,
+      "thump": 1
+     }
+    ]
+   }
+  ],
+  "next": "LEED Green Associate:|5 things to know"
+ }
+}
