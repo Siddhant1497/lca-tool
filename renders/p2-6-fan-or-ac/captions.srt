@@ -1,0 +1,56 @@
+1
+00:00:00,789 --> 00:00:02,261
+Fan or AC?
+
+2
+00:00:02,520 --> 00:00:06,041
+One of them costs far more to run than most people think.
+
+3
+00:00:07,105 --> 00:00:10,923
+A regular ceiling fan uses about 75 watts.
+
+4
+00:00:11,183 --> 00:00:14,746
+An efficient BLDC fan uses about 30.
+
+5
+00:00:15,788 --> 00:00:21,676
+A 1.5-ton split AC typically draws over a kilowatt while its compressor runs.
+
+6
+00:00:21,937 --> 00:00:24,667
+That's more than a dozen ordinary fans.
+
+7
+00:00:25,263 --> 00:00:27,204
+A fan doesn't cool the air.
+
+8
+00:00:27,463 --> 00:00:32,072
+It moves air over your skin, so you feel comfortable at a higher temperature.
+
+9
+00:00:33,158 --> 00:00:34,758
+So use them together.
+
+10
+00:00:35,018 --> 00:00:37,493
+Fan on, AC at 24 or higher.
+
+11
+00:00:37,753 --> 00:00:40,034
+The fan lets the AC work less.
+
+12
+00:00:41,052 --> 00:00:48,774
+And when it's time to replace a fan, a star-rated BLDC fan can use less than half the power of an old one.
+
+13
+00:00:49,737 --> 00:00:51,741
+Fan first, AC second.
+
+14
+00:00:52,002 --> 00:00:53,645
+Your bill will notice.
+
