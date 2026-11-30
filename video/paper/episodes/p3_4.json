@@ -60,6 +60,19 @@
       "color": "sand"
      },
      {
+      "type": "head",
+      "lines": [
+       "Made for",
+       {
+        "s": "India.",
+        "i": 1,
+        "c": "sand"
+       }
+      ],
+      "at": 0.2,
+      "size": 120
+     },
+     {
       "type": "big",
       "text": "2007",
       "x": 90,

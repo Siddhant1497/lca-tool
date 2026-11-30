@@ -162,6 +162,19 @@
       "color": "sand"
      },
      {
+      "type": "head",
+      "lines": [
+       "Warmest",
+       {
+        "s": "year yet.",
+        "i": 1,
+        "c": "sand"
+       }
+      ],
+      "at": 0.2,
+      "size": 120
+     },
+     {
       "type": "big",
       "text": "1.55 °C",
       "x": 90,

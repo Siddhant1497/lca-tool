@@ -135,6 +135,19 @@
       "text": "INDIA"
      },
      {
+      "type": "head",
+      "lines": [
+       "India's",
+       {
+        "s": "buildings.",
+        "i": 1,
+        "c": "terra"
+       }
+      ],
+      "at": 0.2,
+      "size": 120
+     },
+     {
       "type": "big",
       "text": "30%+",
       "x": 90,
