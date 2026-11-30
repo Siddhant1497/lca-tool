@@ -48,13 +48,13 @@ Umbrella name on every video: **Green Building in 60 Seconds**. Each playlist ha
 | Ep | Title | Status |
 |---|---|---|
 | 3.1 | What is a green building rating? | scripted (p3_1) |
-| 3.2 | LEED vs EDGE vs IGBC vs GRIHA | made (paper ep 5) |
+| 3.2 | LEED vs EDGE vs IGBC vs GRIHA | made, rebranded (p3_2) |
 | 3.3 | IGBC: what it checks | scripted (p3_3) |
 | 3.4 | GRIHA: India's own rating | scripted (p3_4) |
 | 3.5 | WELL and Fitwel: healthy buildings | scripted (p3_5) |
 | 3.6 | How a building gets certified | scripted (p3_6) |
 | 3.7 | How to read an EDGE certificate | made, rebranded (p3_7) |
-| 3.8 | What a green building audit really finds | made (paper ep 6) |
+| 3.8 | What a green building audit really finds | made, rebranded (p3_8); hands over to Playlist 4 |
 
 ## Playlist 4: The Carbon You Can't See
 
