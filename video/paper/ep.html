@@ -47,8 +47,8 @@ function drawItem(g, t, it, sc, i) {
         const disc = new Path2D(); disc.arc(0, 0, r, 0, 7); paperShape(g, disc, P.white, sh);
         const wd = new Path2D(); wd.moveTo(0, 0); wd.arc(0, 0, r * .91, -Math.PI / 2, -Math.PI / 2 + 6.283 * (it.frac ?? it.value / 100) * k + .001); wd.closePath(); if (k > 0) paperShape(g, wd, COL(it.color || 'terra'), 4);
         const hub = new Path2D(); hub.arc(0, 0, r * .64, 0, 7); paperShape(g, hub, P.paper, 5);
-        g.fillStyle = P.ink; g.textAlign = 'center'; g.font = `900 ${Math.round(r * .48)}px Fraunces`; g.fillText((it.prefix ?? '~') + fmt(it.value * k) + (it.suffix ?? '%'), 0, r * .1);
-        g.font = `700 ${Math.round(r * .118)}px Inter`; g.fillStyle = 'rgba(31,42,36,.8)'; g.fillText(it.label || '', 0, r * .31);
+        g.fillStyle = P.ink; g.textAlign = 'center'; const num = (it.prefix ?? '~') + fmt(it.value * k) + (it.suffix ?? '%'), full = (it.prefix ?? '~') + fmt(it.value) + (it.suffix ?? '%'); g.font = `900 ${Math.round(r * .48)}px Fraunces`; const nw = g.measureText(full).width; if (nw > r * 1.08) g.font = `900 ${Math.floor(r * .48 * r * 1.08 / nw)}px Fraunces`; g.fillText(num, 0, r * .1);  /* the number stays inside the hub */
+        g.fillStyle = 'rgba(31,42,36,.8)'; dialLabel(g, it.label || '', r);
       })); break; }
     case 'big': { const k = it.value !== undefined ? eio(seg(t, it.land - 1.1, it.land)) : 1, s = it.value !== undefined ? (it.prefix || '') + fmt(it.value * k) + (it.suffix || '') : it.text;
       headline(g, t, T0, [{ s, size: it.text ? Math.min(it.size || 260, fit(it.text, it.maxW || 820, it.size || 260, `${it.italic ? 'italic ' : ''}900`)) : it.size || 260, color: COL(it.color || 'ochre'), italic: it.italic }], it.x ?? 540, it.y, { align: it.align || 'center', shadow: !flat, out: O }); break; }
@@ -101,6 +101,15 @@ function backdrop(g, t, sc) {
 }
 function drawScene(g, t, sc) { backdrop(g, t, sc); sc.items.forEach((it, i) => drawItem(g, t, it, sc, i)); }
 
+function dialLabel(g, text, r) {
+  let size = Math.round(r * .118); g.font = `700 ${size}px Inter`;
+  const one = r * 1.0, w = s => g.measureText(s).width;
+  if (w(text) <= one) { g.fillText(text, 0, r * .31); return; }
+  const words = text.split(' '); let best = [text, ''], bw = 1e9;
+  for (let i = 1; i < words.length; i++) { const a = words.slice(0, i).join(' '), b = words.slice(i).join(' '), m = Math.max(w(a) / one, w(b) / (r * .84)); if (m < bw) { bw = m; best = [a, b]; } }
+  if (bw > 1) { size = Math.floor(size / bw); g.font = `700 ${size}px Inter`; }
+  g.fillText(best[0], 0, r * .27); g.fillText(best[1], 0, r * .27 + size * 1.18);
+}
 function endCard(g, t) {
   g.drawImage(PAGE_CREAM, 0, 0); const t0 = T.end + .35, n = SPEC.ep, list = D.series || [];
   caps(g, t, t0, SPEC.seriesName || "THE CARBON YOU CAN'T SEE", 96, 262, { color: P.forest, shadow: false, size: 26, ls: '7px' });

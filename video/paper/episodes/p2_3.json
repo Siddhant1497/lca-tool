@@ -105,6 +105,19 @@
       "color": "sand"
      },
      {
+      "type": "head",
+      "lines": [
+       "The useful",
+       {
+        "s": "number.",
+        "i": 1,
+        "c": "sand"
+       }
+      ],
+      "at": 0.2,
+      "size": 120
+     },
+     {
       "type": "big",
       "text": "kWh / year",
       "x": 90,
