@@ -1,0 +1,44 @@
+1
+00:00:00,789 --> 00:00:03,540
+That bag of cement has a carbon footprint.
+
+2
+00:00:03,801 --> 00:00:06,105
+An EPD is how you read it.
+
+3
+00:00:07,105 --> 00:00:10,881
+EPD stands for Environmental Product Declaration.
+
+4
+00:00:11,141 --> 00:00:14,660
+Think of it as a nutrition label for a building product.
+
+5
+00:00:15,788 --> 00:00:21,143
+It reports the product's impacts, like its carbon, measured with a life cycle assessment.
+
+6
+00:00:22,105 --> 00:00:31,236
+For construction products it follows EN 15804, and it's checked by an independent verifier before it's published.
+
+7
+00:00:32,368 --> 00:00:35,418
+Most EPDs are valid for five years.
+
+8
+00:00:35,679 --> 00:00:41,567
+Always check the date, and the declared unit: per kilo, per square metre or per cubic metre.
+
+9
+00:00:42,631 --> 00:00:49,905
+Why it matters: LEED rewards products with EPDs, and whole-building LCA tools use them as their data.
+
+10
+00:00:50,526 --> 00:00:54,365
+So next time a supplier says low carbon, ask one thing.
+
+11
+00:00:54,625 --> 00:00:56,481
+Can I see the EPD?
+
