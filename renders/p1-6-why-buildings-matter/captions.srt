@@ -1,0 +1,48 @@
+1
+00:00:00,789 --> 00:00:01,813
+Look around.
+
+2
+00:00:02,072 --> 00:00:05,166
+The building you're in is part of the climate story.
+
+3
+00:00:06,315 --> 00:00:17,600
+Globally, buildings and construction account for about 37 percent of carbon dioxide emissions, according to the UN Environment Programme's latest buildings report.
+
+4
+00:00:18,946 --> 00:00:25,753
+That's from running them, with cooling, lighting and appliances, and from making the cement and steel they're built with.
+
+5
+00:00:26,841 --> 00:00:34,564
+In India, buildings already use over 30 percent of the country's electricity, says the Bureau of Energy Efficiency.
+
+6
+00:00:35,526 --> 00:00:37,616
+And India is still building.
+
+7
+00:00:37,877 --> 00:00:42,207
+Many of the homes and offices it will need haven't been built yet.
+
+8
+00:00:43,420 --> 00:00:45,512
+A building stands for decades.
+
+9
+00:00:45,771 --> 00:00:51,061
+So the choices made at the design stage lock in its energy use for decades too.
+
+10
+00:00:52,104 --> 00:00:54,814
+That's why green buildings aren't a luxury.
+
+11
+00:00:55,075 --> 00:00:57,826
+They're one of the biggest climate levers we have.
+
+12
+00:00:58,087 --> 00:01:00,240
+And they matter for your health too.
+

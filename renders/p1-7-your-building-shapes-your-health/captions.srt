@@ -1,0 +1,44 @@
+1
+00:00:00,789 --> 00:00:03,733
+You spend most of your life inside buildings.
+
+2
+00:00:03,992 --> 00:00:06,468
+So your building is part of your health.
+
+3
+00:00:07,105 --> 00:00:14,999
+The US Environmental Protection Agency estimates Americans spend about 90 percent of their time indoors.
+
+4
+00:00:15,259 --> 00:00:20,335
+And some pollutants are often two to five times higher indoors than outside.
+
+5
+00:00:21,315 --> 00:00:27,693
+Air: cooking smoke, dust and stale air without enough ventilation can leave you tired, with a headache.
+
+6
+00:00:28,420 --> 00:00:32,857
+Light: daylight helps you see, focus and keep your body clock on time.
+
+7
+00:00:33,118 --> 00:00:35,273
+Too much glare does the opposite.
+
+8
+00:00:36,316 --> 00:00:40,902
+Heat and noise: a room that's too hot or too loud makes sleep and work harder.
+
+9
+00:00:41,841 --> 00:00:48,966
+Green buildings design for all of this: fresh air, daylight, comfortable temperatures and low-emission materials.
+
+10
+00:00:49,226 --> 00:00:53,003
+Ratings like WELL and Fitwel focus on exactly this.
+
+11
+00:00:53,683 --> 00:01:01,299
+At home, start simple: use the kitchen exhaust, open the windows when the outdoor air is clean, and let the daylight in.
+
