@@ -51,7 +51,7 @@ function drawItem(g, t, it, sc, i) {
         g.font = `700 ${Math.round(r * .118)}px Inter`; g.fillStyle = 'rgba(31,42,36,.8)'; g.fillText(it.label || '', 0, r * .31);
       })); break; }
     case 'big': { const k = it.value !== undefined ? eio(seg(t, it.land - 1.1, it.land)) : 1, s = it.value !== undefined ? (it.prefix || '') + fmt(it.value * k) + (it.suffix || '') : it.text;
-      headline(g, t, T0, [{ s, size: it.size || 260, color: COL(it.color || 'ochre'), italic: it.italic }], it.x ?? 540, it.y, { align: it.align || 'center', shadow: !flat, out: O }); break; }
+      headline(g, t, T0, [{ s, size: it.text ? Math.min(it.size || 260, fit(it.text, it.maxW || 820, it.size || 260, `${it.italic ? 'italic ' : ''}900`)) : it.size || 260, color: COL(it.color || 'ochre'), italic: it.italic }], it.x ?? 540, it.y, { align: it.align || 'center', shadow: !flat, out: O }); break; }
     case 'ribbon': placed(g, t, T0, it.x ?? 520, it.y, it.rot ?? -.04, sh => {
       g.font = `900 ${it.size || 64}px Fraunces`; g.letterSpacing = '5px'; const w = g.measureText(it.text).width + 150, h = (it.size || 64) * 1.8;
       const p = new Path2D(); p.moveTo(-w / 2, -h / 2); p.lineTo(w / 2, -h / 2); p.lineTo(w / 2 - 44, 0); p.lineTo(w / 2, h / 2); p.lineTo(-w / 2, h / 2); p.lineTo(-w / 2 + 44, 0); p.closePath();
