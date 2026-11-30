@@ -1,0 +1,40 @@
+1
+00:00:00,789 --> 00:00:03,200
+What does an EDGE auditor actually check?
+
+2
+00:00:03,459 --> 00:00:05,208
+Here's a typical site day.
+
+3
+00:00:06,315 --> 00:00:13,333
+It starts at the desk: the project's EDGE inputs, drawings, specifications and invoices, measure by measure.
+
+4
+00:00:14,211 --> 00:00:20,035
+On site, the auditor checks that the glass, the insulation and the shading match what was claimed.
+
+5
+00:00:21,315 --> 00:00:26,329
+In the bathrooms, the taps and showers: are they the low-flow fittings in the documents?
+
+6
+00:00:27,632 --> 00:00:34,969
+Lights, fans, the air conditioning and solar water heaters: model numbers and ratings are noted and photographed.
+
+7
+00:00:36,316 --> 00:00:39,045
+Anything that doesn't match becomes a comment.
+
+8
+00:00:39,305 --> 00:00:42,271
+The team fixes it, or the inputs are corrected.
+
+9
+00:00:43,420 --> 00:00:46,642
+The certificate is only as good as that site day.
+
+10
+00:00:46,902 --> 00:00:49,377
+Next: the skills to start this career.
+

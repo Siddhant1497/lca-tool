@@ -1,0 +1,56 @@
+1
+00:00:00,789 --> 00:00:03,221
+I audit green buildings for a living.
+
+2
+00:00:03,480 --> 00:00:06,745
+People picture a clipboard and a few approving nods.
+
+3
+00:00:07,004 --> 00:00:08,115
+It's not that.
+
+4
+00:00:08,683 --> 00:00:14,571
+Most of the job is finding the gap between what the drawings say and what was actually installed.
+
+5
+00:00:14,832 --> 00:00:17,007
+And there's almost always a gap.
+
+6
+00:00:18,158 --> 00:00:22,041
+The occupancy sensor that's on the plan, but not on the ceiling.
+
+7
+00:00:22,300 --> 00:00:26,182
+The low-flow fixture swapped late to save a few dollars a unit.
+
+8
+00:00:26,443 --> 00:00:30,390
+The solar array that looks beautiful on paper, and nowhere else.
+
+9
+00:00:31,579 --> 00:00:33,584
+Nobody here is a villain.
+
+10
+00:00:33,844 --> 00:00:43,850
+A sustainability decision made in a design meeting has to survive a construction site, a budget cut, and subcontractors who've never worked to that standard.
+
+11
+00:00:45,000 --> 00:00:47,923
+So the job isn't approving good intentions.
+
+12
+00:00:48,182 --> 00:00:51,808
+It's verifying they survived contact with reality.
+
+13
+00:00:52,895 --> 00:00:55,326
+Certification isn't a trophy.
+
+14
+00:00:55,587 --> 00:00:59,192
+It's proof that something that could easily have been cut, wasn't.
+

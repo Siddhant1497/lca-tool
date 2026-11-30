@@ -1,0 +1,52 @@
+1
+00:00:00,789 --> 00:00:02,923
+Want to work in green buildings?
+
+2
+00:00:03,182 --> 00:00:05,743
+These are the skills that matter most.
+
+3
+00:00:06,315 --> 00:00:07,916
+One: building physics.
+
+4
+00:00:08,176 --> 00:00:11,311
+How heat, light, air and water move through a building.
+
+5
+00:00:12,631 --> 00:00:14,807
+Two: the codes and ratings.
+
+6
+00:00:15,067 --> 00:00:21,318
+India's building energy code, and rating systems like IGBC, GRIHA, LEED and EDGE.
+
+7
+00:00:22,105 --> 00:00:23,343
+Three: tools.
+
+8
+00:00:23,603 --> 00:00:28,295
+Energy and daylight simulation, LCA software, and a lot of Excel.
+
+9
+00:00:29,210 --> 00:00:30,533
+Four: site sense.
+
+10
+00:00:30,792 --> 00:00:36,040
+Knowing what a window, a pump or an air conditioner looks like when it's installed right.
+
+11
+00:00:37,104 --> 00:00:38,427
+Five: writing.
+
+12
+00:00:38,688 --> 00:00:42,271
+Clear reports and narratives get projects through review.
+
+13
+00:00:43,420 --> 00:00:52,423
+Pick one credential, like IGBC AP, LEED Green Associate, GRIHA CP or EDGE Expert, and build one skill at a time.
+
