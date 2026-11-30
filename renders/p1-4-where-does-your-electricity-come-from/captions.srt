@@ -1,0 +1,44 @@
+1
+00:00:00,789 --> 00:00:03,819
+When you flip a switch, something far away burns.
+
+2
+00:00:04,078 --> 00:00:05,700
+Usually, it's coal.
+
+3
+00:00:06,315 --> 00:00:19,009
+In India, about 70 percent of electricity in the year to March 2025 came from coal and lignite, according to an analysis of Central Electricity Authority data.
+
+4
+00:00:19,736 --> 00:00:22,147
+Solar and wind are growing fast.
+
+5
+00:00:22,408 --> 00:00:25,053
+But coal is still the backbone of the grid.
+
+6
+00:00:26,053 --> 00:00:34,414
+So every unit you use at home, one kilowatt-hour, mostly means coal burned at a power plant, plus some lost in the wires on the way.
+
+7
+00:00:35,526 --> 00:00:40,176
+That's why saving electricity is climate action you can see on your bill.
+
+8
+00:00:40,436 --> 00:00:42,911
+A unit saved is coal not burned.
+
+9
+00:00:44,210 --> 00:00:52,018
+Small swaps add up: LED lights, star-rated appliances, the fan before the AC, and switching off what nobody's using.
+
+10
+00:00:52,895 --> 00:00:56,158
+And buildings use a big share of that electricity.
+
+11
+00:00:56,418 --> 00:00:58,295
+So what makes a building green?
+

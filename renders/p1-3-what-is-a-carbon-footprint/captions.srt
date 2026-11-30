@@ -1,0 +1,52 @@
+1
+00:00:00,789 --> 00:00:04,458
+Everything you do today has a hidden number attached to it.
+
+2
+00:00:05,525 --> 00:00:10,646
+That number is a carbon footprint: the total greenhouse gas released by something.
+
+3
+00:00:10,906 --> 00:00:14,490
+A person, a product, a building, even a cup of tea.
+
+4
+00:00:15,788 --> 00:00:19,907
+It's measured in kilograms or tonnes of CO2 equivalent.
+
+5
+00:00:20,167 --> 00:00:22,983
+Equivalent, because other gases count too.
+
+6
+00:00:23,242 --> 00:00:28,981
+Methane and refrigerant gases trap far more heat, so they're converted into the same unit.
+
+7
+00:00:30,000 --> 00:00:35,972
+For a household, the big pieces are usually electricity, travel, food, and the things you buy.
+
+8
+00:00:37,104 --> 00:00:40,219
+Some of it you can see, like the petrol in your car.
+
+9
+00:00:40,479 --> 00:00:46,155
+Much of it you can't, like the coal burned for your electricity, or the cement in your walls.
+
+10
+00:00:47,368 --> 00:00:49,523
+You can't cut what you don't measure.
+
+11
+00:00:49,783 --> 00:00:53,878
+That's why companies, products and buildings now calculate theirs.
+
+12
+00:00:54,473 --> 00:00:57,225
+Let's start with the one you use every minute.
+
+13
+00:00:57,485 --> 00:01:00,088
+Next: where does your electricity come from?
+
