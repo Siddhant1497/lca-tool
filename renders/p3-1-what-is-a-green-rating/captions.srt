@@ -1,0 +1,52 @@
+1
+00:00:00,789 --> 00:00:03,412
+How do you know a building is really green?
+
+2
+00:00:03,673 --> 00:00:06,232
+You don't just take the developer's word for it.
+
+3
+00:00:07,105 --> 00:00:10,647
+A green building rating is an independent scorecard.
+
+4
+00:00:10,907 --> 00:00:18,394
+Experts check the building against a set list of measures for energy, water, materials, the site and indoor health.
+
+5
+00:00:19,736 --> 00:00:21,785
+Some measures are compulsory.
+
+6
+00:00:22,045 --> 00:00:28,679
+The rest earn points, and the total decides the level: silver, gold or platinum, or a number of stars.
+
+7
+00:00:30,000 --> 00:00:35,247
+Most ratings check the design first, then check again once the building is complete.
+
+8
+00:00:36,316 --> 00:00:41,286
+In India, you'll mostly see four: LEED, IGBC, GRIHA and EDGE.
+
+9
+00:00:41,545 --> 00:00:44,000
+WELL and Fitwel focus on health.
+
+10
+00:00:45,000 --> 00:00:47,731
+A rating doesn't make a building perfect.
+
+11
+00:00:47,990 --> 00:00:50,465
+But it means someone independent checked.
+
+12
+00:00:51,316 --> 00:00:53,981
+Next: the comparison everyone asks for.
+
+13
+00:00:54,241 --> 00:00:57,036
+LEED, EDGE, IGBC or GRIHA?
+

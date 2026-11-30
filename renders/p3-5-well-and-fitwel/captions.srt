@@ -1,0 +1,44 @@
+1
+00:00:00,789 --> 00:00:04,628
+Most green ratings ask: is the building good for the planet?
+
+2
+00:00:04,889 --> 00:00:08,003
+These two ask: is it good for the people inside?
+
+3
+00:00:08,683 --> 00:00:12,289
+WELL is run by the International WELL Building Institute.
+
+4
+00:00:12,550 --> 00:00:18,928
+Its current version covers ten concepts, from air, water and light to sound, materials and mind.
+
+5
+00:00:19,736 --> 00:00:27,972
+Projects can reach Bronze, Silver, Gold or Platinum, and WELL checks performance on site, with tests like air and water quality.
+
+6
+00:00:29,210 --> 00:00:34,692
+Fitwel was developed by the US CDC and the General Services Administration.
+
+7
+00:00:34,953 --> 00:00:38,408
+It's now operated by the Center for Active Design.
+
+8
+00:00:39,473 --> 00:00:49,756
+It focuses on everyday design backed by public health research: stairs people want to use, healthier food options, outdoor spaces and smoke-free policies.
+
+9
+00:00:50,526 --> 00:00:56,158
+Many projects combine them: a green rating for the planet, plus WELL or Fitwel for health.
+
+10
+00:00:56,841 --> 00:00:58,314
+Planet and people.
+
+11
+00:00:58,573 --> 00:01:00,579
+The best buildings check both.
+

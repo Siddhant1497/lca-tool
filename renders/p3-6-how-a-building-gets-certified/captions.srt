@@ -1,0 +1,48 @@
+1
+00:00:00,789 --> 00:00:03,968
+A green certificate isn't a one-day inspection.
+
+2
+00:00:04,227 --> 00:00:06,831
+It runs alongside the whole project.
+
+3
+00:00:07,894 --> 00:00:15,403
+Step one: register the project, and pick the rating system and target level, early, while the design can still change.
+
+4
+00:00:16,579 --> 00:00:18,094
+Step two: design.
+
+5
+00:00:18,353 --> 00:00:23,687
+The team models energy and daylight, chooses materials, and documents every measure.
+
+6
+00:00:24,474 --> 00:00:26,734
+Step three: the design submission.
+
+7
+00:00:26,995 --> 00:00:33,543
+A reviewer checks the documents, and many systems award a design-stage or pre-certification here.
+
+8
+00:00:34,737 --> 00:00:36,380
+Step four: construction.
+
+9
+00:00:36,640 --> 00:00:41,993
+The site collects proof: invoices, test reports, photos and commissioning records.
+
+10
+00:00:42,631 --> 00:00:46,258
+Step five: the final review, often with a site audit.
+
+11
+00:00:46,518 --> 00:00:49,484
+Only then is the final certificate issued.
+
+12
+00:00:50,526 --> 00:00:54,621
+So when a project says certified, ask which step it has really reached.
+

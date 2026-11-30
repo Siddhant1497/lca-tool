@@ -1,0 +1,48 @@
+1
+00:00:00,789 --> 00:00:03,263
+This building has an EDGE certificate.
+
+2
+00:00:03,524 --> 00:00:06,062
+Here's how to read what it actually says.
+
+3
+00:00:07,105 --> 00:00:15,852
+An EDGE certificate shows three savings, compared with a typical local building: energy, water, and the embodied energy in materials.
+
+4
+00:00:16,579 --> 00:00:21,059
+To be certified, each of the three has to be at least 20 percent better.
+
+5
+00:00:22,105 --> 00:00:26,478
+EDGE Advanced goes further, with at least 40 percent energy savings.
+
+6
+00:00:27,632 --> 00:00:31,984
+And EDGE Zero Carbon adds renewable energy to cover the rest.
+
+7
+00:00:32,243 --> 00:00:35,165
+Check the current protocol for the exact rules.
+
+8
+00:00:36,316 --> 00:00:39,237
+So read the three numbers, not just the badge.
+
+9
+00:00:39,497 --> 00:00:45,088
+Fifty percent energy and twenty percent water is a very different building from the reverse.
+
+10
+00:00:45,789 --> 00:00:46,920
+One more thing.
+
+11
+00:00:47,179 --> 00:00:50,145
+A design-stage certificate is a prediction.
+
+12
+00:00:50,405 --> 00:00:53,840
+The final certificate means an auditor checked the site.
+
