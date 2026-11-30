@@ -1,0 +1,294 @@
+{
+ "html": "ep.html",
+ "out": "p5-5-a-day-as-an-edge-auditor",
+ "fps": 60,
+ "size": [
+  1080,
+  1920
+ ],
+ "voice": "bm_george",
+ "speed": 1.06,
+ "outro": 5.0,
+ "series_file": "series_p5.json",
+ "voices": {},
+ "narration": [
+  "What does an EDGE auditor actually check? Here's a typical site day.",
+  "It starts at the desk: the project's EDGE inputs, drawings, specifications and invoices, measure by measure.",
+  "On site, the auditor checks that the glass, the insulation and the shading match what was claimed.",
+  "In the bathrooms, the taps and showers: are they the low-flow fittings in the documents?",
+  "Lights, fans, the air conditioning and solar water heaters: model numbers and ratings are noted and photographed.",
+  "Anything that doesn't match becomes a comment. The team fixes it, or the inputs are corrected.",
+  "The certificate is only as good as that site day. Next: the skills to start this career."
+ ],
+ "spec": {
+  "ep": 5,
+  "seriesName": "CAREERS IN GREEN BUILDING",
+  "tabsAt": "It starts at the desk",
+  "emph": [
+   "desk",
+   "site",
+   "low-flow",
+   "photographed",
+   "comment"
+  ],
+  "scenes": [
+   {
+    "plate": "auditor_site",
+    "items": [
+     {
+      "type": "head",
+      "lines": [
+       "One site",
+       {
+        "s": "day.",
+        "i": 1,
+        "c": "sand"
+       }
+      ],
+      "at": 0.3,
+      "thump": 1
+     }
+    ]
+   },
+   {
+    "at": "It starts at the desk",
+    "plate": "reviewer_desk",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "1 · DESK REVIEW"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Inputs",
+       {
+        "s": "vs papers.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "check",
+      "rows": [
+       {
+        "text": "EDGE inputs",
+        "at": "EDGE inputs"
+       },
+       {
+        "text": "drawings + specs",
+        "at": "drawings"
+       },
+       {
+        "text": "invoices",
+        "at": "invoices"
+       }
+      ],
+      "y": 740,
+      "gap": 105,
+      "serif": false,
+      "size": 32
+     }
+    ]
+   },
+   {
+    "at": "On site, the auditor",
+    "plate": "auditor_site",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "2 · ENVELOPE"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "As",
+       {
+        "s": "claimed?",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "check",
+      "rows": [
+       {
+        "text": "glass",
+        "at": "the glass"
+       },
+       {
+        "text": "insulation",
+        "at": "insulation"
+       },
+       {
+        "text": "shading",
+        "at": "shading"
+       }
+      ],
+      "y": 740,
+      "gap": 105,
+      "serif": false,
+      "size": 32
+     }
+    ]
+   },
+   {
+    "at": "In the bathrooms",
+    "plate": "au_tap",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "3 · WATER"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Low-flow",
+       {
+        "s": "fitted?",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "tag",
+      "text": "taps + showers vs documents",
+      "y": 730,
+      "at": "taps and showers"
+     },
+     {
+      "type": "lottie",
+      "code": "1f4a7",
+      "x": 800,
+      "y": 1060,
+      "size": 220,
+      "at": "low-flow"
+     }
+    ]
+   },
+   {
+    "at": "Lights, fans",
+    "plate": "evening_home",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "4 · ENERGY"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Note it.",
+       {
+        "s": "Photograph it.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "check",
+      "rows": [
+       {
+        "text": "lights + fans",
+        "at": "Lights, fans"
+       },
+       {
+        "text": "AC",
+        "at": "air conditioning"
+       },
+       {
+        "text": "solar water heaters",
+        "at": "solar water"
+       },
+       {
+        "text": "model numbers + photos",
+        "at": "photographed"
+       }
+      ],
+      "y": 740,
+      "gap": 105,
+      "serif": false,
+      "size": 32
+     }
+    ]
+   },
+   {
+    "at": "Anything that doesn't",
+    "page": "cream",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "5 · COMMENTS"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Fix it,",
+       {
+        "s": "or correct it.",
+        "i": 1,
+        "c": "terra"
+       }
+      ]
+     },
+     {
+      "type": "check",
+      "rows": [
+       {
+        "text": "mismatch → comment",
+        "at": "becomes a comment"
+       },
+       {
+        "text": "team fixes it",
+        "at": "team fixes"
+       },
+       {
+        "text": "or inputs corrected",
+        "at": "inputs are corrected"
+       }
+      ],
+      "y": 760,
+      "gap": 110,
+      "serif": false,
+      "size": 32
+     }
+    ]
+   },
+   {
+    "at": "The certificate is only",
+    "page": "cream",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "THE POINT"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Only as good",
+       {
+        "s": "as the site day.",
+        "i": 1,
+        "c": "terra"
+       }
+      ],
+      "at": 0.2,
+      "thump": 1
+     },
+     {
+      "type": "lottie",
+      "code": "2705",
+      "x": 540,
+      "y": 1050,
+      "size": 260,
+      "at": "site day"
+     }
+    ]
+   }
+  ],
+  "next": "Skills to start|a green career"
+ }
+}

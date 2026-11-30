@@ -1,0 +1,319 @@
+{
+ "html": "ep.html",
+ "out": "p4-6-what-is-an-lca",
+ "fps": 60,
+ "size": [
+  1080,
+  1920
+ ],
+ "voice": "bm_george",
+ "speed": 1.06,
+ "outro": 5.0,
+ "series_file": "series_p4.json",
+ "voices": {},
+ "narration": [
+  "An EPD tells you the carbon of one product. A life cycle assessment tells the whole story of a building.",
+  "An LCA counts the environmental impact of something across its whole life: making it, using it, and what happens at the end.",
+  "For buildings, the standard EN 15978 splits that life into stages: materials, construction, use, end of life, and reuse and recycling.",
+  "ISO 14040 and 14044 set four steps: goal and scope, inventory, impact assessment, and interpretation.",
+  "Carbon is the impact most people ask about, but an LCA covers others too, like ozone depletion and acidification.",
+  "In LEED version 4.1, an LCA can earn points by cutting at least 10 percent in three of six impact categories, one of them global warming.",
+  "The real power of an LCA is timing. Run it at the design stage, while you can still change the materials."
+ ],
+ "spec": {
+  "ep": 6,
+  "seriesName": "THE CARBON YOU CAN'T SEE",
+  "tabsAt": "An LCA counts",
+  "emph": [
+   "LCA",
+   "whole",
+   "four",
+   "10",
+   "percent",
+   "design"
+  ],
+  "scenes": [
+   {
+    "plate": "lca_life",
+    "items": [
+     {
+      "type": "head",
+      "lines": [
+       "The whole",
+       {
+        "s": "story.",
+        "i": 1,
+        "c": "sand"
+       }
+      ],
+      "at": 0.3,
+      "thump": 1
+     }
+    ]
+   },
+   {
+    "at": "An LCA counts",
+    "page": "cream",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "LIFE CYCLE ASSESSMENT"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Cradle",
+       {
+        "s": "to grave.",
+        "i": 1,
+        "c": "terra"
+       }
+      ]
+     },
+     {
+      "type": "check",
+      "rows": [
+       {
+        "text": "making it",
+        "at": "making it"
+       },
+       {
+        "text": "using it",
+        "at": "using it"
+       },
+       {
+        "text": "end of life",
+        "at": "what happens at the end"
+       }
+      ],
+      "y": 760,
+      "gap": 110,
+      "serif": false,
+      "size": 32
+     }
+    ]
+   },
+   {
+    "at": "For buildings",
+    "plate": "lca_life",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "EN 15978 · STAGES"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Five",
+       {
+        "s": "stages.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "check",
+      "rows": [
+       {
+        "text": "A1–A3 · materials",
+        "at": "materials,"
+       },
+       {
+        "text": "A4–A5 · construction",
+        "at": "construction,"
+       },
+       {
+        "text": "B · use",
+        "at": "use,"
+       },
+       {
+        "text": "C · end of life",
+        "at": "end of life"
+       },
+       {
+        "text": "D · reuse + recycling",
+        "at": "reuse and recycling"
+       }
+      ],
+      "y": 730,
+      "gap": 92,
+      "serif": false,
+      "size": 32
+     }
+    ]
+   },
+   {
+    "at": "ISO 14040 and",
+    "page": "cream",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "ISO 14040 / 14044"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Four",
+       {
+        "s": "steps.",
+        "i": 1,
+        "c": "terra"
+       }
+      ]
+     },
+     {
+      "type": "check",
+      "rows": [
+       {
+        "text": "1 · goal and scope",
+        "at": "goal and scope"
+       },
+       {
+        "text": "2 · inventory",
+        "at": "inventory"
+       },
+       {
+        "text": "3 · impact assessment",
+        "at": "impact assessment"
+       },
+       {
+        "text": "4 · interpretation",
+        "at": "interpretation"
+       }
+      ],
+      "y": 760,
+      "gap": 105,
+      "serif": false,
+      "size": 32
+     }
+    ]
+   },
+   {
+    "at": "Carbon is the impact",
+    "plate": "quarry",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "NOT ONLY CARBON"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "More than",
+       {
+        "s": "carbon.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "check",
+      "rows": [
+       {
+        "text": "global warming",
+        "at": "Carbon is"
+       },
+       {
+        "text": "ozone depletion",
+        "at": "ozone depletion"
+       },
+       {
+        "text": "acidification",
+        "at": "acidification"
+       }
+      ],
+      "y": 740,
+      "gap": 105,
+      "serif": false,
+      "size": 32
+     }
+    ]
+   },
+   {
+    "at": "In LEED version 4.1",
+    "page": "forest",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "ONE LEED PATH",
+      "color": "sand"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Beat the",
+       {
+        "s": "baseline.",
+        "i": 1,
+        "c": "sand"
+       }
+      ],
+      "at": 0.2,
+      "size": 120
+     },
+     {
+      "type": "big",
+      "text": "10%",
+      "x": 90,
+      "align": "left",
+      "y": 800,
+      "size": 210,
+      "color": "sand",
+      "at": "10 percent"
+     },
+     {
+      "type": "tag",
+      "text": "in 3 of 6 impact categories",
+      "y": 890,
+      "at": "three of six",
+      "style": "plain",
+      "size": 30
+     },
+     {
+      "type": "tag",
+      "text": "one must be global warming · LEED v4.1",
+      "y": 990,
+      "at": "global warming",
+      "style": "caps",
+      "bg": "sand",
+      "size": 24
+     }
+    ]
+   },
+   {
+    "at": "The real power",
+    "plate": "ep6_plans",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "THE TIMING"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Design stage.",
+       {
+        "s": "Still changeable.",
+        "i": 1,
+        "c": "sand"
+       }
+      ],
+      "at": 0.2,
+      "thump": 1
+     },
+     {
+      "type": "lottie",
+      "code": "2705",
+      "x": 800,
+      "y": 1060,
+      "size": 220,
+      "at": "change the materials"
+     }
+    ]
+   }
+  ],
+  "next": "Low-carbon cement|and steel"
+ }
+}

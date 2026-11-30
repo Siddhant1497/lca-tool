@@ -1,0 +1,305 @@
+{
+ "html": "ep.html",
+ "out": "p5-6-skills-to-start",
+ "fps": 60,
+ "size": [
+  1080,
+  1920
+ ],
+ "voice": "bm_george",
+ "speed": 1.06,
+ "outro": 5.0,
+ "series_file": "series_p5.json",
+ "voices": {},
+ "narration": [
+  "Want to work in green buildings? These are the skills that matter most.",
+  "One: building physics. How heat, light, air and water move through a building.",
+  "Two: the codes and ratings. India's building energy code, and rating systems like IGBC, GRIHA, LEED and EDGE.",
+  "Three: tools. Energy and daylight simulation, LCA software, and a lot of Excel.",
+  "Four: site sense. Knowing what a window, a pump or an air conditioner looks like when it's installed right.",
+  "Five: writing. Clear reports and narratives get projects through review.",
+  "Pick one credential, like IGBC AP, LEED Green Associate, GRIHA CP or EDGE Expert, and build one skill at a time."
+ ],
+ "spec": {
+  "ep": 6,
+  "seriesName": "CAREERS IN GREEN BUILDING",
+  "tabsAt": "One: building physics",
+  "emph": [
+   "One",
+   "Two",
+   "Three",
+   "Four",
+   "Five",
+   "credential"
+  ],
+  "scenes": [
+   {
+    "plate": "career_paths",
+    "items": [
+     {
+      "type": "head",
+      "lines": [
+       "Skills",
+       {
+        "s": "that matter.",
+        "i": 1,
+        "c": "sand"
+       }
+      ],
+      "at": 0.3,
+      "thump": 1
+     },
+     {
+      "type": "lottie",
+      "code": "1f4aa",
+      "x": 800,
+      "y": 1060,
+      "size": 220,
+      "at": "matter most"
+     }
+    ],
+    "scrim": [
+     0.92,
+     0.45,
+     900
+    ]
+   },
+   {
+    "at": "One: building physics",
+    "plate": "shade_window",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "1 · BUILDING PHYSICS"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "How it",
+       {
+        "s": "behaves.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "check",
+      "rows": [
+       {
+        "text": "heat",
+        "at": "heat"
+       },
+       {
+        "text": "light",
+        "at": "light,"
+       },
+       {
+        "text": "air",
+        "at": "air"
+       },
+       {
+        "text": "water",
+        "at": "water move"
+       }
+      ],
+      "y": 740,
+      "gap": 105,
+      "serif": false,
+      "size": 32
+     }
+    ]
+   },
+   {
+    "at": "Two: the codes",
+    "plate": "india_public",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "2 · CODES + RATINGS"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Know the",
+       {
+        "s": "rules.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "tag",
+      "text": "building energy code",
+      "y": 730,
+      "at": "energy code"
+     },
+     {
+      "type": "tag",
+      "text": "IGBC · GRIHA · LEED · EDGE",
+      "y": 830,
+      "at": "IGBC",
+      "style": "caps",
+      "bg": "terra",
+      "fg": "white"
+     }
+    ],
+    "scrim": [
+     0.92,
+     0.45,
+     900
+    ]
+   },
+   {
+    "at": "Three: tools",
+    "plate": "sim_screen",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "3 · TOOLS"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Learn the",
+       {
+        "s": "tools.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "check",
+      "rows": [
+       {
+        "text": "energy + daylight simulation",
+        "at": "Energy and"
+       },
+       {
+        "text": "LCA software",
+        "at": "LCA software"
+       },
+       {
+        "text": "Excel",
+        "at": "Excel"
+       }
+      ],
+      "y": 740,
+      "gap": 105,
+      "serif": false,
+      "size": 32
+     }
+    ]
+   },
+   {
+    "at": "Four: site sense",
+    "plate": "auditor_site",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "4 · SITE SENSE"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Know it",
+       {
+        "s": "on site.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "tag",
+      "text": "installed right?",
+      "y": 730,
+      "at": "installed right"
+     }
+    ]
+   },
+   {
+    "at": "Five: writing",
+    "plate": "annual_report",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "5 · WRITING"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Write",
+       {
+        "s": "clearly.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "tag",
+      "text": "clear reports pass review",
+      "y": 730,
+      "at": "Clear reports"
+     }
+    ]
+   },
+   {
+    "at": "Pick one credential",
+    "page": "cream",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "START HERE"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "One credential.",
+       {
+        "s": "One skill.",
+        "i": 1,
+        "c": "terra"
+       }
+      ],
+      "at": 0.2,
+      "thump": 1
+     },
+     {
+      "type": "check",
+      "rows": [
+       {
+        "text": "IGBC AP",
+        "at": "IGBC AP"
+       },
+       {
+        "text": "LEED Green Associate",
+        "at": "LEED Green"
+       },
+       {
+        "text": "GRIHA CP",
+        "at": "GRIHA CP"
+       },
+       {
+        "text": "EDGE Expert",
+        "at": "EDGE Expert"
+       }
+      ],
+      "y": 760,
+      "gap": 100,
+      "serif": false,
+      "size": 32
+     }
+    ]
+   }
+  ],
+  "endLines": [
+   "Next playlist:",
+   "ESG and reporting."
+  ],
+  "endNote": "↑ next playlist: ESG and Carbon Reporting"
+ }
+}

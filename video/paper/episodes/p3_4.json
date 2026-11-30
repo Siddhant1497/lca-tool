@@ -60,12 +60,25 @@
       "color": "sand"
      },
      {
+      "type": "head",
+      "lines": [
+       "Made for",
+       {
+        "s": "India.",
+        "i": 1,
+        "c": "sand"
+       }
+      ],
+      "at": 0.2,
+      "size": 120
+     },
+     {
       "type": "big",
       "text": "2007",
       "x": 90,
       "align": "left",
       "y": 800,
-      "size": 260,
+      "size": 210,
       "color": "sand",
       "at": "in 2007"
      },
@@ -99,7 +112,7 @@
      {
       "type": "head",
       "lines": [
-       "Government",
+       "For public",
        {
         "s": "buildings.",
         "i": 1,

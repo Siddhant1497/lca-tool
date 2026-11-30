@@ -1,0 +1,331 @@
+{
+ "html": "ep.html",
+ "out": "p4-7-low-carbon-cement-and-steel",
+ "fps": 60,
+ "size": [
+  1080,
+  1920
+ ],
+ "voice": "bm_george",
+ "speed": 1.06,
+ "outro": 5.0,
+ "series_file": "series_p4.json",
+ "voices": {},
+ "narration": [
+  "Two materials carry much of a building's embodied carbon: cement and steel.",
+  "Cement alone produces around 8 percent of global CO2, according to Chatham House. Most of that comes from making clinker, the heart of cement.",
+  "So the fix starts with less clinker. Blended cements replace part of it with fly ash or slag, industrial by-products.",
+  "A newer blend, limestone calcined clay cement, or LC3, can cut emissions by up to 40 percent compared with ordinary Portland cement.",
+  "For steel, the route matters. Blast furnace steel emits about 2.3 tonnes of CO2 per tonne. Scrap melted in an electric arc furnace, about 0.7.",
+  "On a project, ask for blended cement where the design allows, specify recycled steel, and check the EPDs.",
+  "And use less of both. Good structural design is the cheapest low-carbon material there is."
+ ],
+ "spec": {
+  "ep": 7,
+  "seriesName": "THE CARBON YOU CAN'T SEE",
+  "tabsAt": "Cement alone",
+  "emph": [
+   "8",
+   "percent",
+   "clinker",
+   "40",
+   "2.3",
+   "0.7"
+  ],
+  "scenes": [
+   {
+    "plate": "cement_kiln",
+    "items": [
+     {
+      "type": "head",
+      "lines": [
+       "Cement.",
+       {
+        "s": "And steel.",
+        "i": 1,
+        "c": "sand"
+       }
+      ],
+      "at": 0.3,
+      "thump": 1
+     }
+    ]
+   },
+   {
+    "at": "Cement alone",
+    "page": "forest",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "CEMENT",
+      "color": "sand"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Global",
+       {
+        "s": "share.",
+        "i": 1,
+        "c": "sand"
+       }
+      ],
+      "at": 0.2,
+      "size": 120
+     },
+     {
+      "type": "big",
+      "text": "~8%",
+      "x": 90,
+      "align": "left",
+      "y": 800,
+      "size": 210,
+      "color": "sand",
+      "at": "around 8 percent"
+     },
+     {
+      "type": "tag",
+      "text": "of global CO₂ · Chatham House",
+      "y": 890,
+      "at": "Chatham House",
+      "style": "plain",
+      "size": 30
+     },
+     {
+      "type": "tag",
+      "text": "over half from clinker",
+      "y": 990,
+      "at": "clinker",
+      "style": "caps",
+      "bg": "sand",
+      "size": 26
+     }
+    ]
+   },
+   {
+    "at": "So the fix starts",
+    "plate": "blended_bags",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "BLENDED CEMENT"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Less",
+       {
+        "s": "clinker.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "check",
+      "rows": [
+       {
+        "text": "fly ash (PPC)",
+        "at": "fly ash"
+       },
+       {
+        "text": "slag (PSC)",
+        "at": "slag"
+       },
+       {
+        "text": "industrial by-products",
+        "at": "by-products"
+       }
+      ],
+      "y": 740,
+      "gap": 105,
+      "serif": false,
+      "size": 32
+     }
+    ]
+   },
+   {
+    "at": "A newer blend",
+    "page": "cream",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "LC3"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "A newer",
+       {
+        "s": "blend.",
+        "i": 1,
+        "c": "terra"
+       }
+      ],
+      "at": 0.2,
+      "size": 120
+     },
+     {
+      "type": "big",
+      "text": "up to 40%",
+      "x": 90,
+      "align": "left",
+      "y": 800,
+      "size": 180,
+      "color": "terra",
+      "at": "up to 40 percent"
+     },
+     {
+      "type": "tag",
+      "text": "lower CO₂ than ordinary Portland cement",
+      "y": 890,
+      "at": "ordinary Portland",
+      "style": "plain",
+      "size": 28
+     },
+     {
+      "type": "tag",
+      "text": "limestone + calcined clay · RMI",
+      "y": 990,
+      "at": "limestone calcined",
+      "style": "caps",
+      "bg": "sand",
+      "size": 24
+     }
+    ]
+   },
+   {
+    "at": "For steel, the route",
+    "page": "cream",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "STEEL · t CO₂ PER t"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "The route",
+       {
+        "s": "matters.",
+        "i": 1,
+        "c": "terra"
+       }
+      ]
+     },
+     {
+      "type": "bars",
+      "x": 110,
+      "y": 880,
+      "w": 600,
+      "max": 2.5,
+      "gap": 170,
+      "rows": [
+       {
+        "label": "BLAST FURNACE",
+        "value": 2.3,
+        "text": "~2.3",
+        "color": "terra",
+        "at": "about 2.3"
+       },
+       {
+        "label": "SCRAP EAF",
+        "value": 0.7,
+        "text": "~0.7",
+        "color": "moss",
+        "at": "about 0.7"
+       }
+      ]
+     },
+     {
+      "type": "tag",
+      "text": "worldsteel data, via IRENA",
+      "y": 1300,
+      "at": "electric arc",
+      "style": "caps",
+      "bg": "sand",
+      "size": 24
+     }
+    ]
+   },
+   {
+    "at": "On a project",
+    "plate": "steel_eaf",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "ON A PROJECT"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Ask",
+       {
+        "s": "for it.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "check",
+      "rows": [
+       {
+        "text": "blended cement",
+        "at": "blended cement"
+       },
+       {
+        "text": "recycled steel",
+        "at": "recycled steel"
+       },
+       {
+        "text": "check the EPDs",
+        "at": "check the EPDs"
+       }
+      ],
+      "y": 740,
+      "gap": 105,
+      "serif": false,
+      "size": 32
+     }
+    ]
+   },
+   {
+    "at": "And use less",
+    "plate": "site",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "THE CHEAPEST FIX"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Use",
+       {
+        "s": "less.",
+        "i": 1,
+        "c": "sand"
+       }
+      ],
+      "at": 0.2,
+      "thump": 1
+     },
+     {
+      "type": "lottie",
+      "code": "1f4aa",
+      "x": 800,
+      "y": 1060,
+      "size": 220,
+      "at": "cheapest"
+     }
+    ]
+   }
+  ],
+  "endLines": [
+   "Next playlist:",
+   "Green careers."
+  ],
+  "endNote": "↑ next playlist: Careers in Green Building"
+ }
+}

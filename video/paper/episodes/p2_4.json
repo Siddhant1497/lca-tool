@@ -110,6 +110,19 @@
       "text": "REFLECTS SUNLIGHT"
      },
      {
+      "type": "head",
+      "lines": [
+       "Reflect",
+       {
+        "s": "the sun.",
+        "i": 1,
+        "c": "terra"
+       }
+      ],
+      "at": 0.2,
+      "size": 120
+     },
+     {
       "type": "bars",
       "x": 110,
       "y": 880,
@@ -154,12 +167,25 @@
       "color": "sand"
      },
      {
+      "type": "head",
+      "lines": [
+       "Cooler",
+       {
+        "s": "inside.",
+        "i": 1,
+        "c": "sand"
+       }
+      ],
+      "at": 0.2,
+      "size": 120
+     },
+     {
       "type": "big",
       "text": "2–4 °C",
       "x": 90,
       "align": "left",
       "y": 800,
-      "size": 230,
+      "size": 210,
       "color": "sand",
       "at": "2 to 4"
      },

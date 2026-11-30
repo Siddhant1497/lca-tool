@@ -123,12 +123,25 @@
       "color": "sand"
      },
      {
+      "type": "head",
+      "lines": [
+       "Real",
+       {
+        "s": "cuts.",
+        "i": 1,
+        "c": "sand"
+       }
+      ],
+      "at": 0.2,
+      "size": 120
+     },
+     {
       "type": "big",
       "text": "90%+",
       "x": 90,
       "align": "left",
       "y": 800,
-      "size": 250,
+      "size": 210,
       "color": "sand",
       "at": "at least 90"
      },
@@ -234,7 +247,7 @@
         "c": "terra"
        }
       ],
-      "at": "If a pledge",
+      "at": 0.2,
       "thump": 1
      },
      {
