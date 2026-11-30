@@ -276,6 +276,14 @@
       ],
       "at": 0.2,
       "thump": 1
+     },
+     {
+      "type": "lottie",
+      "code": "1f9e0",
+      "x": 540,
+      "y": 1050,
+      "size": 260,
+      "at": "part analyst"
      }
     ]
    }
