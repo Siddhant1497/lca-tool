@@ -3,46 +3,46 @@
 Two materials carry much of a building's embodied carbon: cement and steel.
 
 2
-00:00:07,105 --> 00:00:12,993
-Cement alone produces around 8 percent of global CO2, according to Chatham House.
+00:00:07,105 --> 00:00:14,679
+Cement alone produces around 7 to 8 percent of global CO2, according to Chatham House and the IEA.
 
 3
-00:00:13,253 --> 00:00:17,007
+00:00:14,939 --> 00:00:18,693
 Most of that comes from making clinker, the heart of cement.
 
 4
-00:00:18,158 --> 00:00:20,376
+00:00:19,736 --> 00:00:21,955
 So the fix starts with less clinker.
 
 5
-00:00:20,637 --> 00:00:26,246
+00:00:22,216 --> 00:00:27,826
 Blended cements replace part of it with fly ash or slag, industrial by-products.
 
 6
-00:00:26,841 --> 00:00:36,634
+00:00:28,420 --> 00:00:38,213
 A newer blend, limestone calcined clay cement, or LC3, can cut emissions by up to 40 percent compared with ordinary Portland cement.
 
 7
-00:00:37,895 --> 00:00:39,835
+00:00:39,473 --> 00:00:41,414
 For steel, the route matters.
 
 8
-00:00:40,095 --> 00:00:45,173
+00:00:41,674 --> 00:00:46,752
 Blast furnace steel emits about 2.3 tonnes of CO2 per tonne.
 
 9
-00:00:45,432 --> 00:00:50,084
+00:00:47,012 --> 00:00:51,662
 Scrap melted in an electric arc furnace, about 0.7.
 
 10
-00:00:51,316 --> 00:00:58,569
+00:00:52,895 --> 00:01:00,148
 On a project, ask for blended cement where the design allows, specify recycled steel, and check the EPDs.
 
 11
-00:00:59,210 --> 00:01:00,896
+00:01:00,789 --> 00:01:02,475
 And use less of both.
 
 12
-00:01:01,155 --> 00:01:05,784
+00:01:02,734 --> 00:01:07,364
 Good structural design is the cheapest low-carbon material there is.
 
