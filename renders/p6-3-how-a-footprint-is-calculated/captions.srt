@@ -1,0 +1,44 @@
+1
+00:00:00,789 --> 00:00:03,285
+How do you calculate a carbon footprint?
+
+2
+00:00:03,544 --> 00:00:07,512
+It's one simple multiplication, done carefully, many times.
+
+3
+00:00:08,683 --> 00:00:11,606
+Activity data times emission factor.
+
+4
+00:00:11,867 --> 00:00:18,565
+Activity data is how much you used: units of electricity, litres of diesel, tonnes of cement.
+
+5
+00:00:19,736 --> 00:00:27,097
+The emission factor turns that into carbon: kilograms of CO2 equivalent per unit, per litre, or per tonne.
+
+6
+00:00:28,420 --> 00:00:37,594
+For grid electricity in India, the factor comes from the Central Electricity Authority's CO2 database, which is updated over time.
+
+7
+00:00:38,683 --> 00:00:41,905
+Multiply, add it all up, and you have a footprint.
+
+8
+00:00:42,165 --> 00:00:44,341
+The hard part isn't the maths.
+
+9
+00:00:44,601 --> 00:00:47,929
+It's complete, accurate data, and the right factors.
+
+10
+00:00:48,947 --> 00:00:54,792
+Good practice: set the boundary, use the same method every year, and record every source.
+
+11
+00:00:56,052 --> 00:00:59,509
+Measure it right once, and every year after gets easier.
+

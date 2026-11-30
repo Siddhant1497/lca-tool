@@ -1,0 +1,40 @@
+1
+00:00:00,789 --> 00:00:04,331
+Every company's carbon is sorted into three boxes.
+
+2
+00:00:04,591 --> 00:00:06,447
+Here's how it works for a building.
+
+3
+00:00:07,105 --> 00:00:15,446
+Scope 1 is what you burn or release yourself: diesel in the generator, gas in the kitchen, and refrigerant that leaks from the AC.
+
+4
+00:00:16,579 --> 00:00:19,202
+Scope 2 is the electricity you buy.
+
+5
+00:00:19,463 --> 00:00:23,132
+The coal is burned at the power plant, but it's counted against you.
+
+6
+00:00:24,474 --> 00:00:33,774
+Scope 3 is everything else in your value chain: the cement and steel in construction, your tenants' energy, waste, business travel and commuting.
+
+7
+00:00:34,737 --> 00:00:36,656
+And it's usually the biggest.
+
+8
+00:00:36,917 --> 00:00:45,066
+A CDP report found companies' supply chain emissions were, on average, 26 times their operational emissions.
+
+9
+00:00:45,789 --> 00:00:51,975
+These boxes come from the GHG Protocol, the standard behind most corporate carbon reporting.
+
+10
+00:00:52,895 --> 00:00:56,222
+Know your three scopes, and you know where to start cutting.
+

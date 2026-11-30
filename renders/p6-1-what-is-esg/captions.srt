@@ -1,0 +1,48 @@
+1
+00:00:00,789 --> 00:00:03,584
+ESG is everywhere in business news.
+
+2
+00:00:03,843 --> 00:00:06,447
+Here's what the three letters actually mean.
+
+3
+00:00:07,105 --> 00:00:11,351
+E is environmental: energy, emissions, water and waste.
+
+4
+00:00:11,611 --> 00:00:15,643
+S is social: workers, safety, communities and customers.
+
+5
+00:00:15,903 --> 00:00:21,214
+G is governance: how the company is run, who is accountable, and whether it's honest.
+
+6
+00:00:22,105 --> 00:00:31,428
+The term took off in 2004, in a UN Global Compact report called Who Cares Wins, backed by major financial institutions.
+
+7
+00:00:32,368 --> 00:00:38,704
+Investors and lenders use ESG to judge risks that don't show up in the profit figures, yet.
+
+8
+00:00:39,473 --> 00:00:48,433
+In India, the top 1,000 listed companies report it through SEBI's Business Responsibility and Sustainability Report, the BRSR.
+
+9
+00:00:49,737 --> 00:00:52,509
+Good ESG isn't a glossy report.
+
+10
+00:00:52,770 --> 00:00:56,716
+It's real numbers, measured the same way every year, and checked.
+
+11
+00:00:57,631 --> 00:01:02,218
+For most companies, the E starts with one question: how much do we emit?
+
+12
+00:01:02,478 --> 00:01:04,653
+Next: Scope 1, 2 and 3.
+

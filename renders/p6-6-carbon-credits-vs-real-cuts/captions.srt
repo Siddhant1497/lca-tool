@@ -1,0 +1,52 @@
+1
+00:00:00,789 --> 00:00:03,499
+Can a company buy its way to net zero?
+
+2
+00:00:03,758 --> 00:00:05,679
+That's the carbon credit question.
+
+3
+00:00:06,315 --> 00:00:13,612
+A carbon credit represents one tonne of CO2 equivalent reduced, avoided or removed somewhere else.
+
+4
+00:00:13,871 --> 00:00:17,690
+India's Carbon Credit Trading Scheme uses the same unit.
+
+5
+00:00:18,946 --> 00:00:23,513
+Credits can fund real projects, like renewable energy or forests.
+
+6
+00:00:23,772 --> 00:00:25,777
+But quality varies a lot.
+
+7
+00:00:26,841 --> 00:00:34,201
+The risks: the project would have happened anyway, the carbon isn't stored for good, or the same tonne gets counted twice.
+
+8
+00:00:35,526 --> 00:00:43,164
+That's why credible net zero standards put real reductions first, and use high-quality removals only for what's left.
+
+9
+00:00:44,210 --> 00:00:50,802
+For a building, the first steps are usually the cheapest: efficiency, renewable power and refrigerant care.
+
+10
+00:00:51,063 --> 00:00:52,384
+Credits come last.
+
+11
+00:00:53,683 --> 00:00:54,643
+Cut first.
+
+12
+00:00:54,904 --> 00:00:56,142
+Offset last.
+
+13
+00:00:56,402 --> 00:00:59,366
+And always ask which one a claim really is.
+

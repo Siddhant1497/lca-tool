@@ -1,0 +1,32 @@
+1
+00:00:00,789 --> 00:00:05,652
+If you work with a listed company in India, you'll hear four letters: BRSR.
+
+2
+00:00:06,315 --> 00:00:10,454
+It's SEBI's Business Responsibility and Sustainability Report.
+
+3
+00:00:10,714 --> 00:00:16,751
+The top 1,000 listed companies by market value must publish it with their annual report.
+
+4
+00:00:17,367 --> 00:00:22,402
+It's built on nine principles, from ethics and human rights to the environment.
+
+5
+00:00:23,684 --> 00:00:38,575
+A smaller set of key indicators, called BRSR Core, needs independent assurance or assessment, phased in from the top 150 companies up to the top 1,000 by 2026 to 27.
+
+6
+00:00:39,473 --> 00:00:47,090
+BRSR Core includes greenhouse gas emissions, energy, water, waste, and employee wellbeing and safety.
+
+7
+00:00:48,158 --> 00:00:56,435
+For suppliers and building owners, that means more requests for data: energy bills, refrigerant logs and water meter readings.
+
+8
+00:00:57,631 --> 00:01:01,493
+Clean data now saves a scramble at reporting time.
+
