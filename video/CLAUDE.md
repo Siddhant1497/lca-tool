@@ -23,7 +23,7 @@
 - No client, project or location names. Audit examples stay generic.
 
 ## Before showing anything
-0. Run `node video/paper/fitcheck.cjs`: every label must fit left of the episode tabs and no emoji may cover a label (0 too wide, 0 overlaps).
+0. Run `python3 video/paper/cuecheck.py` (cues match case-insensitively; the first occurrence wins) and `node video/paper/fitcheck.cjs`: every label must fit left of the episode tabs and no emoji may cover a label (0 too wide, 0 overlaps).
 1. Make a contact sheet: `ffmpeg -i X.mp4 -vf "fps=1/2,scale=150:266,tile=12x3" -frames:v 1 sheet.jpg`
 2. Judge only the frames. Score 1-10: hook in 2 s, phone readability, motion, variety, sound sync.
 3. Fix the 3 worst problems, re-render, repeat until every score is 8+.
