@@ -47,14 +47,6 @@
       ],
       "at": 0.3,
       "thump": 1
-     },
-     {
-      "type": "lottie",
-      "code": "1f440",
-      "x": 800,
-      "y": 1060,
-      "size": 220,
-      "at": "actually check"
      }
     ]
    },

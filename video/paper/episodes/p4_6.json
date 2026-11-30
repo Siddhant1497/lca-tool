@@ -14,10 +14,10 @@
  "narration": [
   "An EPD tells you the carbon of one product. A life cycle assessment tells the whole story of a building.",
   "An LCA counts the environmental impact of something across its whole life: making it, using it, and what happens at the end.",
-  "For buildings, the European standard EN 15978 splits that life into stages: materials, construction, use, end of life, and a separate module for reuse and recycling.",
-  "Under ISO 14040 and 14044, every LCA has four steps. Set the goal and scope. Build the inventory of materials and energy. Assess the impacts. Then interpret the results.",
+  "For buildings, the standard EN 15978 splits that life into stages: materials, construction, use, end of life, and reuse and recycling.",
+  "ISO 14040 and 14044 set four steps: goal and scope, inventory, impact assessment, and interpretation.",
   "Carbon is the impact most people ask about, but an LCA covers others too, like ozone depletion and acidification.",
-  "In LEED version 4.1, a whole-building LCA can earn points by showing at least a 10 percent cut in three of six impact categories against a baseline, one of them global warming.",
+  "In LEED version 4.1, an LCA can earn points by cutting at least 10 percent in three of six impact categories, one of them global warming.",
   "The real power of an LCA is timing. Run it at the design stage, while you can still change the materials."
  ],
  "spec": {
@@ -144,7 +144,7 @@
     ]
    },
    {
-    "at": "Under ISO 14040",
+    "at": "ISO 14040 and",
     "page": "cream",
     "items": [
      {
@@ -171,15 +171,15 @@
        },
        {
         "text": "2 · inventory",
-        "at": "Build the inventory"
+        "at": "inventory"
        },
        {
         "text": "3 · impact assessment",
-        "at": "Assess the impacts"
+        "at": "impact assessment"
        },
        {
         "text": "4 · interpretation",
-        "at": "interpret"
+        "at": "interpretation"
        }
       ],
       "y": 760,
