@@ -164,7 +164,9 @@ function note(g, t, t0, text, x, y, size, o = {}) {
   const p = seg(t, t0, t0 + (o.dur || .55)); if (p <= 0) return; const q = o.out ? seg(t, o.out, o.out + .3) : 0; if (q >= 1) return;
   g.save(); g.globalAlpha *= 1 - q; g.translate(x, y); g.rotate(o.rot ?? -.04); g.font = `700 ${size}px Caveat`; const tw = g.measureText(text).width, ax = o.align === 'center' ? .5 : o.align === 'right' ? 1 : 0;
   g.beginPath(); g.rect(-tw * ax - 12, -size * 1.1, (tw + 24) * (p < 1 ? p * .98 : 1), size * 1.6); g.clip();
-  if (o.shadow !== false) { g.shadowColor = 'rgba(8,20,14,.6)'; g.shadowBlur = 10; g.shadowOffsetY = 3; }
+  if (o.shadow !== false) {  // over art: a soft ink band behind the handwriting, so it reads on any picture
+    g.save(); g.fillStyle = 'rgba(12,28,20,.52)'; g.beginPath(); g.roundRect(-tw * ax - 16, -size * .92, tw + 32, size * 1.22, size * .28); g.fill(); g.restore();
+    g.shadowColor = 'rgba(8,20,14,.7)'; g.shadowBlur = 8; g.shadowOffsetY = 2; }
   g.fillStyle = o.color || P.white; g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.fillText(text, -tw * ax, 0); g.restore();
 }
 function fit(text, max, size, font = '900', fam = 'Fraunces') { ctx.save(); ctx.font = `${font} ${size}px ${fam}`; const w = ctx.measureText(text).width; ctx.restore(); return w > max ? size * max / w : size; }
