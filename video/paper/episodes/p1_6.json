@@ -64,7 +64,7 @@
     "items": [
      {
       "type": "kicker",
-      "text": "THE WORLD",
+      "text": "BUILDINGS + CONSTRUCTION",
       "color": "sand"
      },
      {
@@ -73,7 +73,7 @@
       "y": 980,
       "r": 250,
       "value": 37,
-      "label": "of global CO₂, buildings + construction",
+      "label": "of global CO₂ emissions",
       "at": 0.3,
       "landAt": "about 37 percent"
      },
@@ -133,6 +133,19 @@
      {
       "type": "kicker",
       "text": "INDIA"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "India's",
+       {
+        "s": "buildings.",
+        "i": 1,
+        "c": "terra"
+       }
+      ],
+      "at": 0.2,
+      "size": 120
      },
      {
       "type": "big",
