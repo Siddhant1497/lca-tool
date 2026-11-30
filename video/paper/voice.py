@@ -112,7 +112,7 @@ def music_bed(path, total, narration, sr, level=0.12):
     return (m / (np.abs(m).max() + 1e-9) * level).astype(np.float32)
 
 
-def loudnorm(src, dst, target=-14.0, peak=-1.5):
+def loudnorm(src, dst, target=-14.0, peak=-1.5, kw_second=False):
     """Two-pass EBU R128 normalisation to the loudness YouTube and Instagram play at (about -14 LUFS)."""
     import json as _json
     r = subprocess.run(["ffmpeg", "-hide_banner", "-i", src, "-af", f"loudnorm=I={target}:TP={peak}:LRA=11:print_format=json", "-f", "null", "-"],
@@ -121,4 +121,10 @@ def loudnorm(src, dst, target=-14.0, peak=-1.5):
     af = (f"loudnorm=I={target}:TP={peak}:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:"
           f"measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-af", af, "-ar", "48000", dst], check=True)
+    # Loud peaks (two voices, a sharp effect) can stop linear mode short of the target: measure, and do one more pass if needed.
+    r2 = subprocess.run(["ffmpeg", "-hide_banner", "-i", dst, "-af", f"loudnorm=I={target}:TP={peak}:LRA=11:print_format=json", "-f", "null", "-"],
+                        capture_output=True, text=True)
+    m2 = _json.loads(r2.stderr[r2.stderr.rindex("{"):r2.stderr.rindex("}") + 1])
+    if abs(float(m2["input_i"]) - target) > 0.5 and not kw_second:
+        tmp = dst + ".pass2.wav"; os.replace(dst, tmp); loudnorm(tmp, dst, target, peak, kw_second=True); os.remove(tmp)
     return float(m["input_i"])
