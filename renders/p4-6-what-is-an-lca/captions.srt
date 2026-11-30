@@ -1,0 +1,36 @@
+1
+00:00:00,789 --> 00:00:04,096
+An EPD tells you the carbon of one product.
+
+2
+00:00:04,355 --> 00:00:08,153
+A life cycle assessment tells the whole story of a building.
+
+3
+00:00:09,474 --> 00:00:17,879
+An LCA counts the environmental impact of something across its whole life: making it, using it, and what happens at the end.
+
+4
+00:00:18,946 --> 00:00:30,850
+For buildings, the standard EN 15978 splits that life into stages: materials, construction, use, end of life, and reuse and recycling.
+
+5
+00:00:31,579 --> 00:00:41,819
+ISO 14040 and 14044 set four steps: goal and scope, inventory, impact assessment, and interpretation.
+
+6
+00:00:42,631 --> 00:00:50,823
+Carbon is the impact most people ask about, but an LCA covers others too, like ozone depletion and acidification.
+
+7
+00:00:52,104 --> 00:01:01,790
+In LEED version 4.1, an LCA can earn points by cutting at least 10 percent in three of six impact categories, one of them global warming.
+
+8
+00:01:02,368 --> 00:01:05,227
+The real power of an LCA is timing.
+
+9
+00:01:05,486 --> 00:01:09,582
+Run it at the design stage, while you can still change the materials.
+

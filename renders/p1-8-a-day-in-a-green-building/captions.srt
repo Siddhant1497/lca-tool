@@ -1,0 +1,56 @@
+1
+00:00:00,789 --> 00:00:04,394
+Let's spend one day in a green building, and see what's different.
+
+2
+00:00:05,525 --> 00:00:06,336
+Morning.
+
+3
+00:00:06,597 --> 00:00:10,992
+Sunshades block the harsh sun, so the room stays bright without heating up.
+
+4
+00:00:11,842 --> 00:00:15,276
+In the bathroom, the taps and shower run at a lower flow.
+
+5
+00:00:15,537 --> 00:00:18,885
+You hardly notice, but the building uses less water.
+
+6
+00:00:19,736 --> 00:00:20,739
+Afternoon.
+
+7
+00:00:21,000 --> 00:00:24,114
+Insulated walls and roof keep the heat out.
+
+8
+00:00:24,373 --> 00:00:29,152
+The fan does most of the work, and the AC only tops it up, at 24.
+
+9
+00:00:30,000 --> 00:00:36,719
+On the roof, solar panels make some of the power, and rainwater is collected instead of running down the drain.
+
+10
+00:00:37,895 --> 00:00:38,704
+Evening.
+
+11
+00:00:38,965 --> 00:00:43,231
+LED lights, and sensors that switch off the lights in empty rooms.
+
+12
+00:00:44,210 --> 00:00:45,939
+Same day, same comfort.
+
+13
+00:00:46,198 --> 00:00:49,463
+Just less energy, less water, and a smaller bill.
+
+14
+00:00:49,722 --> 00:00:52,155
+Next, let's make your own home greener.
+
