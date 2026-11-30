@@ -1,0 +1,44 @@
+1
+00:00:00,789 --> 00:00:04,224
+India has its own national green building rating.
+
+2
+00:00:04,484 --> 00:00:06,062
+It's called GRIHA.
+
+3
+00:00:07,105 --> 00:00:14,935
+GRIHA was developed by TERI, and adopted by the government as the national rating system in 2007.
+
+4
+00:00:15,788 --> 00:00:19,181
+It's widely used for government and public sector buildings.
+
+5
+00:00:20,525 --> 00:00:25,262
+Buildings are scored out of 100 and rated from one to five stars.
+
+6
+00:00:25,521 --> 00:00:27,826
+Fifty points earns one star.
+
+7
+00:00:28,085 --> 00:00:30,582
+Ninety-one or more, five stars.
+
+8
+00:00:31,579 --> 00:00:39,835
+GRIHA puts a strong focus on designing for the Indian climate: passive design, daylight, water and local materials.
+
+9
+00:00:41,052 --> 00:00:47,537
+And the final rating comes after a performance check, once the building has been occupied for about a year.
+
+10
+00:00:48,158 --> 00:00:50,825
+Next: two ratings that put people first.
+
+11
+00:00:51,085 --> 00:00:52,365
+WELL and Fitwel.
+
