@@ -57,6 +57,11 @@
        0.4
       ]
      }
+    ],
+    "scrim": [
+     0.86,
+     0.45,
+     860
     ]
    },
    {
@@ -149,6 +154,11 @@
       "color": "sand",
       "at": "from the day it was built"
      }
+    ],
+    "scrim": [
+     0.86,
+     0.45,
+     860
     ]
    },
    {
@@ -200,6 +210,11 @@
       "fg": "white",
       "at": "how the car was made"
      }
+    ],
+    "scrim": [
+     0.86,
+     0.45,
+     860
     ]
    },
    {
@@ -289,6 +304,11 @@
       "size": 56,
       "at": "reading the ingredients"
      }
+    ],
+    "scrim": [
+     0.86,
+     0.45,
+     860
     ]
    },
    {
@@ -323,6 +343,11 @@
       "y": 850,
       "at": "sales pitch"
      }
+    ],
+    "scrim": [
+     0.86,
+     0.45,
+     860
     ]
    }
   ],
