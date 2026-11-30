@@ -1,0 +1,321 @@
+{
+ "html": "ep.html",
+ "out": "p1-7-your-building-shapes-your-health",
+ "fps": 60,
+ "size": [
+  1080,
+  1920
+ ],
+ "voice": "bm_george",
+ "speed": 1.06,
+ "outro": 5.0,
+ "series_file": "series_p1.json",
+ "voices": {},
+ "narration": [
+  "You spend most of your life inside buildings. So your building is part of your health.",
+  "The US Environmental Protection Agency estimates Americans spend about 90 percent of their time indoors. And some pollutants are often two to five times higher indoors than outside.",
+  "Air: cooking smoke, dust and stale air without enough ventilation can leave you tired, with a headache.",
+  "Light: daylight helps you see, focus and keep your body clock on time. Too much glare does the opposite.",
+  "Heat and noise: a room that's too hot or too loud makes sleep and work harder.",
+  "Green buildings design for all of this: fresh air, daylight, comfortable temperatures and low-emission materials. Ratings like WELL and Fitwel focus on exactly this.",
+  "At home, start simple: use the kitchen exhaust, open the windows when the outdoor air is clean, and let the daylight in."
+ ],
+ "spec": {
+  "ep": 7,
+  "seriesName": "START HERE · SUSTAINABILITY, SIMPLY",
+  "tabsAt": "The US Environmental",
+  "emph": [
+   "90",
+   "percent",
+   "five",
+   "Air",
+   "Light",
+   "daylight"
+  ],
+  "scenes": [
+   {
+    "plate": "health_room",
+    "items": [
+     {
+      "type": "head",
+      "lines": [
+       "Your building,",
+       {
+        "s": "your health.",
+        "i": 1,
+        "c": "sand"
+       }
+      ],
+      "at": 0.3,
+      "thump": 1
+     },
+     {
+      "type": "lottie",
+      "code": "1f60c",
+      "x": 860,
+      "y": 1060,
+      "size": 220,
+      "at": "your health"
+     }
+    ]
+   },
+   {
+    "at": "The US Environmental",
+    "page": "forest",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "TIME INDOORS · US",
+      "color": "sand"
+     },
+     {
+      "type": "dial",
+      "x": 540,
+      "y": 960,
+      "r": 240,
+      "value": 90,
+      "label": "of time spent indoors",
+      "at": 0.3,
+      "landAt": "about 90 percent"
+     },
+     {
+      "type": "tag",
+      "text": "some pollutants 2–5× higher indoors · US EPA",
+      "y": 1300,
+      "at": "two to five times",
+      "style": "caps",
+      "bg": "sand",
+      "size": 24
+     }
+    ]
+   },
+   {
+    "at": "Air:",
+    "plate": "kitchen",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "AIR"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Fresh",
+       {
+        "s": "air.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "check",
+      "rows": [
+       {
+        "text": "cooking smoke",
+        "at": "cooking smoke"
+       },
+       {
+        "text": "dust",
+        "at": "dust"
+       },
+       {
+        "text": "stale, unventilated air",
+        "at": "stale air"
+       }
+      ],
+      "y": 740,
+      "gap": 105,
+      "serif": false,
+      "size": 32
+     },
+     {
+      "type": "lottie",
+      "code": "1f634",
+      "x": 860,
+      "y": 1150,
+      "size": 220,
+      "at": "tired"
+     }
+    ]
+   },
+   {
+    "at": "Light:",
+    "plate": "hb_window",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "LIGHT"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Day",
+       {
+        "s": "light.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "check",
+      "rows": [
+       {
+        "text": "see and focus",
+        "at": "focus"
+       },
+       {
+        "text": "keeps your body clock",
+        "at": "body clock"
+       },
+       {
+        "text": "but avoid glare",
+        "at": "glare"
+       }
+      ],
+      "y": 740,
+      "gap": 105,
+      "serif": false,
+      "size": 32
+     }
+    ]
+   },
+   {
+    "at": "Heat and noise",
+    "plate": "hb_sun",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "HEAT + NOISE"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Too hot?",
+       {
+        "s": "Too loud?",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "lottie",
+      "code": "1f975",
+      "x": 860,
+      "y": 1060,
+      "size": 220,
+      "at": "too hot"
+     }
+    ]
+   },
+   {
+    "at": "Green buildings design",
+    "page": "cream",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "HEALTHY BUILDINGS"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Designed",
+       {
+        "s": "for people.",
+        "i": 1,
+        "c": "terra"
+       }
+      ]
+     },
+     {
+      "type": "check",
+      "rows": [
+       {
+        "text": "fresh air",
+        "at": "fresh air"
+       },
+       {
+        "text": "daylight",
+        "at": "daylight, comfortable"
+       },
+       {
+        "text": "comfortable temperatures",
+        "at": "temperatures"
+       },
+       {
+        "text": "low-emission materials",
+        "at": "low-emission"
+       }
+      ],
+      "y": 760,
+      "gap": 100,
+      "serif": false,
+      "size": 32
+     },
+     {
+      "type": "tag",
+      "text": "WELL · Fitwel",
+      "y": 1200,
+      "at": "WELL",
+      "style": "caps",
+      "bg": "sand",
+      "size": 26
+     }
+    ]
+   },
+   {
+    "at": "At home, start simple",
+    "plate": "health_room",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "AT HOME"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Start",
+       {
+        "s": "simple.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "check",
+      "rows": [
+       {
+        "text": "use the kitchen exhaust",
+        "at": "kitchen exhaust"
+       },
+       {
+        "text": "open windows when air is clean",
+        "at": "open the windows"
+       },
+       {
+        "text": "let the daylight in",
+        "at": "let the daylight"
+       }
+      ],
+      "y": 740,
+      "gap": 105,
+      "serif": false,
+      "size": 32
+     },
+     {
+      "type": "lottie",
+      "code": "1f60a",
+      "x": 860,
+      "y": 1150,
+      "size": 220,
+      "at": "daylight in"
+     }
+    ]
+   }
+  ],
+  "next": "A day in a|green building"
+ }
+}

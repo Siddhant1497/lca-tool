@@ -1,0 +1,308 @@
+{
+ "html": "ep.html",
+ "out": "p1-5-what-is-a-green-building",
+ "fps": 60,
+ "size": [
+  1080,
+  1920
+ ],
+ "voice": "bm_george",
+ "speed": 1.06,
+ "outro": 5.0,
+ "series_file": "series_p1.json",
+ "voices": {},
+ "narration": [
+  "A green building isn't a building painted green, or one covered in plants.",
+  "It's a building designed, built and run to use less energy, less water and fewer resources, while being healthier for the people inside.",
+  "It starts with design: facing the right way, shading the windows, and letting daylight in while keeping heat out.",
+  "Then the systems: efficient lights and cooling, low-flow taps, solar panels and rainwater harvesting.",
+  "Then the materials: lower-carbon cement and steel, recycled and local materials, and paints that don't pollute the air inside.",
+  "And how it's run. Even a well-designed building wastes energy if it's badly operated.",
+  "Rating systems like LEED, IGBC, GRIHA and EDGE check all of this. But first: why do buildings matter so much for the climate?"
+ ],
+ "spec": {
+  "ep": 5,
+  "seriesName": "START HERE · SUSTAINABILITY, SIMPLY",
+  "tabsAt": "It's a building",
+  "emph": [
+   "energy",
+   "water",
+   "healthier",
+   "design",
+   "run"
+  ],
+  "scenes": [
+   {
+    "plate": "gb_hero",
+    "items": [
+     {
+      "type": "head",
+      "lines": [
+       "Not painted",
+       {
+        "s": "green.",
+        "i": 1,
+        "c": "sand"
+       }
+      ],
+      "at": 0.3,
+      "thump": 1
+     },
+     {
+      "type": "lottie",
+      "code": "1f914",
+      "x": 860,
+      "y": 1060,
+      "size": 220,
+      "at": "painted green"
+     }
+    ]
+   },
+   {
+    "at": "It's a building",
+    "page": "cream",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "THE DEFINITION"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Designed,",
+       {
+        "s": "built and run.",
+        "i": 1,
+        "c": "terra"
+       }
+      ]
+     },
+     {
+      "type": "check",
+      "rows": [
+       {
+        "text": "less energy",
+        "at": "less energy"
+       },
+       {
+        "text": "less water",
+        "at": "less water"
+       },
+       {
+        "text": "fewer resources",
+        "at": "fewer resources"
+       },
+       {
+        "text": "healthier inside",
+        "at": "healthier"
+       }
+      ],
+      "y": 760,
+      "gap": 105,
+      "serif": false,
+      "size": 32
+     }
+    ]
+   },
+   {
+    "at": "It starts with design",
+    "plate": "hb_window",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "1 · DESIGN"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Design",
+       {
+        "s": "first.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "check",
+      "rows": [
+       {
+        "text": "face the right way",
+        "at": "facing"
+       },
+       {
+        "text": "shade the windows",
+        "at": "shading"
+       },
+       {
+        "text": "daylight in, heat out",
+        "at": "daylight in"
+       }
+      ],
+      "y": 740,
+      "gap": 105,
+      "serif": false,
+      "size": 32
+     }
+    ]
+   },
+   {
+    "at": "Then the systems",
+    "plate": "edge_home",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "2 · SYSTEMS"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Smart",
+       {
+        "s": "systems.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "check",
+      "rows": [
+       {
+        "text": "efficient lights + cooling",
+        "at": "efficient lights"
+       },
+       {
+        "text": "low-flow taps",
+        "at": "low-flow"
+       },
+       {
+        "text": "solar panels",
+        "at": "solar panels"
+       },
+       {
+        "text": "rainwater harvesting",
+        "at": "rainwater"
+       }
+      ],
+      "y": 740,
+      "gap": 105,
+      "serif": false,
+      "size": 32
+     },
+     {
+      "type": "lottie",
+      "code": "1f4a7",
+      "x": 860,
+      "y": 1200,
+      "size": 220,
+      "at": "rainwater"
+     }
+    ]
+   },
+   {
+    "at": "Then the materials",
+    "plate": "au_bricks",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "3 · MATERIALS"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Better",
+       {
+        "s": "materials.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "check",
+      "rows": [
+       {
+        "text": "lower-carbon cement + steel",
+        "at": "lower-carbon"
+       },
+       {
+        "text": "recycled and local",
+        "at": "recycled"
+       },
+       {
+        "text": "paints that don't pollute",
+        "at": "paints"
+       }
+      ],
+      "y": 740,
+      "gap": 105,
+      "serif": false,
+      "size": 32
+     }
+    ]
+   },
+   {
+    "at": "And how it's run",
+    "plate": "evening_home",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "4 · OPERATION"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Run it",
+       {
+        "s": "well.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "tag",
+      "text": "good design still needs good running",
+      "y": 730,
+      "at": "badly operated"
+     }
+    ]
+   },
+   {
+    "at": "Rating systems like",
+    "page": "forest",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "RATING SYSTEMS",
+      "color": "sand"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Why buildings",
+       {
+        "s": "matter.",
+        "i": 1,
+        "c": "sand"
+       }
+      ],
+      "at": "But first",
+      "thump": 1
+     },
+     {
+      "type": "tag",
+      "text": "LEED · IGBC · GRIHA · EDGE",
+      "y": 760,
+      "at": "LEED",
+      "style": "caps",
+      "bg": "sand",
+      "size": 28
+     }
+    ]
+   }
+  ],
+  "next": "Why buildings|matter"
+ }
+}

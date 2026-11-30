@@ -1,0 +1,73 @@
+{
+  "model": "Flux.1-Schnell fp8 (Compact)",
+  "width": 768,
+  "height": 1344,
+  "style": "layered cut paper art diorama, handcrafted paper craft illustration, many overlapping paper layers with soft drop shadows, textured recycled paper, muted earthy palette of forest green, terracotta, ochre and warm cream, soft warm studio light, elegant minimal composition, large calm empty sky in the upper third, vertical format, exquisite detail, no text",
+  "images": [
+    {
+      "name": "sus_well",
+      "seed": 800,
+      "prompt": "a village stone well under soft rain clouds, a brass water pot on its edge, green fields, trees and a small hut, gentle rain"
+    },
+    {
+      "name": "sus_globe",
+      "seed": 813,
+      "prompt": "a paper globe of the Earth with forests, rivers, fields and a small town, resting on a wooden table beside a young sapling in a pot"
+    },
+    {
+      "name": "heat_blanket",
+      "seed": 826,
+      "prompt": "the Earth seen from space wrapped in a thick layered blanket of paper clouds, the sun glowing warm orange to one side, stars"
+    },
+    {
+      "name": "heat_city",
+      "seed": 839,
+      "prompt": "an Indian city street in a scorching heatwave, shimmering heat haze, people under umbrellas, dry trees, a blazing white sun"
+    },
+    {
+      "name": "power_plant",
+      "seed": 852,
+      "prompt": "a coal power plant with tall chimneys and round cooling towers releasing grey smoke, steel transmission towers carrying wires towards a distant city"
+    },
+    {
+      "name": "fp_things",
+      "seed": 865,
+      "prompt": "a giant footprint pressed into green ground, and inside it a small car, a plate of food, a light bulb, a mobile phone and a shopping bag"
+    },
+    {
+      "name": "switch_home",
+      "seed": 878,
+      "prompt": "a light switch board on a living room wall at dusk with a glowing bulb above, a wire running out of the window to electricity poles"
+    },
+    {
+      "name": "solar_wind",
+      "seed": 891,
+      "prompt": "rows of solar panels and tall white wind turbines on rolling green hills under a bright sky"
+    },
+    {
+      "name": "gb_hero",
+      "seed": 904,
+      "prompt": "a modern green apartment building with deep sunshades, plants on balconies, solar panels on the roof and big trees around it"
+    },
+    {
+      "name": "health_room",
+      "seed": 917,
+      "prompt": "a calm living room with a large shaded window letting in soft daylight, indoor plants, a ceiling fan and a reading chair"
+    },
+    {
+      "name": "kitchen",
+      "seed": 930,
+      "prompt": "an Indian home kitchen with a pot cooking on a gas stove, an exhaust fan on the wall and an open window"
+    },
+    {
+      "name": "evening_home",
+      "seed": 943,
+      "prompt": "an apartment building at dusk with warm lights glowing in the windows, solar panels on the roof, trees and a quiet street"
+    },
+    {
+      "name": "build_city",
+      "seed": 956,
+      "prompt": "a growing Indian city with tall construction cranes and half-built concrete towers beside finished apartment buildings"
+    }
+  ]
+}

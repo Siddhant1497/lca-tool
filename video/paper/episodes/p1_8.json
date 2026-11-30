@@ -1,0 +1,295 @@
+{
+ "html": "ep.html",
+ "out": "p1-8-a-day-in-a-green-building",
+ "fps": 60,
+ "size": [
+  1080,
+  1920
+ ],
+ "voice": "bm_george",
+ "speed": 1.06,
+ "outro": 5.0,
+ "series_file": "series_p1.json",
+ "voices": {},
+ "narration": [
+  "Let's spend one day in a green building, and see what's different.",
+  "Morning. Sunshades block the harsh sun, so the room stays bright without heating up.",
+  "In the bathroom, the taps and shower run at a lower flow. You hardly notice, but the building uses less water.",
+  "Afternoon. Insulated walls and roof keep the heat out. The fan does most of the work, and the AC only tops it up, at 24.",
+  "On the roof, solar panels make some of the power, and rainwater is collected instead of running down the drain.",
+  "Evening. LED lights, and sensors that switch off the lights in empty rooms.",
+  "Same day, same comfort. Just less energy, less water, and a smaller bill. Next, let's make your own home greener."
+ ],
+ "spec": {
+  "ep": 8,
+  "seriesName": "START HERE · SUSTAINABILITY, SIMPLY",
+  "tabsAt": "Morning",
+  "emph": [
+   "Morning",
+   "Afternoon",
+   "Evening",
+   "24",
+   "less"
+  ],
+  "scenes": [
+   {
+    "plate": "gb_hero",
+    "items": [
+     {
+      "type": "head",
+      "lines": [
+       "One day",
+       {
+        "s": "inside.",
+        "i": 1,
+        "c": "sand"
+       }
+      ],
+      "at": 0.3,
+      "thump": 1
+     },
+     {
+      "type": "lottie",
+      "code": "1f440",
+      "x": 860,
+      "y": 1060,
+      "size": 220,
+      "at": "what's different"
+     }
+    ]
+   },
+   {
+    "at": "Morning",
+    "plate": "hb_window",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "MORNING"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Bright,",
+       {
+        "s": "not hot.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "tag",
+      "text": "sunshades block the harsh sun",
+      "y": 730,
+      "at": "Sunshades"
+     }
+    ]
+   },
+   {
+    "at": "In the bathroom",
+    "plate": "au_tap",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "BATHROOM"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Less water,",
+       {
+        "s": "same shower.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "tag",
+      "text": "low-flow taps + shower",
+      "y": 730,
+      "at": "lower flow"
+     },
+     {
+      "type": "lottie",
+      "code": "1f4a7",
+      "x": 860,
+      "y": 1060,
+      "size": 220,
+      "at": "less water"
+     }
+    ]
+   },
+   {
+    "at": "Afternoon",
+    "plate": "hb_fan",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "AFTERNOON"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Heat",
+       {
+        "s": "kept out.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "check",
+      "rows": [
+       {
+        "text": "insulated walls + roof",
+        "at": "Insulated"
+       },
+       {
+        "text": "fan does most of the work",
+        "at": "The fan"
+       },
+       {
+        "text": "AC tops up, at 24 °C",
+        "at": "at 24"
+       }
+      ],
+      "y": 740,
+      "gap": 105,
+      "serif": false,
+      "size": 32
+     }
+    ]
+   },
+   {
+    "at": "On the roof",
+    "plate": "edge_home",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "ON THE ROOF"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Power.",
+       {
+        "s": "And rain.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "check",
+      "rows": [
+       {
+        "text": "solar panels",
+        "at": "solar panels"
+       },
+       {
+        "text": "rainwater collected",
+        "at": "rainwater"
+       }
+      ],
+      "y": 740,
+      "gap": 105,
+      "serif": false,
+      "size": 32
+     },
+     {
+      "type": "lottie",
+      "code": "1f327_fe0f",
+      "x": 860,
+      "y": 1100,
+      "size": 220,
+      "at": "rainwater"
+     }
+    ]
+   },
+   {
+    "at": "Evening",
+    "plate": "evening_home",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "EVENING"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Lights",
+       {
+        "s": "that think.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "check",
+      "rows": [
+       {
+        "text": "LED lights",
+        "at": "LED"
+       },
+       {
+        "text": "sensors switch off empty rooms",
+        "at": "sensors"
+       }
+      ],
+      "y": 740,
+      "gap": 105,
+      "serif": false,
+      "size": 32
+     },
+     {
+      "type": "lottie",
+      "code": "1f4a1",
+      "x": 860,
+      "y": 1100,
+      "size": 220,
+      "at": "LED"
+     }
+    ]
+   },
+   {
+    "at": "Same day",
+    "page": "cream",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "THE DIFFERENCE"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Same comfort.",
+       {
+        "s": "Smaller bill.",
+        "i": 1,
+        "c": "terra"
+       }
+      ],
+      "at": 0.2,
+      "thump": 1
+     },
+     {
+      "type": "lottie",
+      "code": "1f3e0",
+      "x": 540,
+      "y": 1050,
+      "size": 280,
+      "at": "your own home"
+     }
+    ]
+   }
+  ],
+  "endLines": [
+   "Next playlist:",
+   "Green living at home."
+  ],
+  "endNote": "↑ next playlist: Green Living at Home"
+ }
+}

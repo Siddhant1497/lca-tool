@@ -34,6 +34,18 @@ These are the checks behind each refined script in `projects/*/script.md`. Every
 - **IGBC**: part of the Confederation of Indian Industry (CII). Its founding year was not verified, so no year is stated.
 - **Embodied carbon ≈ 11% of global emissions**: WorldGBC, *Bringing Embodied Carbon Upfront* (2019). Used in descriptions only.
 
+## Playlist 1: Start Here, Sustainability, Simply (checked 30 Nov 2026)
+
+- **Sustainable development definition (1.1)**: World Commission on Environment and Development, *Our Common Future* (the Brundtland report), UN, 1987. Quoted wording: "meets the needs of the present without compromising the ability of future generations to meet their own needs".
+- **2024 warmest year, about 1.55 °C above 1850–1900 (1.2)**: WMO press release, 10 January 2025 (±0.13 °C; four of six datasets above 1.5 °C; one year above 1.5 °C does not mean the Paris goal is missed). wmo.int/news/media-centre/wmo-confirms-2024-warmest-year-record-about-155degc-above-pre-industrial-level
+- **Effects: stronger heatwaves, heavier rain, longer dry spells (1.2)**: IPCC AR6 WG1 Summary for Policymakers (hot extremes, heavy precipitation and agricultural/ecological droughts have increased in many regions). Stated generally, no numbers.
+- **CO₂ equivalent, methane and refrigerants trap more heat (1.3)**: IPCC global warming potentials (AR5/AR6). No numbers on screen.
+- **About 70% of India's electricity from coal and lignite in FY 2024-25 (1.4)**: CREA, *India power sector overview FY 2024–25*, based on CEA data (share fell from 71% to 70%). energyandcleanair.org/publication/india-power-sector-overview-fy-2024-25/ . Credited on screen as "CREA analysis of CEA data".
+- **About 37% of global CO₂ from buildings and construction (1.6)**: UNEP / GlobalABC, *Global Status Report for Buildings and Construction 2025–2026* (globalabc.org/global-status-report). The 2024/25 edition gave 34% of CO₂ and 32% of energy; the newer edition's energy figure (28%) is on a different basis, so energy share is not used.
+- **Over 30% of India's electricity used by buildings (1.6)**: Bureau of Energy Efficiency, Buildings page ("over thirty per cent of India's total electricity consumption"). beeindia.gov.in/buildings.php
+- **About 90% of time indoors; some pollutants often 2–5× higher indoors (1.7)**: US EPA, Report on the Environment, Indoor Air Quality (figures are for Americans; based on EPA 1989 and the TEAM studies). Stated as a US figure on screen.
+- **Rating names (1.5, 1.7)**: LEED, IGBC, GRIHA, EDGE, WELL and Fitwel as names only, with the "not affiliated" line in descriptions.
+
 ## Legal and platform notes
 
 1. **Trademarks.** LEED, EDGE, IGBC and GRIHA appear only as names, never as logos, which is nominative use. Every description includes a "not affiliated with or endorsed by" line. Don't add their logos or plaque photos showing logos.

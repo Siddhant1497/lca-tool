@@ -1,0 +1,295 @@
+{
+ "html": "ep.html",
+ "out": "p1-1-what-is-sustainability",
+ "fps": 60,
+ "size": [
+  1080,
+  1920
+ ],
+ "voice": "bm_george",
+ "speed": 1.06,
+ "outro": 5.0,
+ "series_file": "series_p1.json",
+ "voices": {},
+ "narration": [
+  "Sustainability sounds like a big, complicated word. It's actually a simple idea.",
+  "In 1987, a United Nations report defined it as development that meets the needs of the present, without compromising the ability of future generations to meet their own needs.",
+  "Think of a village well. If everyone takes out more water than the rain puts back, one day it runs dry.",
+  "Sustainability is simply this: take out only what the rain puts back.",
+  "It has three parts. The planet: clean air, water and a stable climate. People: health, safety and a fair life. And the economy: jobs and money that last.",
+  "You'll find it in small daily things: the electricity you use, the water you waste, what you buy, and the building you live in.",
+  "In this playlist, we start with the basics, then step inside buildings, where a big share of the problem, and the solution, lives."
+ ],
+ "spec": {
+  "ep": 1,
+  "seriesName": "START HERE · SUSTAINABILITY, SIMPLY",
+  "tabsAt": "In 1987",
+  "emph": [
+   "1987",
+   "future",
+   "three",
+   "planet",
+   "people",
+   "economy"
+  ],
+  "scenes": [
+   {
+    "plate": "sus_globe",
+    "items": [
+     {
+      "type": "head",
+      "lines": [
+       "Sustainability?",
+       {
+        "s": "A simple idea.",
+        "i": 1,
+        "c": "sand"
+       }
+      ],
+      "at": 0.3,
+      "thump": 1
+     },
+     {
+      "type": "lottie",
+      "code": "1f914",
+      "x": 860,
+      "y": 1060,
+      "size": 220,
+      "at": "big, complicated"
+     }
+    ]
+   },
+   {
+    "at": "In 1987",
+    "page": "cream",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "THE DEFINITION"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Today's needs.",
+       {
+        "s": "Tomorrow's too.",
+        "i": 1,
+        "c": "terra"
+       }
+      ]
+     },
+     {
+      "type": "tag",
+      "text": "“…without compromising the ability of future generations…”",
+      "y": 760,
+      "at": "without compromising",
+      "style": "plain",
+      "size": 28
+     },
+     {
+      "type": "tag",
+      "text": "UN Brundtland report · 1987",
+      "y": 860,
+      "at": "future generations",
+      "style": "caps",
+      "bg": "sand",
+      "size": 26
+     }
+    ]
+   },
+   {
+    "at": "Think of a village",
+    "plate": "sus_well",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "AN EXAMPLE"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "The well",
+       {
+        "s": "runs dry.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "tag",
+      "text": "take out more than the rain puts back",
+      "y": 730,
+      "at": "more water"
+     },
+     {
+      "type": "lottie",
+      "code": "1f4a7",
+      "x": 860,
+      "y": 1000,
+      "size": 220,
+      "at": "rain puts back"
+     }
+    ]
+   },
+   {
+    "at": "Sustainability is simply",
+    "page": "forest",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "THE IDEA",
+      "color": "sand"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Take only",
+       {
+        "s": "what returns.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "lottie",
+      "code": "1f327_fe0f",
+      "x": 540,
+      "y": 1050,
+      "size": 300,
+      "at": "rain puts"
+     }
+    ]
+   },
+   {
+    "at": "It has three parts",
+    "page": "cream",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "THREE PARTS"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Planet. People.",
+       {
+        "s": "Economy.",
+        "i": 1,
+        "c": "terra"
+       }
+      ]
+     },
+     {
+      "type": "check",
+      "rows": [
+       {
+        "text": "PLANET · air, water, climate",
+        "at": "The planet"
+       },
+       {
+        "text": "PEOPLE · health, safety, fairness",
+        "at": "People:"
+       },
+       {
+        "text": "ECONOMY · jobs that last",
+        "at": "And the economy"
+       }
+      ],
+      "y": 760,
+      "gap": 110,
+      "serif": false,
+      "size": 32
+     }
+    ]
+   },
+   {
+    "at": "You'll find it",
+    "plate": "switch_home",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "IN YOUR DAY"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Small",
+       {
+        "s": "daily things.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "check",
+      "rows": [
+       {
+        "text": "the electricity you use",
+        "at": "electricity"
+       },
+       {
+        "text": "the water you waste",
+        "at": "water you waste"
+       },
+       {
+        "text": "what you buy",
+        "at": "what you buy"
+       },
+       {
+        "text": "the building you live in",
+        "at": "the building"
+       }
+      ],
+      "y": 740,
+      "gap": 105,
+      "serif": false,
+      "size": 32
+     },
+     {
+      "type": "lottie",
+      "code": "26a1",
+      "x": 860,
+      "y": 1180,
+      "size": 220,
+      "at": "electricity"
+     }
+    ]
+   },
+   {
+    "at": "In this playlist",
+    "plate": "gb_hero",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "THIS PLAYLIST"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Start here.",
+       {
+        "s": "Go deeper.",
+        "i": 1,
+        "c": "sand"
+       }
+      ],
+      "at": 0.2,
+      "thump": 1
+     },
+     {
+      "type": "lottie",
+      "code": "1f331",
+      "x": 860,
+      "y": 1050,
+      "size": 220,
+      "at": "the solution"
+     }
+    ]
+   }
+  ],
+  "next": "Why is the|planet heating up?"
+ }
+}

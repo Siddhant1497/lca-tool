@@ -1,0 +1,315 @@
+{
+ "html": "ep.html",
+ "out": "p1-3-what-is-a-carbon-footprint",
+ "fps": 60,
+ "size": [
+  1080,
+  1920
+ ],
+ "voice": "bm_george",
+ "speed": 1.06,
+ "outro": 5.0,
+ "series_file": "series_p1.json",
+ "voices": {},
+ "narration": [
+  "Everything you do today has a hidden number attached to it.",
+  "That number is a carbon footprint: the total greenhouse gas released by something. A person, a product, a building, even a cup of tea.",
+  "It's measured in kilograms or tonnes of CO2 equivalent. Equivalent, because other gases count too. Methane and refrigerant gases trap far more heat, so they're converted into the same unit.",
+  "For a household, the big pieces are usually electricity, travel, food, and the things you buy.",
+  "Some of it you can see, like the petrol in your car. Much of it you can't, like the coal burned for your electricity, or the cement in your walls.",
+  "You can't cut what you don't measure. That's why companies, products and buildings now calculate theirs.",
+  "Let's start with the one you use every minute. Next: where does your electricity come from?"
+ ],
+ "spec": {
+  "ep": 3,
+  "seriesName": "START HERE · SUSTAINABILITY, SIMPLY",
+  "tabsAt": "That number",
+  "emph": [
+   "footprint",
+   "equivalent",
+   "Methane",
+   "measure"
+  ],
+  "scenes": [
+   {
+    "plate": "fp_things",
+    "items": [
+     {
+      "type": "head",
+      "lines": [
+       "The hidden",
+       {
+        "s": "number.",
+        "i": 1,
+        "c": "sand"
+       }
+      ],
+      "at": 0.3,
+      "thump": 1
+     },
+     {
+      "type": "lottie",
+      "code": "1f440",
+      "x": 860,
+      "y": 1080,
+      "size": 220,
+      "at": "hidden number"
+     }
+    ]
+   },
+   {
+    "at": "That number is",
+    "page": "cream",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "CARBON FOOTPRINT"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "All the gas",
+       {
+        "s": "from one thing.",
+        "i": 1,
+        "c": "terra"
+       }
+      ]
+     },
+     {
+      "type": "check",
+      "rows": [
+       {
+        "text": "a person",
+        "at": "A person"
+       },
+       {
+        "text": "a product",
+        "at": "a product"
+       },
+       {
+        "text": "a building",
+        "at": "a building"
+       },
+       {
+        "text": "a cup of tea",
+        "at": "cup of tea"
+       }
+      ],
+      "y": 760,
+      "gap": 105,
+      "serif": false,
+      "size": 32
+     }
+    ]
+   },
+   {
+    "at": "It's measured",
+    "page": "forest",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "THE UNIT",
+      "color": "sand"
+     },
+     {
+      "type": "big",
+      "text": "kg CO₂e",
+      "x": 90,
+      "align": "left",
+      "y": 800,
+      "size": 200,
+      "color": "sand",
+      "at": 0.2
+     },
+     {
+      "type": "tag",
+      "text": "other gases converted to CO₂",
+      "y": 890,
+      "at": "converted",
+      "style": "plain",
+      "size": 30
+     },
+     {
+      "type": "tag",
+      "text": "methane · refrigerants",
+      "y": 990,
+      "at": "Methane",
+      "style": "caps",
+      "bg": "sand",
+      "size": 26
+     }
+    ]
+   },
+   {
+    "at": "For a household",
+    "plate": "switch_home",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "AT HOME"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "The big",
+       {
+        "s": "pieces.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "check",
+      "rows": [
+       {
+        "text": "electricity",
+        "at": "electricity"
+       },
+       {
+        "text": "travel",
+        "at": "travel"
+       },
+       {
+        "text": "food",
+        "at": "food"
+       },
+       {
+        "text": "things you buy",
+        "at": "things you buy"
+       }
+      ],
+      "y": 740,
+      "gap": 105,
+      "serif": false,
+      "size": 32
+     },
+     {
+      "type": "lottie",
+      "code": "1f697",
+      "x": 860,
+      "y": 1180,
+      "size": 220,
+      "at": "travel"
+     }
+    ]
+   },
+   {
+    "at": "Some of it you can see",
+    "plate": "power_plant",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "SEEN AND UNSEEN"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Seen.",
+       {
+        "s": "And unseen.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "tag",
+      "text": "petrol in your car",
+      "y": 730,
+      "at": "petrol"
+     },
+     {
+      "type": "tag",
+      "text": "coal for your electricity",
+      "y": 830,
+      "at": "coal burned",
+      "bg": "terra",
+      "fg": "white"
+     },
+     {
+      "type": "tag",
+      "text": "cement in your walls",
+      "y": 930,
+      "at": "cement"
+     }
+    ]
+   },
+   {
+    "at": "You can't cut",
+    "page": "cream",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "WHY MEASURE"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Measure",
+       {
+        "s": "to cut.",
+        "i": 1,
+        "c": "terra"
+       }
+      ]
+     },
+     {
+      "type": "check",
+      "rows": [
+       {
+        "text": "companies",
+        "at": "companies"
+       },
+       {
+        "text": "products",
+        "at": "products"
+       },
+       {
+        "text": "buildings",
+        "at": "buildings now"
+       }
+      ],
+      "y": 760,
+      "gap": 110,
+      "serif": false,
+      "size": 32
+     }
+    ]
+   },
+   {
+    "at": "Let's start",
+    "plate": "switch_home",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "NEXT"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Next:",
+       {
+        "s": "the switch.",
+        "i": 1,
+        "c": "sand"
+       }
+      ],
+      "at": 0.2,
+      "thump": 1
+     },
+     {
+      "type": "lottie",
+      "code": "26a1",
+      "x": 860,
+      "y": 1050,
+      "size": 260,
+      "at": "every minute"
+     }
+    ]
+   }
+  ],
+  "next": "Where does your|electricity come from?"
+ }
+}

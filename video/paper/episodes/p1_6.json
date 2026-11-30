@@ -1,0 +1,262 @@
+{
+ "html": "ep.html",
+ "out": "p1-6-why-buildings-matter",
+ "fps": 60,
+ "size": [
+  1080,
+  1920
+ ],
+ "voice": "bm_george",
+ "speed": 1.06,
+ "outro": 5.0,
+ "series_file": "series_p1.json",
+ "voices": {},
+ "narration": [
+  "Look around. The building you're in is part of the climate story.",
+  "Globally, buildings and construction account for about 37 percent of carbon dioxide emissions, according to the UN Environment Programme's latest buildings report.",
+  "That's from running them, with cooling, lighting and appliances, and from making the cement and steel they're built with.",
+  "In India, buildings already use over 30 percent of the country's electricity, says the Bureau of Energy Efficiency.",
+  "And India is still building. Many of the homes and offices it will need haven't been built yet.",
+  "A building stands for decades. So the choices made at the design stage lock in its energy use for decades too.",
+  "That's why green buildings aren't a luxury. They're one of the biggest climate levers we have. And they matter for your health too."
+ ],
+ "spec": {
+  "ep": 6,
+  "seriesName": "START HERE · SUSTAINABILITY, SIMPLY",
+  "tabsAt": "Globally",
+  "emph": [
+   "37",
+   "percent",
+   "30",
+   "decades",
+   "lever"
+  ],
+  "scenes": [
+   {
+    "plate": "build_city",
+    "items": [
+     {
+      "type": "head",
+      "lines": [
+       "Your building.",
+       {
+        "s": "Climate story.",
+        "i": 1,
+        "c": "sand"
+       }
+      ],
+      "at": 0.3,
+      "thump": 1
+     },
+     {
+      "type": "lottie",
+      "code": "1f440",
+      "x": 860,
+      "y": 1060,
+      "size": 220,
+      "at": "Look around"
+     }
+    ]
+   },
+   {
+    "at": "Globally",
+    "page": "forest",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "THE WORLD",
+      "color": "sand"
+     },
+     {
+      "type": "dial",
+      "x": 540,
+      "y": 980,
+      "r": 250,
+      "value": 37,
+      "label": "of global CO₂, buildings + construction",
+      "at": 0.3,
+      "landAt": "about 37 percent"
+     },
+     {
+      "type": "note",
+      "text": "UNEP GlobalABC, 2025–26",
+      "y": 1310,
+      "x": 540,
+      "align": "center",
+      "size": 46,
+      "at": "UN Environment"
+     }
+    ]
+   },
+   {
+    "at": "That's from running",
+    "plate": "city",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "WHERE IT COMES FROM"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Running.",
+       {
+        "s": "And making.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "check",
+      "rows": [
+       {
+        "text": "cooling, lighting, appliances",
+        "at": "cooling"
+       },
+       {
+        "text": "making cement and steel",
+        "at": "cement and steel"
+       }
+      ],
+      "y": 740,
+      "gap": 105,
+      "serif": false,
+      "size": 32
+     }
+    ]
+   },
+   {
+    "at": "In India",
+    "page": "cream",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "INDIA"
+     },
+     {
+      "type": "big",
+      "text": "30%+",
+      "x": 90,
+      "align": "left",
+      "y": 800,
+      "size": 240,
+      "color": "terra",
+      "at": "over 30 percent"
+     },
+     {
+      "type": "tag",
+      "text": "of India's electricity is used in buildings",
+      "y": 890,
+      "at": "electricity",
+      "style": "plain",
+      "size": 30
+     },
+     {
+      "type": "tag",
+      "text": "Bureau of Energy Efficiency",
+      "y": 990,
+      "at": "Bureau",
+      "style": "caps",
+      "bg": "sand",
+      "size": 26
+     }
+    ]
+   },
+   {
+    "at": "And India is still",
+    "plate": "site",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "STILL BUILDING"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Still",
+       {
+        "s": "building.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "tag",
+      "text": "many buildings not yet built",
+      "y": 730,
+      "at": "haven't been built"
+     }
+    ]
+   },
+   {
+    "at": "A building stands",
+    "plate": "ep6_plans",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "DECIDED EARLY"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Decided",
+       {
+        "s": "at design.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "tag",
+      "text": "stands for decades",
+      "y": 730,
+      "at": "stands for decades"
+     },
+     {
+      "type": "tag",
+      "text": "locks in its energy use",
+      "y": 830,
+      "at": "lock in",
+      "bg": "terra",
+      "fg": "white"
+     }
+    ]
+   },
+   {
+    "at": "That's why green",
+    "page": "cream",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "THE POINT"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Not a luxury.",
+       {
+        "s": "A lever.",
+        "i": 1,
+        "c": "terra"
+       }
+      ],
+      "at": 0.2,
+      "thump": 1
+     },
+     {
+      "type": "lottie",
+      "code": "1f4aa",
+      "x": 540,
+      "y": 1050,
+      "size": 280,
+      "at": "climate levers"
+     }
+    ]
+   }
+  ],
+  "next": "Your building|shapes your health"
+ }
+}

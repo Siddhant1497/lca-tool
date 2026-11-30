@@ -1,0 +1,280 @@
+{
+ "html": "ep.html",
+ "out": "p1-4-where-does-your-electricity-come-from",
+ "fps": 60,
+ "size": [
+  1080,
+  1920
+ ],
+ "voice": "bm_george",
+ "speed": 1.06,
+ "outro": 5.0,
+ "series_file": "series_p1.json",
+ "voices": {},
+ "narration": [
+  "When you flip a switch, something far away burns. Usually, it's coal.",
+  "In India, about 70 percent of electricity in the year to March 2025 came from coal and lignite, according to an analysis of Central Electricity Authority data.",
+  "Solar and wind are growing fast. But coal is still the backbone of the grid.",
+  "So every unit you use at home, one kilowatt-hour, mostly means coal burned at a power plant, plus some lost in the wires on the way.",
+  "That's why saving electricity is climate action you can see on your bill. A unit saved is coal not burned.",
+  "Small swaps add up: LED lights, star-rated appliances, the fan before the AC, and switching off what nobody's using.",
+  "And buildings use a big share of that electricity. So what makes a building green?"
+ ],
+ "spec": {
+  "ep": 4,
+  "seriesName": "START HERE · SUSTAINABILITY, SIMPLY",
+  "tabsAt": "In India",
+  "emph": [
+   "70",
+   "percent",
+   "coal",
+   "kilowatt-hour",
+   "saved"
+  ],
+  "scenes": [
+   {
+    "plate": "switch_home",
+    "items": [
+     {
+      "type": "head",
+      "lines": [
+       "Flip a switch.",
+       {
+        "s": "Something burns.",
+        "i": 1,
+        "c": "sand"
+       }
+      ],
+      "at": 0.3,
+      "thump": 1
+     },
+     {
+      "type": "lottie",
+      "code": "1f525",
+      "x": 860,
+      "y": 1060,
+      "size": 220,
+      "at": "burns"
+     }
+    ]
+   },
+   {
+    "at": "In India",
+    "page": "forest",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "INDIA · FY 2024–25",
+      "color": "sand"
+     },
+     {
+      "type": "dial",
+      "x": 540,
+      "y": 980,
+      "r": 250,
+      "value": 70,
+      "label": "of electricity from coal + lignite",
+      "at": 0.3,
+      "landAt": "about 70 percent"
+     },
+     {
+      "type": "note",
+      "text": "CREA analysis of CEA data",
+      "y": 1310,
+      "x": 540,
+      "align": "center",
+      "size": 46,
+      "at": "Central Electricity"
+     }
+    ]
+   },
+   {
+    "at": "Solar and wind",
+    "plate": "solar_wind",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "THE MIX"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Growing",
+       {
+        "s": "fast.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "tag",
+      "text": "solar + wind: growing fast",
+      "y": 730,
+      "at": "growing fast"
+     },
+     {
+      "type": "tag",
+      "text": "coal: still the backbone",
+      "y": 830,
+      "at": "backbone",
+      "bg": "terra",
+      "fg": "white"
+     }
+    ]
+   },
+   {
+    "at": "So every unit",
+    "page": "cream",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "ONE UNIT"
+     },
+     {
+      "type": "big",
+      "text": "1 kWh",
+      "x": 90,
+      "align": "left",
+      "y": 800,
+      "size": 240,
+      "color": "terra",
+      "at": 0.2
+     },
+     {
+      "type": "tag",
+      "text": "= 1 unit on your bill",
+      "y": 890,
+      "at": "kilowatt-hour",
+      "style": "plain",
+      "size": 30
+     },
+     {
+      "type": "tag",
+      "text": "mostly coal · some lost on the way",
+      "y": 990,
+      "at": "lost in the wires",
+      "style": "caps",
+      "bg": "sand",
+      "size": 26
+     }
+    ]
+   },
+   {
+    "at": "That's why saving",
+    "plate": "power_plant",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "THE LINK"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Unit saved.",
+       {
+        "s": "Coal not burned.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "lottie",
+      "code": "1f4b8",
+      "x": 860,
+      "y": 1060,
+      "size": 220,
+      "at": "your bill"
+     }
+    ]
+   },
+   {
+    "at": "Small swaps",
+    "plate": "hb_fan",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "SMALL SWAPS"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Small swaps",
+       {
+        "s": "add up.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "check",
+      "rows": [
+       {
+        "text": "LED lights",
+        "at": "LED lights"
+       },
+       {
+        "text": "star-rated appliances",
+        "at": "star-rated"
+       },
+       {
+        "text": "fan before the AC",
+        "at": "the fan"
+       },
+       {
+        "text": "switch off what's unused",
+        "at": "switching off"
+       }
+      ],
+      "y": 740,
+      "gap": 105,
+      "serif": false,
+      "size": 32
+     },
+     {
+      "type": "lottie",
+      "code": "1f4a1",
+      "x": 860,
+      "y": 1200,
+      "size": 220,
+      "at": "LED"
+     }
+    ]
+   },
+   {
+    "at": "And buildings use",
+    "page": "cream",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "NEXT"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "What makes a",
+       {
+        "s": "building green?",
+        "i": 1,
+        "c": "terra"
+       }
+      ],
+      "at": 0.2,
+      "thump": 1
+     },
+     {
+      "type": "lottie",
+      "code": "1f3e0",
+      "x": 540,
+      "y": 1050,
+      "size": 280,
+      "at": "building green"
+     }
+    ]
+   }
+  ],
+  "next": "What is a|green building?"
+ }
+}
