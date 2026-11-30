@@ -1,0 +1,277 @@
+{
+ "html": "ep.html",
+ "out": "p6-3-how-a-footprint-is-calculated",
+ "fps": 60,
+ "size": [
+  1080,
+  1920
+ ],
+ "voice": "bm_george",
+ "speed": 1.06,
+ "outro": 5.0,
+ "series_file": "series_p6.json",
+ "voices": {},
+ "narration": [
+  "How do you calculate a carbon footprint? It's one simple multiplication, done carefully, many times.",
+  "Activity data times emission factor. Activity data is how much you used: units of electricity, litres of diesel, tonnes of cement.",
+  "The emission factor turns that into carbon: kilograms of CO2 equivalent per unit, per litre, or per tonne.",
+  "For grid electricity in India, the factor comes from the Central Electricity Authority's CO2 database, which is updated over time.",
+  "Multiply, add it all up, and you have a footprint. The hard part isn't the maths. It's complete, accurate data, and the right factors.",
+  "Good practice: set the boundary, use the same method every year, and record every source.",
+  "Measure it right once, and every year after gets easier."
+ ],
+ "spec": {
+  "ep": 3,
+  "seriesName": "ESG AND CARBON REPORTING",
+  "tabsAt": "Activity data",
+  "emph": [
+   "Activity",
+   "factor",
+   "times",
+   "data",
+   "boundary"
+  ],
+  "scenes": [
+   {
+    "plate": "calc_desk",
+    "items": [
+     {
+      "type": "head",
+      "lines": [
+       "One",
+       {
+        "s": "multiplication.",
+        "i": 1,
+        "c": "sand"
+       }
+      ],
+      "at": 0.3,
+      "thump": 1
+     }
+    ]
+   },
+   {
+    "at": "Activity data",
+    "page": "cream",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "THE FORMULA"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Activity ×",
+       {
+        "s": "factor.",
+        "i": 1,
+        "c": "terra"
+       }
+      ]
+     },
+     {
+      "type": "check",
+      "rows": [
+       {
+        "text": "kWh of electricity",
+        "at": "units of electricity"
+       },
+       {
+        "text": "litres of diesel",
+        "at": "litres of diesel"
+       },
+       {
+        "text": "tonnes of cement",
+        "at": "tonnes of cement"
+       }
+      ],
+      "y": 760,
+      "gap": 110,
+      "serif": false,
+      "size": 32
+     }
+    ]
+   },
+   {
+    "at": "The emission factor",
+    "page": "forest",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "EMISSION FACTOR",
+      "color": "sand"
+     },
+     {
+      "type": "big",
+      "text": "kg CO₂e",
+      "x": 90,
+      "align": "left",
+      "y": 800,
+      "size": 200,
+      "color": "sand",
+      "at": "turns that"
+     },
+     {
+      "type": "tag",
+      "text": "per kWh · per litre · per tonne",
+      "y": 890,
+      "at": "per unit",
+      "style": "plain",
+      "size": 30
+     }
+    ]
+   },
+   {
+    "at": "For grid electricity",
+    "plate": "power_plant",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "INDIA'S GRID FACTOR"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "CEA CO₂",
+       {
+        "s": "database.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "tag",
+      "text": "Central Electricity Authority",
+      "y": 730,
+      "at": "Central Electricity"
+     },
+     {
+      "type": "tag",
+      "text": "updated over time",
+      "y": 830,
+      "at": "updated",
+      "bg": "terra",
+      "fg": "white"
+     }
+    ]
+   },
+   {
+    "at": "Multiply, add it",
+    "plate": "calc_desk",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "THE HARD PART"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Data,",
+       {
+        "s": "not maths.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "check",
+      "rows": [
+       {
+        "text": "complete data",
+        "at": "complete"
+       },
+       {
+        "text": "accurate data",
+        "at": "accurate data"
+       },
+       {
+        "text": "the right factors",
+        "at": "right factors"
+       }
+      ],
+      "y": 740,
+      "gap": 105,
+      "serif": false,
+      "size": 32
+     }
+    ]
+   },
+   {
+    "at": "Good practice",
+    "page": "cream",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "GOOD PRACTICE"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Same method.",
+       {
+        "s": "Every year.",
+        "i": 1,
+        "c": "terra"
+       }
+      ]
+     },
+     {
+      "type": "check",
+      "rows": [
+       {
+        "text": "set the boundary",
+        "at": "set the boundary"
+       },
+       {
+        "text": "same method every year",
+        "at": "same method"
+       },
+       {
+        "text": "record every source",
+        "at": "record every"
+       }
+      ],
+      "y": 760,
+      "gap": 110,
+      "serif": false,
+      "size": 32
+     }
+    ]
+   },
+   {
+    "at": "Measure it right",
+    "plate": "calc_desk",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "THE PAYOFF"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Then it gets",
+       {
+        "s": "easier.",
+        "i": 1,
+        "c": "sand"
+       }
+      ],
+      "at": 0.2,
+      "thump": 1
+     },
+     {
+      "type": "lottie",
+      "code": "2705",
+      "x": 860,
+      "y": 1060,
+      "size": 220,
+      "at": "gets easier"
+     }
+    ]
+   }
+  ],
+  "next": "BRSR in|60 seconds"
+ }
+}

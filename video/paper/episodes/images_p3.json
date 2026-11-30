@@ -1,0 +1,42 @@
+{
+  "model": "Juggernaut XL",
+  "width": 768,
+  "height": 1344,
+  "style": "layered cut paper art diorama, handcrafted paper craft illustration, many overlapping paper layers with soft drop shadows, textured recycled paper, muted earthy palette of forest green, terracotta, ochre and warm cream, soft warm studio light, elegant minimal composition, large calm empty sky in the upper third, vertical format, exquisite detail, no text",
+  "images": [
+    {
+      "name": "plaque",
+      "seed": 1000,
+      "prompt": "a blank bronze plaque mounted on the stone wall beside the entrance of a modern green building, plants and daylight, no writing"
+    },
+    {
+      "name": "reviewer_desk",
+      "seed": 1013,
+      "prompt": "a reviewer's desk with neat stacks of drawings, a laptop, a magnifying glass, a green stamp and a cup of tea, soft window light, no writing"
+    },
+    {
+      "name": "india_public",
+      "seed": 1026,
+      "prompt": "a large Indian public government building with stone jaali screens, deep verandas, a shaded courtyard, trees and solar panels on the roof"
+    },
+    {
+      "name": "people_office",
+      "seed": 1039,
+      "prompt": "a bright healthy office interior with plants, large shaded windows, people working at desks and walking, natural daylight"
+    },
+    {
+      "name": "stairs",
+      "seed": 1052,
+      "prompt": "a bright inviting open staircase with daylight from a skylight, plants along it and people walking up"
+    },
+    {
+      "name": "steps_path",
+      "seed": 1065,
+      "prompt": "a winding paper path with five stepping stones leading up a green hill to a finished green building at the top"
+    }
+  ],
+  "steps": 28,
+  "cfg": 6,
+  "sampler": "k_dpmpp_2m",
+  "negative": "text, letters, watermark, logo, signature, photo, photorealistic, blurry, deformed hands, extra fingers"
+}

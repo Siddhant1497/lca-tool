@@ -1,0 +1,271 @@
+{
+ "html": "ep.html",
+ "out": "p2-6-fan-or-ac",
+ "fps": 60,
+ "size": [
+  1080,
+  1920
+ ],
+ "voice": "bm_george",
+ "speed": 1.06,
+ "outro": 5.0,
+ "series_file": "series_p2.json",
+ "voices": {},
+ "narration": [
+  "Fan or AC? One of them costs far more to run than most people think.",
+  "A regular ceiling fan uses about 75 watts. An efficient BLDC fan uses about 30.",
+  "A 1.5-ton split AC typically draws over a kilowatt while its compressor runs. That's more than a dozen ordinary fans.",
+  "A fan doesn't cool the air. It moves air over your skin, so you feel comfortable at a higher temperature.",
+  "So use them together. Fan on, AC at 24 or higher. The fan lets the AC work less.",
+  "And when it's time to replace a fan, a star-rated BLDC fan can use less than half the power of an old one.",
+  "Fan first, AC second. Your bill will notice."
+ ],
+ "spec": {
+  "ep": 6,
+  "seriesName": "GREEN LIVING AT HOME",
+  "tabsAt": "A regular ceiling",
+  "emph": [
+   "75",
+   "30",
+   "watts",
+   "kilowatt",
+   "24"
+  ],
+  "scenes": [
+   {
+    "plate": "hb_fan",
+    "items": [
+     {
+      "type": "head",
+      "lines": [
+       "Fan",
+       {
+        "s": "or AC?",
+        "i": 1,
+        "c": "sand"
+       }
+      ],
+      "at": 0.3,
+      "thump": 1
+     },
+     {
+      "type": "lottie",
+      "code": "1f914",
+      "x": 860,
+      "y": 1060,
+      "size": 220,
+      "at": "most people"
+     }
+    ]
+   },
+   {
+    "at": "A regular ceiling",
+    "page": "cream",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "CEILING FANS"
+     },
+     {
+      "type": "bars",
+      "x": 110,
+      "y": 880,
+      "w": 640,
+      "max": 80,
+      "gap": 170,
+      "rows": [
+       {
+        "label": "REGULAR FAN",
+        "value": 75,
+        "text": "~75 W",
+        "color": "terra",
+        "at": "about 75 watts"
+       },
+       {
+        "label": "BLDC FAN",
+        "value": 30,
+        "text": "~30 W",
+        "color": "moss",
+        "at": "about 30"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "at": "A 1.5-ton split",
+    "page": "forest",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "1.5-TON SPLIT AC",
+      "color": "sand"
+     },
+     {
+      "type": "big",
+      "text": "1 kW+",
+      "x": 90,
+      "align": "left",
+      "y": 800,
+      "size": 230,
+      "color": "sand",
+      "at": "over a kilowatt"
+     },
+     {
+      "type": "tag",
+      "text": "while the compressor runs",
+      "y": 890,
+      "at": "compressor",
+      "style": "plain",
+      "size": 30
+     },
+     {
+      "type": "tag",
+      "text": "more than a dozen ordinary fans",
+      "y": 990,
+      "at": "dozen",
+      "style": "caps",
+      "bg": "sand",
+      "size": 26
+     }
+    ]
+   },
+   {
+    "at": "A fan doesn't cool",
+    "plate": "open_window",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "HOW A FAN WORKS"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Moves air,",
+       {
+        "s": "not heat.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "tag",
+      "text": "air on skin feels cooler",
+      "y": 730,
+      "at": "over your skin"
+     },
+     {
+      "type": "lottie",
+      "code": "1f32c_fe0f",
+      "x": 860,
+      "y": 1060,
+      "size": 220,
+      "at": "moves air"
+     }
+    ]
+   },
+   {
+    "at": "So use them together",
+    "plate": "ac_room",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "TOGETHER"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Fan on.",
+       {
+        "s": "AC at 24.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "check",
+      "rows": [
+       {
+        "text": "fan on",
+        "at": "Fan on"
+       },
+       {
+        "text": "AC at 24 °C or higher",
+        "at": "AC at 24"
+       },
+       {
+        "text": "AC works less",
+        "at": "work less"
+       }
+      ],
+      "y": 740,
+      "gap": 105,
+      "serif": false,
+      "size": 32
+     }
+    ]
+   },
+   {
+    "at": "And when it's time",
+    "plate": "hb_fan",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "WHEN REPLACING"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Star-rated",
+       {
+        "s": "BLDC.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "tag",
+      "text": "less than half the power",
+      "y": 730,
+      "at": "less than half"
+     }
+    ]
+   },
+   {
+    "at": "Fan first",
+    "page": "cream",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "THE RULE"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Fan first.",
+       {
+        "s": "AC second.",
+        "i": 1,
+        "c": "terra"
+       }
+      ],
+      "at": 0.2,
+      "thump": 1
+     },
+     {
+      "type": "lottie",
+      "code": "1f4b8",
+      "x": 540,
+      "y": 1050,
+      "size": 280,
+      "at": "bill"
+     }
+    ]
+   }
+  ],
+  "next": "Save water|without noticing"
+ }
+}

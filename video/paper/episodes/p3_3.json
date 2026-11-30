@@ -1,0 +1,266 @@
+{
+ "html": "ep.html",
+ "out": "p3-3-igbc",
+ "fps": 60,
+ "size": [
+  1080,
+  1920
+ ],
+ "voice": "bm_george",
+ "speed": 1.06,
+ "outro": 5.0,
+ "series_file": "series_p3.json",
+ "voices": {},
+ "narration": [
+  "Three letters you'll see on many Indian green projects: IGBC.",
+  "It's the Indian Green Building Council, part of the Confederation of Indian Industry.",
+  "IGBC has separate rating systems for different buildings: homes, offices, factories, schools, existing buildings, even whole cities.",
+  "Projects must meet the mandatory requirements, then earn points across areas like site, water, energy, materials and indoor environment.",
+  "The total decides the level: Certified, Silver, Gold or Platinum.",
+  "Buying into an IGBC project? Ask two things: which IGBC rating system, and is it final certification, or only a pre-certification?",
+  "Next: GRIHA, India's national rating system."
+ ],
+ "spec": {
+  "ep": 3,
+  "seriesName": "GREEN BUILDING RATINGS, EXPLAINED",
+  "tabsAt": "It's the Indian",
+  "emph": [
+   "IGBC",
+   "mandatory",
+   "Platinum",
+   "final"
+  ],
+  "scenes": [
+   {
+    "plate": "gb_hero",
+    "items": [
+     {
+      "type": "head",
+      "lines": [
+       "Three",
+       {
+        "s": "letters.",
+        "i": 1,
+        "c": "sand"
+       }
+      ],
+      "at": 0.3,
+      "thump": 1
+     }
+    ]
+   },
+   {
+    "at": "It's the Indian",
+    "page": "forest",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "WHO RUNS IT",
+      "color": "sand"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Indian Green",
+       {
+        "s": "Building Council.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "tag",
+      "text": "part of CII",
+      "y": 760,
+      "at": "Confederation",
+      "style": "caps",
+      "bg": "sand",
+      "size": 26
+     }
+    ]
+   },
+   {
+    "at": "IGBC has separate",
+    "plate": "build_city",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "MANY SYSTEMS"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "One for",
+       {
+        "s": "each type.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "check",
+      "rows": [
+       {
+        "text": "homes",
+        "at": "homes"
+       },
+       {
+        "text": "offices",
+        "at": "offices"
+       },
+       {
+        "text": "factories, schools",
+        "at": "factories"
+       },
+       {
+        "text": "existing buildings, cities",
+        "at": "existing buildings"
+       }
+      ],
+      "y": 740,
+      "gap": 105,
+      "serif": false,
+      "size": 32
+     }
+    ]
+   },
+   {
+    "at": "Projects must meet",
+    "page": "cream",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "HOW IT SCORES"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Must-haves,",
+       {
+        "s": "then points.",
+        "i": 1,
+        "c": "terra"
+       }
+      ]
+     },
+     {
+      "type": "check",
+      "rows": [
+       {
+        "text": "mandatory requirements",
+        "at": "mandatory"
+       },
+       {
+        "text": "site · water · energy",
+        "at": "site, water"
+       },
+       {
+        "text": "materials · indoor environment",
+        "at": "materials and indoor"
+       }
+      ],
+      "y": 760,
+      "gap": 110,
+      "serif": false,
+      "size": 32
+     }
+    ]
+   },
+   {
+    "at": "The total decides",
+    "page": "forest",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "LEVELS",
+      "color": "sand"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Certified → ",
+       {
+        "s": "Platinum.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "tag",
+      "text": "Certified · Silver · Gold · Platinum",
+      "y": 760,
+      "at": "Certified, Silver",
+      "style": "caps",
+      "bg": "sand",
+      "size": 26
+     }
+    ]
+   },
+   {
+    "at": "Buying into",
+    "plate": "home_buyer",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "ASK TWO THINGS"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Which system?",
+       {
+        "s": "Final or pre?",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "check",
+      "rows": [
+       {
+        "text": "which IGBC rating system",
+        "at": "which IGBC"
+       },
+       {
+        "text": "final or pre-certification",
+        "at": "pre-certification"
+       }
+      ],
+      "y": 740,
+      "gap": 105,
+      "serif": false,
+      "size": 32
+     }
+    ]
+   },
+   {
+    "at": "Next: GRIHA",
+    "page": "cream",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "NEXT"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "India's",
+       {
+        "s": "own rating.",
+        "i": 1,
+        "c": "terra"
+       }
+      ],
+      "at": 0.2,
+      "thump": 1
+     }
+    ]
+   }
+  ],
+  "next": "GRIHA:|India's own rating"
+ }
+}

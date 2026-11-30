@@ -1,0 +1,276 @@
+{
+ "html": "ep.html",
+ "out": "p2-10-buying-a-home-5-questions",
+ "fps": 60,
+ "size": [
+  1080,
+  1920
+ ],
+ "voice": "bm_george",
+ "speed": 1.06,
+ "outro": 5.0,
+ "series_file": "series_p2.json",
+ "voices": {},
+ "narration": [
+  "Buying a home? Ask these five questions before you sign. They decide your bills for years.",
+  "One: which way does it face? West-facing rooms take the hot afternoon sun.",
+  "Two: are the windows shaded? Look for overhangs, balconies or fins over the glass.",
+  "Three: is it on the top floor? Ask whether the roof is insulated, or has a cool roof coating.",
+  "Four: water. Is there rainwater harvesting, and does each flat have its own water meter?",
+  "Five: is the project green-rated, under IGBC, GRIHA or EDGE? And is that a design-stage rating, or a final one?",
+  "Five questions before you sign. Next: what do those green ratings actually mean?"
+ ],
+ "spec": {
+  "ep": 10,
+  "seriesName": "GREEN LIVING AT HOME",
+  "tabsAt": "One: which way",
+  "emph": [
+   "One",
+   "Two",
+   "Three",
+   "Four",
+   "Five"
+  ],
+  "scenes": [
+   {
+    "plate": "home_buyer",
+    "items": [
+     {
+      "type": "head",
+      "lines": [
+       "Buying",
+       {
+        "s": "a home?",
+        "i": 1,
+        "c": "sand"
+       }
+      ],
+      "at": 0.3,
+      "thump": 1
+     },
+     {
+      "type": "lottie",
+      "code": "1f3e0",
+      "x": 860,
+      "y": 1060,
+      "size": 220,
+      "at": "five questions"
+     }
+    ]
+   },
+   {
+    "at": "One: which way",
+    "plate": "hb_sun",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "1 · FACING"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Which way",
+       {
+        "s": "does it face?",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "tag",
+      "text": "west = hot afternoons",
+      "y": 730,
+      "at": "West-facing"
+     }
+    ]
+   },
+   {
+    "at": "Two: are the windows",
+    "plate": "shade_window",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "2 · SHADING"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Windows",
+       {
+        "s": "shaded?",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "check",
+      "rows": [
+       {
+        "text": "overhangs",
+        "at": "overhangs"
+       },
+       {
+        "text": "balconies",
+        "at": "balconies"
+       },
+       {
+        "text": "fins",
+        "at": "fins"
+       }
+      ],
+      "y": 740,
+      "gap": 105,
+      "serif": false,
+      "size": 32
+     }
+    ]
+   },
+   {
+    "at": "Three: is it on",
+    "plate": "white_roof",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "3 · TOP FLOOR"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Roof",
+       {
+        "s": "insulated?",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "tag",
+      "text": "insulation or cool roof coating",
+      "y": 730,
+      "at": "insulated"
+     }
+    ]
+   },
+   {
+    "at": "Four: water",
+    "plate": "edge_home",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "4 · WATER"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Rain",
+       {
+        "s": "+ meters.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "check",
+      "rows": [
+       {
+        "text": "rainwater harvesting",
+        "at": "rainwater"
+       },
+       {
+        "text": "a water meter per flat",
+        "at": "water meter"
+       }
+      ],
+      "y": 740,
+      "gap": 105,
+      "serif": false,
+      "size": 32
+     },
+     {
+      "type": "lottie",
+      "code": "1f4a7",
+      "x": 860,
+      "y": 1150,
+      "size": 220,
+      "at": "rainwater"
+     }
+    ]
+   },
+   {
+    "at": "Five: is the project",
+    "plate": "edge_cert",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "5 · RATED?"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Green-",
+       {
+        "s": "rated?",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "tag",
+      "text": "IGBC · GRIHA · EDGE",
+      "y": 730,
+      "at": "IGBC"
+     },
+     {
+      "type": "tag",
+      "text": "design-stage or final?",
+      "y": 830,
+      "at": "design-stage",
+      "bg": "terra",
+      "fg": "white"
+     }
+    ]
+   },
+   {
+    "at": "Five questions before",
+    "page": "cream",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "BEFORE YOU SIGN"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Ask",
+       {
+        "s": "all five.",
+        "i": 1,
+        "c": "terra"
+       }
+      ],
+      "at": 0.2,
+      "thump": 1
+     },
+     {
+      "type": "lottie",
+      "code": "2705",
+      "x": 540,
+      "y": 1050,
+      "size": 260,
+      "at": "before you sign"
+     }
+    ]
+   }
+  ],
+  "endLines": [
+   "Next playlist:",
+   "Green ratings explained."
+  ],
+  "endNote": "↑ next playlist: Green Building Ratings, Explained"
+ }
+}

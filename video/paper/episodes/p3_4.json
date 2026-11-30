@@ -1,0 +1,263 @@
+{
+ "html": "ep.html",
+ "out": "p3-4-griha",
+ "fps": 60,
+ "size": [
+  1080,
+  1920
+ ],
+ "voice": "bm_george",
+ "speed": 1.06,
+ "outro": 5.0,
+ "series_file": "series_p3.json",
+ "voices": {},
+ "narration": [
+  "India has its own national green building rating. It's called GRIHA.",
+  "GRIHA was developed by TERI, and adopted by the government as the national rating system in 2007.",
+  "It's widely used for government and public sector buildings.",
+  "Buildings are scored out of 100 and rated from one to five stars. Fifty points earns one star. Ninety-one or more, five stars.",
+  "GRIHA puts a strong focus on designing for the Indian climate: passive design, daylight, water and local materials.",
+  "And the final rating comes after a performance check, once the building has been occupied for about a year.",
+  "Next: two ratings that put people first. WELL and Fitwel."
+ ],
+ "spec": {
+  "ep": 4,
+  "seriesName": "GREEN BUILDING RATINGS, EXPLAINED",
+  "tabsAt": "GRIHA was developed",
+  "emph": [
+   "GRIHA",
+   "2007",
+   "100",
+   "stars",
+   "year"
+  ],
+  "scenes": [
+   {
+    "plate": "india_public",
+    "items": [
+     {
+      "type": "head",
+      "lines": [
+       "India's",
+       {
+        "s": "own rating.",
+        "i": 1,
+        "c": "sand"
+       }
+      ],
+      "at": 0.3,
+      "thump": 1
+     }
+    ]
+   },
+   {
+    "at": "GRIHA was developed",
+    "page": "forest",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "THE ORIGIN",
+      "color": "sand"
+     },
+     {
+      "type": "big",
+      "text": "2007",
+      "x": 90,
+      "align": "left",
+      "y": 800,
+      "size": 260,
+      "color": "sand",
+      "at": "in 2007"
+     },
+     {
+      "type": "tag",
+      "text": "developed by TERI · national rating system",
+      "y": 890,
+      "at": "developed by TERI",
+      "style": "plain",
+      "size": 30
+     },
+     {
+      "type": "tag",
+      "text": "adopted by the government (MNRE)",
+      "y": 990,
+      "at": "adopted",
+      "style": "caps",
+      "bg": "sand",
+      "size": 26
+     }
+    ]
+   },
+   {
+    "at": "It's widely used",
+    "plate": "india_public",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "WHERE YOU SEE IT"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Government",
+       {
+        "s": "buildings.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "tag",
+      "text": "government and public sector",
+      "y": 730,
+      "at": "public sector"
+     }
+    ]
+   },
+   {
+    "at": "Buildings are scored",
+    "page": "cream",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "THE SCALE"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Out of 100.",
+       {
+        "s": "1 to 5 stars.",
+        "i": 1,
+        "c": "terra"
+       }
+      ]
+     },
+     {
+      "type": "check",
+      "rows": [
+       {
+        "text": "50 points → ★",
+        "at": "Fifty points"
+       },
+       {
+        "text": "91+ points → ★★★★★",
+        "at": "Ninety-one"
+       }
+      ],
+      "y": 760,
+      "gap": 120,
+      "serif": false,
+      "size": 32
+     }
+    ]
+   },
+   {
+    "at": "GRIHA puts a strong",
+    "plate": "shade_window",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "THE FOCUS"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Built for",
+       {
+        "s": "our climate.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "check",
+      "rows": [
+       {
+        "text": "passive design",
+        "at": "passive design"
+       },
+       {
+        "text": "daylight",
+        "at": "daylight"
+       },
+       {
+        "text": "water",
+        "at": "water and"
+       },
+       {
+        "text": "local materials",
+        "at": "local materials"
+       }
+      ],
+      "y": 740,
+      "gap": 105,
+      "serif": false,
+      "size": 32
+     }
+    ]
+   },
+   {
+    "at": "And the final rating",
+    "plate": "health_room",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "THE FINAL RATING"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "After",
+       {
+        "s": "a year.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "tag",
+      "text": "performance check after occupancy",
+      "y": 730,
+      "at": "performance check"
+     }
+    ]
+   },
+   {
+    "at": "Next: two ratings",
+    "page": "cream",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "NEXT"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "People",
+       {
+        "s": "first.",
+        "i": 1,
+        "c": "terra"
+       }
+      ],
+      "at": 0.2,
+      "thump": 1
+     },
+     {
+      "type": "lottie",
+      "code": "1f60a",
+      "x": 540,
+      "y": 1050,
+      "size": 280,
+      "at": "people first"
+     }
+    ]
+   }
+  ],
+  "next": "WELL and Fitwel:|healthy buildings"
+ }
+}

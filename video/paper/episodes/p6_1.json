@@ -1,0 +1,258 @@
+{
+ "html": "ep.html",
+ "out": "p6-1-what-is-esg",
+ "fps": 60,
+ "size": [
+  1080,
+  1920
+ ],
+ "voice": "bm_george",
+ "speed": 1.06,
+ "outro": 5.0,
+ "series_file": "series_p6.json",
+ "voices": {},
+ "narration": [
+  "ESG is everywhere in business news. Here's what the three letters actually mean.",
+  "E is environmental: energy, emissions, water and waste. S is social: workers, safety, communities and customers. G is governance: how the company is run, who is accountable, and whether it's honest.",
+  "The term took off in 2004, in a UN Global Compact report called Who Cares Wins, backed by major financial institutions.",
+  "Investors and lenders use ESG to judge risks that don't show up in the profit figures, yet.",
+  "In India, the top 1,000 listed companies report it through SEBI's Business Responsibility and Sustainability Report, the BRSR.",
+  "Good ESG isn't a glossy report. It's real numbers, measured the same way every year, and checked.",
+  "For most companies, the E starts with one question: how much do we emit? Next: Scope 1, 2 and 3."
+ ],
+ "spec": {
+  "ep": 1,
+  "seriesName": "ESG AND CARBON REPORTING",
+  "tabsAt": "E is environmental",
+  "emph": [
+   "E",
+   "S",
+   "G",
+   "2004",
+   "BRSR",
+   "checked"
+  ],
+  "scenes": [
+   {
+    "plate": "boardroom",
+    "items": [
+     {
+      "type": "head",
+      "lines": [
+       "E. S.",
+       {
+        "s": "G?",
+        "i": 1,
+        "c": "sand"
+       }
+      ],
+      "at": 0.3,
+      "thump": 1
+     },
+     {
+      "type": "lottie",
+      "code": "1f914",
+      "x": 860,
+      "y": 1060,
+      "size": 220,
+      "at": "three letters"
+     }
+    ]
+   },
+   {
+    "at": "E is environmental",
+    "page": "cream",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "THE THREE LETTERS"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Planet. People.",
+       {
+        "s": "Honesty.",
+        "i": 1,
+        "c": "terra"
+       }
+      ]
+     },
+     {
+      "type": "check",
+      "rows": [
+       {
+        "text": "E · energy, emissions, water, waste",
+        "at": "E is environmental"
+       },
+       {
+        "text": "S · workers, safety, communities",
+        "at": "S is social"
+       },
+       {
+        "text": "G · how the company is run",
+        "at": "G is governance"
+       }
+      ],
+      "y": 760,
+      "gap": 115,
+      "serif": false,
+      "size": 32
+     }
+    ]
+   },
+   {
+    "at": "The term took off",
+    "page": "forest",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "WHERE IT CAME FROM",
+      "color": "sand"
+     },
+     {
+      "type": "big",
+      "text": "2004",
+      "x": 90,
+      "align": "left",
+      "y": 800,
+      "size": 260,
+      "color": "sand",
+      "at": "in 2004"
+     },
+     {
+      "type": "tag",
+      "text": "UN Global Compact · “Who Cares Wins”",
+      "y": 890,
+      "at": "Who Cares Wins",
+      "style": "plain",
+      "size": 30
+     }
+    ]
+   },
+   {
+    "at": "Investors and lenders",
+    "plate": "boardroom",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "WHY IT MATTERS"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Hidden",
+       {
+        "s": "risks.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "tag",
+      "text": "risks not yet in the profit figures",
+      "y": 730,
+      "at": "profit figures"
+     }
+    ]
+   },
+   {
+    "at": "In India",
+    "page": "cream",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "IN INDIA"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "BRSR:",
+       {
+        "s": "top 1,000.",
+        "i": 1,
+        "c": "terra"
+       }
+      ]
+     },
+     {
+      "type": "tag",
+      "text": "SEBI · listed companies",
+      "y": 760,
+      "at": "SEBI",
+      "style": "caps",
+      "bg": "sand",
+      "size": 26
+     }
+    ]
+   },
+   {
+    "at": "Good ESG isn't",
+    "plate": "annual_report",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "GOOD ESG"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Not glossy.",
+       {
+        "s": "Checked.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "check",
+      "rows": [
+       {
+        "text": "real numbers",
+        "at": "real numbers"
+       },
+       {
+        "text": "same method every year",
+        "at": "same way"
+       },
+       {
+        "text": "checked",
+        "at": "and checked"
+       }
+      ],
+      "y": 740,
+      "gap": 105,
+      "serif": false,
+      "size": 32
+     }
+    ]
+   },
+   {
+    "at": "For most companies",
+    "page": "cream",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "NEXT"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "How much",
+       {
+        "s": "do we emit?",
+        "i": 1,
+        "c": "terra"
+       }
+      ],
+      "at": 0.2,
+      "thump": 1
+     }
+    ]
+   }
+  ],
+  "next": "Scope 1, 2 and 3,|simply"
+ }
+}

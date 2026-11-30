@@ -1,0 +1,276 @@
+{
+ "html": "ep.html",
+ "out": "p2-9-rooftop-solar",
+ "fps": 60,
+ "size": [
+  1080,
+  1920
+ ],
+ "voice": "bm_george",
+ "speed": 1.06,
+ "outro": 5.0,
+ "series_file": "series_p2.json",
+ "voices": {},
+ "narration": [
+  "Your roof gets sunshine every day. It could be paying part of your electricity bill.",
+  "Rooftop solar panels turn sunlight into electricity for your home. Extra power can go to the grid through a net meter, where your state allows it.",
+  "Under the PM Surya Ghar scheme, homes can get a central subsidy of about 30,000 rupees per kilowatt, for the first two kilowatts.",
+  "The subsidy goes up to 78,000 rupees in total, for systems of three kilowatts or more.",
+  "As a rough guide, homes using up to 150 units a month look at 1 to 2 kilowatts. 150 to 300 units, 2 to 3 kilowatts.",
+  "Before you install, check your roof for shade, and apply through the official national portal, with a registered vendor.",
+  "Amounts can change, so check the portal first. The sunshine is free. Using it is the smart part."
+ ],
+ "spec": {
+  "ep": 9,
+  "seriesName": "GREEN LIVING AT HOME",
+  "tabsAt": "Rooftop solar",
+  "emph": [
+   "30,000",
+   "78,000",
+   "kilowatt",
+   "150",
+   "300"
+  ],
+  "scenes": [
+   {
+    "plate": "solar_roof",
+    "items": [
+     {
+      "type": "head",
+      "lines": [
+       "Your roof",
+       {
+        "s": "can pay.",
+        "i": 1,
+        "c": "sand"
+       }
+      ],
+      "at": 0.3,
+      "thump": 1
+     },
+     {
+      "type": "lottie",
+      "code": "26a1",
+      "x": 860,
+      "y": 1060,
+      "size": 220,
+      "at": "electricity bill"
+     }
+    ]
+   },
+   {
+    "at": "Rooftop solar",
+    "plate": "solar_roof",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "HOW IT WORKS"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Sun in.",
+       {
+        "s": "Power out.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "tag",
+      "text": "sunlight → electricity for your home",
+      "y": 730,
+      "at": "sunlight into"
+     },
+     {
+      "type": "tag",
+      "text": "extra to the grid via net meter",
+      "y": 830,
+      "at": "net meter",
+      "bg": "terra",
+      "fg": "white"
+     }
+    ]
+   },
+   {
+    "at": "Under the PM Surya",
+    "page": "forest",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "PM SURYA GHAR · SUBSIDY",
+      "color": "sand"
+     },
+     {
+      "type": "big",
+      "text": "₹30,000",
+      "x": 90,
+      "align": "left",
+      "y": 800,
+      "size": 200,
+      "color": "sand",
+      "at": "30,000 rupees"
+     },
+     {
+      "type": "tag",
+      "text": "per kW, for the first 2 kW",
+      "y": 890,
+      "at": "first two",
+      "style": "plain",
+      "size": 30
+     }
+    ]
+   },
+   {
+    "at": "The subsidy goes up",
+    "page": "cream",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "THE CAP"
+     },
+     {
+      "type": "big",
+      "text": "₹78,000",
+      "x": 90,
+      "align": "left",
+      "y": 800,
+      "size": 200,
+      "color": "terra",
+      "at": "78,000 rupees"
+     },
+     {
+      "type": "tag",
+      "text": "total, for 3 kW or more",
+      "y": 890,
+      "at": "three kilowatts",
+      "style": "plain",
+      "size": 30
+     },
+     {
+      "type": "tag",
+      "text": "central subsidy · check the portal",
+      "y": 990,
+      "at": "in total",
+      "style": "caps",
+      "bg": "sand",
+      "size": 26
+     }
+    ]
+   },
+   {
+    "at": "As a rough guide",
+    "page": "cream",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "WHAT SIZE?"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Size by",
+       {
+        "s": "your units.",
+        "i": 1,
+        "c": "terra"
+       }
+      ]
+     },
+     {
+      "type": "check",
+      "rows": [
+       {
+        "text": "0–150 units/month → 1–2 kW",
+        "at": "up to 150"
+       },
+       {
+        "text": "150–300 units/month → 2–3 kW",
+        "at": "150 to 300"
+       }
+      ],
+      "y": 760,
+      "gap": 120,
+      "serif": false,
+      "size": 32
+     }
+    ]
+   },
+   {
+    "at": "Before you install",
+    "plate": "solar_roof",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "BEFORE YOU INSTALL"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Check.",
+       {
+        "s": "Then apply.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "check",
+      "rows": [
+       {
+        "text": "no shade on the roof",
+        "at": "shade"
+       },
+       {
+        "text": "official national portal",
+        "at": "official"
+       },
+       {
+        "text": "registered vendor",
+        "at": "registered vendor"
+       }
+      ],
+      "y": 740,
+      "gap": 105,
+      "serif": false,
+      "size": 32
+     }
+    ]
+   },
+   {
+    "at": "Amounts can change",
+    "page": "cream",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "THE SMART PART"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Free sun.",
+       {
+        "s": "Smart use.",
+        "i": 1,
+        "c": "terra"
+       }
+      ],
+      "at": "The sunshine",
+      "thump": 1
+     },
+     {
+      "type": "lottie",
+      "code": "26a1",
+      "x": 540,
+      "y": 1050,
+      "size": 280,
+      "at": "smart part"
+     }
+    ]
+   }
+  ],
+  "next": "Buying a home?|5 green questions"
+ }
+}

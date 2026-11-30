@@ -1,0 +1,273 @@
+{
+ "html": "ep.html",
+ "out": "p3-5-well-and-fitwel",
+ "fps": 60,
+ "size": [
+  1080,
+  1920
+ ],
+ "voice": "bm_george",
+ "speed": 1.06,
+ "outro": 5.0,
+ "series_file": "series_p3.json",
+ "voices": {},
+ "narration": [
+  "Most green ratings ask: is the building good for the planet? These two ask: is it good for the people inside?",
+  "WELL is run by the International WELL Building Institute. Its current version covers ten concepts, from air, water and light to sound, materials and mind.",
+  "Projects can reach Bronze, Silver, Gold or Platinum, and WELL checks performance on site, with tests like air and water quality.",
+  "Fitwel was developed by the US CDC and the General Services Administration. It's now operated by the Center for Active Design.",
+  "It focuses on everyday design backed by public health research: stairs people want to use, healthier food options, outdoor spaces and smoke-free policies.",
+  "Many projects combine them: a green rating for the planet, plus WELL or Fitwel for health.",
+  "Planet and people. The best buildings check both."
+ ],
+ "spec": {
+  "ep": 5,
+  "seriesName": "GREEN BUILDING RATINGS, EXPLAINED",
+  "tabsAt": "WELL is run",
+  "emph": [
+   "people",
+   "ten",
+   "WELL",
+   "Fitwel",
+   "both"
+  ],
+  "scenes": [
+   {
+    "plate": "people_office",
+    "items": [
+     {
+      "type": "head",
+      "lines": [
+       "Good for",
+       {
+        "s": "people?",
+        "i": 1,
+        "c": "sand"
+       }
+      ],
+      "at": 0.3,
+      "thump": 1
+     },
+     {
+      "type": "lottie",
+      "code": "1f60a",
+      "x": 860,
+      "y": 1060,
+      "size": 220,
+      "at": "people inside"
+     }
+    ]
+   },
+   {
+    "at": "WELL is run",
+    "page": "cream",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "WELL · IWBI"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Ten",
+       {
+        "s": "concepts.",
+        "i": 1,
+        "c": "terra"
+       }
+      ]
+     },
+     {
+      "type": "tag",
+      "text": "air · water · nourishment · light · movement",
+      "y": 760,
+      "at": "air, water",
+      "style": "plain",
+      "size": 28
+     },
+     {
+      "type": "tag",
+      "text": "thermal comfort · sound · materials · mind · community",
+      "y": 840,
+      "at": "sound",
+      "style": "plain",
+      "size": 28
+     }
+    ]
+   },
+   {
+    "at": "Projects can reach",
+    "plate": "people_office",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "WELL LEVELS"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Tested",
+       {
+        "s": "on site.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "tag",
+      "text": "Bronze · Silver · Gold · Platinum",
+      "y": 730,
+      "at": "Bronze"
+     },
+     {
+      "type": "tag",
+      "text": "air + water quality tests",
+      "y": 830,
+      "at": "tests like",
+      "bg": "terra",
+      "fg": "white"
+     }
+    ]
+   },
+   {
+    "at": "Fitwel was developed",
+    "page": "forest",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "FITWEL",
+      "color": "sand"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Born in",
+       {
+        "s": "public health.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "tag",
+      "text": "developed by US CDC + GSA",
+      "y": 760,
+      "at": "US CDC",
+      "style": "caps",
+      "bg": "sand",
+      "size": 26
+     },
+     {
+      "type": "tag",
+      "text": "operated by the Center for Active Design",
+      "y": 860,
+      "at": "operated",
+      "style": "plain",
+      "size": 30
+     }
+    ]
+   },
+   {
+    "at": "It focuses on",
+    "plate": "stairs",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "EVERYDAY DESIGN"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Healthy",
+       {
+        "s": "by design.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "check",
+      "rows": [
+       {
+        "text": "stairs people want to use",
+        "at": "stairs"
+       },
+       {
+        "text": "healthier food",
+        "at": "healthier food"
+       },
+       {
+        "text": "outdoor spaces",
+        "at": "outdoor spaces"
+       },
+       {
+        "text": "smoke-free policies",
+        "at": "smoke-free"
+       }
+      ],
+      "y": 740,
+      "gap": 105,
+      "serif": false,
+      "size": 32
+     }
+    ]
+   },
+   {
+    "at": "Many projects combine",
+    "page": "cream",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "TOGETHER"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Planet rating",
+       {
+        "s": "+ health rating.",
+        "i": 1,
+        "c": "terra"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "at": "Planet and people",
+    "plate": "people_office",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "THE BEST BUILDINGS"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Check",
+       {
+        "s": "both.",
+        "i": 1,
+        "c": "sand"
+       }
+      ],
+      "at": 0.2,
+      "thump": 1
+     },
+     {
+      "type": "lottie",
+      "code": "2705",
+      "x": 860,
+      "y": 1060,
+      "size": 220,
+      "at": "check both"
+     }
+    ]
+   }
+  ],
+  "next": "How a building|gets certified"
+ }
+}

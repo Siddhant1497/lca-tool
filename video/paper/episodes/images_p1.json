@@ -1,5 +1,5 @@
 {
-  "model": "Flux.1-Schnell fp8 (Compact)",
+  "model": "Juggernaut XL",
   "width": 768,
   "height": 1344,
   "style": "layered cut paper art diorama, handcrafted paper craft illustration, many overlapping paper layers with soft drop shadows, textured recycled paper, muted earthy palette of forest green, terracotta, ochre and warm cream, soft warm studio light, elegant minimal composition, large calm empty sky in the upper third, vertical format, exquisite detail, no text",
@@ -69,5 +69,9 @@
       "seed": 956,
       "prompt": "a growing Indian city with tall construction cranes and half-built concrete towers beside finished apartment buildings"
     }
-  ]
+  ],
+  "steps": 28,
+  "cfg": 6,
+  "sampler": "k_dpmpp_2m",
+  "negative": "text, letters, watermark, logo, signature, photo, photorealistic, blurry, deformed hands, extra fingers"
 }

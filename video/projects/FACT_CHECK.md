@@ -46,6 +46,39 @@ These are the checks behind each refined script in `projects/*/script.md`. Every
 - **About 90% of time indoors; some pollutants often 2–5× higher indoors (1.7)**: US EPA, Report on the Environment, Indoor Air Quality (figures are for Americans; based on EPA 1989 and the TEAM studies). Stated as a US figure on screen.
 - **Rating names (1.5, 1.7)**: LEED, IGBC, GRIHA, EDGE, WELL and Fitwel as names only, with the "not affiliated" line in descriptions.
 
+## Playlist 2: Green Living at Home (checked 30 Nov 2026)
+
+- **BEE star label (2.3)**: more stars = more efficient; the label shows annual energy consumption in kWh (units) per year; ACs rated on ISEER; star thresholds are tightened periodically and the label carries a validity year (BEE labelling programme; Down To Earth explainer on the AC label). No numbers on screen.
+- **Cool roofs reflect up to 80% vs about 20%; indoor 2.1–4.3 °C cooler (2.4)**: Telangana Cool Roof Policy 2023–28, as reported by NRDC and Deccan Herald. Shown on screen as "2–4 °C" and credited to the policy. NRDC and IIIT-H give 2–5 °C; the 2017 Hyderabad pilot found about 2 °C.
+- **Glass, heat, glare and daylight (2.5)**: building physics; no numbers.
+- **Ceiling fan about 75 W, BLDC about 28–35 W (2.6)**: manufacturer and retailer data (Atomberg, Crompton, Croma); "less than half the power" follows from these. Check the BEE label of any model quoted.
+- **1.5-ton split AC draws over 1 kW while the compressor runs (2.6)**: derived: 1.5 TR = 5.28 kW of cooling; at an EER of 3.5–4.5 that's about 1.2–1.5 kW of electrical input. "More than a dozen ordinary fans" = 1.2 kW ÷ 75 W ≈ 16.
+- **Fans let you feel comfortable at a higher temperature (2.6)**: ASHRAE 55 elevated air speed method. No number on screen.
+- **Regular shower 15–20 L/min, low-flow 6–8 L/min (2.7)**: MoHUA, Part A Chapter 15, Water Efficient Plumbing Fixtures.
+- **BIS water-efficiency star rating (2.7)**: IS 17953 (2023) marks star rating and maximum flow rate in L/min. Mentioned by name only.
+- **Some indoor pollutants 2–5× higher (2.8)**: US EPA (as in 1.7).
+- **PM Surya Ghar (2.9)**: central financial assistance about ₹30,000 per kW for the first 2 kW, ₹18,000 for the third kW, capped at ₹78,000 for 3 kW and above; sizing guide 0–150 units/month → 1–2 kW, 150–300 → 2–3 kW (PIB releases 2024–25; state portals). The video says amounts can change and to check the national portal (pmsuryaghar.gov.in).
+- **Five home-buying questions (2.10)**: practice guidance; no numbers.
+
+## Playlist 3: Green Building Ratings, Explained (checked 30 Nov 2026)
+
+- **Rating basics (3.1)**: compulsory prerequisites plus points; levels (LEED Certified 40–49, Silver 50–59, Gold 60–79, Platinum 80+; GRIHA 1–5 stars). Design check then final check (LEED design/construction review, EDGE design and post-construction audit, GRIHA provisional then final).
+- **IGBC (3.3)**: Indian Green Building Council, part of CII; separate rating systems (Green Homes, Green New Buildings, Green Factory Buildings, Green Schools, Green Existing Buildings, Green Cities and others); mandatory requirements plus credits; levels Certified, Silver, Gold, Platinum; pre-certification available (igbc.in). Point thresholds not stated because they vary by system.
+- **GRIHA (3.4)**: developed by TERI, adopted by MNRE as the national rating system in 2007 (grihaindia.org; TERI). Scored out of 100: 50–60 = 1 star … 91–100 = 5 stars (GRIHA booklet / INFLIBNET e-text). Final rating after a performance check following about a year of occupancy. Widely used and often required for central government and PSU buildings.
+- **WELL (3.5)**: International WELL Building Institute; WELL v2 has ten concepts (Air, Water, Nourishment, Light, Movement, Thermal Comfort, Sound, Materials, Mind, Community); Bronze, Silver, Gold, Platinum; on-site performance verification including air and water testing (WELL v2; WELL Program Guidebook).
+- **Fitwel (3.5)**: developed by the US CDC and GSA; the Center for Active Design was selected as operator in 2016 (CfAD with its business unit Adai now runs the programme; CDC remains research partner). Strategies include stair use, healthy food, outdoor spaces, tobacco-free policies (fitwel.org).
+- **Certification steps (3.6)**: register → design → design submission (design-stage / pre-certification) → construction evidence → final review, often with a site audit. Process description, no numbers.
+
+## Playlist 6: ESG and Carbon Reporting (checked 30 Nov 2026)
+
+- **ESG term (6.1)**: popularised by *Who Cares Wins* (UN Global Compact with 20 financial institutions, June 2004). The video says "took off", not "coined".
+- **BRSR (6.1, 6.4)**: mandatory for the top 1,000 listed companies by market capitalisation, published with the annual report; nine NGRBC principles. BRSR Core: assurance or assessment phased top 150 (FY 2023-24) → top 250 (FY 2024-25) → top 500 (FY 2025-26) → top 1,000 (FY 2026-27); March 2025 revision allows assessment or assurance and makes value-chain disclosures voluntary (SEBI circulars July 2023 and March 2025; KPMG 2026; CEEW). Core attributes include GHG, energy, water, waste, employee wellbeing and safety.
+- **Scopes (6.2)**: GHG Protocol Corporate Standard definitions; refrigerant leakage is Scope 1; tenants' energy is Scope 3 (downstream leased assets) for an owner.
+- **Supply chain emissions 26× operational, on average (6.2)**: CDP and BCG, *Scope 3 Upstream: Big Challenges, Simple Remedies* (June 2024), based on 2023 CDP disclosures. Shown as "CDP + BCG, 2024".
+- **Activity × emission factor; CEA CO₂ Baseline Database for India's grid factor (6.3)**: GHG Protocol calculation approach; CEA publishes the CO₂ Baseline Database for the Indian power sector, updated periodically.
+- **At least 90% cuts, residuals neutralised with removals (6.5)**: SBTi Corporate Net-Zero Standard (v1.x and v2.0, June 2026). Near-term target stated generally as "this decade".
+- **One carbon credit = 1 t CO₂e; India CCTS 2023 uses the same unit (6.6)**: BEE / Ministry of Power, Carbon Credit Trading Scheme 2023 (one carbon credit certificate = 1 tCO₂e reduced, removed or avoided). Risks named (additionality, permanence, double counting) are standard ICVCM / UN HLEG concerns; no numbers.
+
 ## Legal and platform notes
 
 1. **Trademarks.** LEED, EDGE, IGBC and GRIHA appear only as names, never as logos, which is nominative use. Every description includes a "not affiliated with or endorsed by" line. Don't add their logos or plaque photos showing logos.

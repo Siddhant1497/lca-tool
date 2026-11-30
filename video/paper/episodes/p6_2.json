@@ -1,0 +1,294 @@
+{
+ "html": "ep.html",
+ "out": "p6-2-scope-1-2-3",
+ "fps": 60,
+ "size": [
+  1080,
+  1920
+ ],
+ "voice": "bm_george",
+ "speed": 1.06,
+ "outro": 5.0,
+ "series_file": "series_p6.json",
+ "voices": {},
+ "narration": [
+  "Every company's carbon is sorted into three boxes. Here's how it works for a building.",
+  "Scope 1 is what you burn or release yourself: diesel in the generator, gas in the kitchen, and refrigerant that leaks from the AC.",
+  "Scope 2 is the electricity you buy. The coal is burned at the power plant, but it's counted against you.",
+  "Scope 3 is everything else in your value chain: the cement and steel in construction, your tenants' energy, waste, business travel and commuting.",
+  "And it's usually the biggest. A CDP report found companies' supply chain emissions were, on average, 26 times their operational emissions.",
+  "These boxes come from the GHG Protocol, the standard behind most corporate carbon reporting.",
+  "Know your three scopes, and you know where to start cutting."
+ ],
+ "spec": {
+  "ep": 2,
+  "seriesName": "ESG AND CARBON REPORTING",
+  "tabsAt": "Scope 1 is",
+  "emph": [
+   "Scope",
+   "1",
+   "2",
+   "3",
+   "26",
+   "biggest"
+  ],
+  "scenes": [
+   {
+    "plate": "build_city",
+    "items": [
+     {
+      "type": "head",
+      "lines": [
+       "Three",
+       {
+        "s": "boxes.",
+        "i": 1,
+        "c": "sand"
+       }
+      ],
+      "at": 0.3,
+      "thump": 1
+     }
+    ]
+   },
+   {
+    "at": "Scope 1 is",
+    "plate": "generator",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "SCOPE 1 · DIRECT"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "What you",
+       {
+        "s": "burn.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "check",
+      "rows": [
+       {
+        "text": "diesel generator",
+        "at": "diesel"
+       },
+       {
+        "text": "kitchen gas",
+        "at": "gas in the kitchen"
+       },
+       {
+        "text": "leaked refrigerant",
+        "at": "refrigerant"
+       }
+      ],
+      "y": 740,
+      "gap": 105,
+      "serif": false,
+      "size": 32
+     },
+     {
+      "type": "lottie",
+      "code": "1f525",
+      "x": 860,
+      "y": 1150,
+      "size": 220,
+      "at": "burn"
+     }
+    ]
+   },
+   {
+    "at": "Scope 2 is",
+    "plate": "power_plant",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "SCOPE 2 · ELECTRICITY"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "What you",
+       {
+        "s": "buy.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "tag",
+      "text": "burned at the power plant",
+      "y": 730,
+      "at": "power plant"
+     },
+     {
+      "type": "tag",
+      "text": "counted against you",
+      "y": 830,
+      "at": "counted",
+      "bg": "terra",
+      "fg": "white"
+     },
+     {
+      "type": "lottie",
+      "code": "26a1",
+      "x": 860,
+      "y": 1060,
+      "size": 220,
+      "at": "electricity you buy"
+     }
+    ]
+   },
+   {
+    "at": "Scope 3 is",
+    "plate": "supply_chain",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "SCOPE 3 · VALUE CHAIN"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Everything",
+       {
+        "s": "else.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "check",
+      "rows": [
+       {
+        "text": "cement + steel",
+        "at": "cement and steel"
+       },
+       {
+        "text": "tenants' energy",
+        "at": "tenants"
+       },
+       {
+        "text": "waste",
+        "at": "waste"
+       },
+       {
+        "text": "travel + commuting",
+        "at": "business travel"
+       }
+      ],
+      "y": 740,
+      "gap": 105,
+      "serif": false,
+      "size": 32
+     }
+    ]
+   },
+   {
+    "at": "And it's usually",
+    "page": "forest",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "THE BIGGEST BOX",
+      "color": "sand"
+     },
+     {
+      "type": "big",
+      "text": "26×",
+      "x": 90,
+      "align": "left",
+      "y": 800,
+      "size": 280,
+      "color": "sand",
+      "at": "26 times"
+     },
+     {
+      "type": "tag",
+      "text": "supply chain vs operational emissions, on average",
+      "y": 890,
+      "at": "on average",
+      "style": "plain",
+      "size": 28
+     },
+     {
+      "type": "tag",
+      "text": "CDP + BCG, 2024",
+      "y": 990,
+      "at": "CDP",
+      "style": "caps",
+      "bg": "sand",
+      "size": 26
+     }
+    ]
+   },
+   {
+    "at": "These boxes come",
+    "page": "cream",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "THE STANDARD"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "GHG",
+       {
+        "s": "Protocol.",
+        "i": 1,
+        "c": "terra"
+       }
+      ]
+     },
+     {
+      "type": "tag",
+      "text": "behind most corporate carbon reporting",
+      "y": 760,
+      "at": "standard behind",
+      "style": "plain",
+      "size": 30
+     }
+    ]
+   },
+   {
+    "at": "Know your three",
+    "page": "cream",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "THE POINT"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Know the scopes.",
+       {
+        "s": "Then cut.",
+        "i": 1,
+        "c": "terra"
+       }
+      ],
+      "at": 0.2,
+      "thump": 1
+     },
+     {
+      "type": "lottie",
+      "code": "1f4aa",
+      "x": 540,
+      "y": 1050,
+      "size": 280,
+      "at": "start cutting"
+     }
+    ]
+   }
+  ],
+  "next": "How a footprint|is calculated"
+ }
+}

@@ -1,0 +1,287 @@
+{
+ "html": "ep.html",
+ "out": "p2-5-more-glass-less-daylight",
+ "fps": 60,
+ "size": [
+  1080,
+  1920
+ ],
+ "voice": "bm_george",
+ "speed": 1.06,
+ "outro": 5.0,
+ "series_file": "series_p2.json",
+ "voices": {},
+ "narration": [
+  "Big glass walls look bright and modern. But more glass doesn't always mean more useful daylight.",
+  "Glass lets in light, and heat. In a hot climate, a fully glazed wall facing the afternoon sun can turn a room into an oven.",
+  "Then comes glare: too much direct sun on screens and desks. So the blinds come down.",
+  "And once the blinds are down, the lights go on. So the building pays for the glass, the cooling and the lighting.",
+  "Good daylight is about the right amount of glass, in the right place: shaded from direct sun, and spread evenly across the room.",
+  "Designers test this with daylight simulation before anything is built, checking light levels and glare across the floor.",
+  "So next time you see a glass tower with every blind closed, you'll know why."
+ ],
+ "spec": {
+  "ep": 5,
+  "seriesName": "GREEN LIVING AT HOME",
+  "tabsAt": "Glass lets in",
+  "emph": [
+   "heat",
+   "glare",
+   "blinds",
+   "simulation"
+  ],
+  "scenes": [
+   {
+    "plate": "glass_office",
+    "items": [
+     {
+      "type": "head",
+      "lines": [
+       "More glass ≠",
+       {
+        "s": "more daylight.",
+        "i": 1,
+        "c": "sand"
+       }
+      ],
+      "at": 0.3,
+      "thump": 1
+     },
+     {
+      "type": "lottie",
+      "code": "1f914",
+      "x": 860,
+      "y": 1060,
+      "size": 220,
+      "at": "useful daylight"
+     }
+    ]
+   },
+   {
+    "at": "Glass lets in",
+    "plate": "glass_office",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "1 · HEAT"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Light.",
+       {
+        "s": "And heat.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "tag",
+      "text": "west-facing glass = afternoon heat",
+      "y": 730,
+      "at": "afternoon sun"
+     },
+     {
+      "type": "lottie",
+      "code": "1f525",
+      "x": 860,
+      "y": 1060,
+      "size": 220,
+      "at": "oven"
+     }
+    ]
+   },
+   {
+    "at": "Then comes glare",
+    "plate": "hb_sun",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "2 · GLARE"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Too",
+       {
+        "s": "bright.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "tag",
+      "text": "direct sun on screens and desks",
+      "y": 730,
+      "at": "screens"
+     },
+     {
+      "type": "tag",
+      "text": "blinds come down",
+      "y": 830,
+      "at": "blinds come down",
+      "bg": "terra",
+      "fg": "white"
+     }
+    ]
+   },
+   {
+    "at": "And once the blinds",
+    "page": "cream",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "3 · THE IRONY"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Blinds down.",
+       {
+        "s": "Lights on.",
+        "i": 1,
+        "c": "terra"
+       }
+      ]
+     },
+     {
+      "type": "check",
+      "rows": [
+       {
+        "text": "pays for the glass",
+        "at": "pays for the glass"
+       },
+       {
+        "text": "pays for cooling",
+        "at": "the cooling"
+       },
+       {
+        "text": "pays for lighting",
+        "at": "the lighting"
+       }
+      ],
+      "y": 760,
+      "gap": 110,
+      "serif": false,
+      "size": 32
+     },
+     {
+      "type": "lottie",
+      "code": "1f4a1",
+      "x": 860,
+      "y": 1150,
+      "size": 220,
+      "at": "lights go on"
+     }
+    ]
+   },
+   {
+    "at": "Good daylight",
+    "plate": "shade_window",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "GOOD DAYLIGHT"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Right glass,",
+       {
+        "s": "right place.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "check",
+      "rows": [
+       {
+        "text": "the right amount of glass",
+        "at": "right amount"
+       },
+       {
+        "text": "shaded from direct sun",
+        "at": "shaded"
+       },
+       {
+        "text": "spread evenly",
+        "at": "spread evenly"
+       }
+      ],
+      "y": 740,
+      "gap": 105,
+      "serif": false,
+      "size": 32
+     }
+    ]
+   },
+   {
+    "at": "Designers test",
+    "page": "forest",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "BEFORE IT'S BUILT",
+      "color": "sand"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Simulate",
+       {
+        "s": "first.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "tag",
+      "text": "daylight simulation: light levels + glare",
+      "y": 760,
+      "at": "daylight simulation",
+      "style": "caps",
+      "bg": "sand",
+      "size": 26
+     }
+    ]
+   },
+   {
+    "at": "So next time",
+    "plate": "glass_office",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "NOW YOU KNOW"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Every blind",
+       {
+        "s": "closed?",
+        "i": 1,
+        "c": "sand"
+       }
+      ],
+      "at": 0.2,
+      "thump": 1
+     },
+     {
+      "type": "lottie",
+      "code": "1f440",
+      "x": 860,
+      "y": 1060,
+      "size": 220,
+      "at": "you'll know"
+     }
+    ]
+   }
+  ],
+  "next": "Fan or AC?|What each costs"
+ }
+}

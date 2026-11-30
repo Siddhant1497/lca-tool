@@ -1,0 +1,262 @@
+{
+ "html": "ep.html",
+ "out": "p2-7-save-water",
+ "fps": 60,
+ "size": [
+  1080,
+  1920
+ ],
+ "voice": "bm_george",
+ "speed": 1.06,
+ "outro": 5.0,
+ "series_file": "series_p2.json",
+ "voices": {},
+ "narration": [
+  "You can cut your shower's water use by more than half, and barely notice.",
+  "A regular shower can run at 15 to 20 litres a minute. A low-flow shower uses about 6 to 8.",
+  "Many low-flow fittings mix air into the water, so the spray still feels full, while using much less.",
+  "Taps work the same way. A small aerator screwed onto the tap cuts the flow, and costs very little.",
+  "For toilets, a dual-flush cistern gives a small flush and a full flush. Most of the time, the small one is enough.",
+  "When you buy fittings, look for the flow rate in litres per minute, and the BIS water-efficiency star rating.",
+  "And fix leaks. A dripping tap wastes water all day, every day."
+ ],
+ "spec": {
+  "ep": 7,
+  "seriesName": "GREEN LIVING AT HOME",
+  "tabsAt": "A regular shower",
+  "emph": [
+   "half",
+   "15",
+   "20",
+   "6",
+   "8",
+   "litres"
+  ],
+  "scenes": [
+   {
+    "plate": "shower",
+    "items": [
+     {
+      "type": "head",
+      "lines": [
+       "Half the water.",
+       {
+        "s": "Same shower.",
+        "i": 1,
+        "c": "sand"
+       }
+      ],
+      "at": 0.3,
+      "thump": 1
+     },
+     {
+      "type": "lottie",
+      "code": "1f4a7",
+      "x": 860,
+      "y": 1060,
+      "size": 220,
+      "at": "water use"
+     }
+    ]
+   },
+   {
+    "at": "A regular shower",
+    "page": "cream",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "LITRES PER MINUTE"
+     },
+     {
+      "type": "bars",
+      "x": 110,
+      "y": 880,
+      "w": 640,
+      "max": 20,
+      "gap": 170,
+      "rows": [
+       {
+        "label": "REGULAR SHOWER",
+        "value": 17.5,
+        "text": "15–20",
+        "color": "terra",
+        "at": "15 to 20"
+       },
+       {
+        "label": "LOW-FLOW SHOWER",
+        "value": 7,
+        "text": "6–8",
+        "color": "moss",
+        "at": "about 6 to 8"
+       }
+      ]
+     },
+     {
+      "type": "tag",
+      "text": "MoHUA guidance on water-efficient fixtures",
+      "y": 1300,
+      "at": "low-flow shower",
+      "style": "caps",
+      "bg": "sand",
+      "size": 24
+     }
+    ]
+   },
+   {
+    "at": "Many low-flow",
+    "plate": "shower",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "THE TRICK"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Air in",
+       {
+        "s": "the water.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "tag",
+      "text": "feels full, uses less",
+      "y": 730,
+      "at": "feels full"
+     }
+    ]
+   },
+   {
+    "at": "Taps work",
+    "plate": "au_tap",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "TAPS"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Add an",
+       {
+        "s": "aerator.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "tag",
+      "text": "cuts the flow · costs very little",
+      "y": 730,
+      "at": "aerator"
+     }
+    ]
+   },
+   {
+    "at": "For toilets",
+    "page": "forest",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "TOILETS",
+      "color": "sand"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Two buttons.",
+       {
+        "s": "Use the small one.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "tag",
+      "text": "dual-flush cistern",
+      "y": 760,
+      "at": "dual-flush",
+      "style": "caps",
+      "bg": "sand",
+      "size": 26
+     }
+    ]
+   },
+   {
+    "at": "When you buy fittings",
+    "page": "cream",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "WHEN BUYING"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Check the",
+       {
+        "s": "label.",
+        "i": 1,
+        "c": "terra"
+       }
+      ]
+     },
+     {
+      "type": "check",
+      "rows": [
+       {
+        "text": "flow rate in litres per minute",
+        "at": "litres per minute"
+       },
+       {
+        "text": "BIS water-efficiency stars",
+        "at": "BIS"
+       }
+      ],
+      "y": 760,
+      "gap": 110,
+      "serif": false,
+      "size": 32
+     }
+    ]
+   },
+   {
+    "at": "And fix leaks",
+    "plate": "au_tap",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "ONE MORE"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Fix the",
+       {
+        "s": "drip.",
+        "i": 1,
+        "c": "sand"
+       }
+      ],
+      "at": 0.2,
+      "thump": 1
+     },
+     {
+      "type": "lottie",
+      "code": "1f4a7",
+      "x": 860,
+      "y": 1060,
+      "size": 220,
+      "at": "dripping"
+     }
+    ]
+   }
+  ],
+  "next": "Is the air in|your home clean?"
+ }
+}

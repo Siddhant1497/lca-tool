@@ -32,29 +32,29 @@ Umbrella name on every video: **Green Building in 60 Seconds**. Each playlist ha
 
 | Ep | Title | Status |
 |---|---|---|
-| 2.1 | Why your flat is hotter than next door | made (g60_1) |
-| 2.2 | Is your AC set too cold? The 24 °C rule | made (g60_4) |
-| 2.3 | What the BEE star label really tells you | to make |
-| 2.4 | Why white roofs cool homes | to make |
-| 2.5 | More glass ≠ more daylight | to make |
-| 2.6 | Fan or AC? What each costs to run | to make |
-| 2.7 | Saving water without noticing: low-flow taps and dual flush | to make |
-| 2.8 | Is the air in your home clean? | to make |
-| 2.9 | Rooftop solar for homes | to make |
-| 2.10 | Buying a home? 5 green questions to ask | to make; hands over to Playlist 3 |
+| 2.1 | Why your flat is hotter than next door | made, rebranded (p2_1) |
+| 2.2 | Is your AC set too cold? The 24 °C rule | made, rebranded (p2_2) |
+| 2.3 | What the star label tells you | scripted (p2_3) |
+| 2.4 | Why white roofs cool homes | scripted (p2_4) |
+| 2.5 | More glass ≠ more daylight | scripted (p2_5) |
+| 2.6 | Fan or AC? What each costs | scripted (p2_6) |
+| 2.7 | Save water without noticing | scripted (p2_7) |
+| 2.8 | Is the air in your home clean? | scripted (p2_8) |
+| 2.9 | Rooftop solar for your home | scripted (p2_9) |
+| 2.10 | Buying a home? 5 green questions | scripted (p2_10); hands over to Playlist 3 |
 
 ## Playlist 3: Green Building Ratings, Explained
 
 | Ep | Title | Status |
 |---|---|---|
-| 3.1 | What is a green building rating? | to make |
+| 3.1 | What is a green building rating? | scripted (p3_1) |
 | 3.2 | LEED vs EDGE vs IGBC vs GRIHA | made (paper ep 5) |
-| 3.3 | IGBC: what it checks | to make |
-| 3.4 | GRIHA: India's own rating | to make |
-| 3.5 | WELL and Fitwel: healthy buildings | to make |
-| 3.6 | How to read an EDGE certificate | made (g60_6 v3) |
-| 3.7 | What a green building audit really finds | made (paper ep 6) |
-| 3.8 | Design stage vs final certificate | to make |
+| 3.3 | IGBC: what it checks | scripted (p3_3) |
+| 3.4 | GRIHA: India's own rating | scripted (p3_4) |
+| 3.5 | WELL and Fitwel: healthy buildings | scripted (p3_5) |
+| 3.6 | How a building gets certified | scripted (p3_6) |
+| 3.7 | How to read an EDGE certificate | made, rebranded (p3_7) |
+| 3.8 | What a green building audit really finds | made (paper ep 6) |
 
 ## Playlist 4: The Carbon You Can't See
 
@@ -84,12 +84,12 @@ Umbrella name on every video: **Green Building in 60 Seconds**. Each playlist ha
 
 | Ep | Title | Status |
 |---|---|---|
-| 6.1 | What is ESG? | to make |
-| 6.2 | Scope 1, 2 and 3, for a building owner | to make |
-| 6.3 | The GHG Protocol in 60 seconds | to make |
-| 6.4 | BRSR: what listed companies must report | to make |
-| 6.5 | Net zero targets: what makes one credible | to make |
-| 6.6 | Carbon credits vs real reductions | to make |
+| 6.1 | What is ESG? | scripted (p6_1) |
+| 6.2 | Scope 1, 2 and 3, simply | scripted (p6_2) |
+| 6.3 | How a carbon footprint is calculated | scripted (p6_3) |
+| 6.4 | BRSR in 60 seconds | scripted (p6_4) |
+| 6.5 | Is that net zero target real? | scripted (p6_5) |
+| 6.6 | Carbon credits vs real cuts | scripted (p6_6) |
 
 ---
 

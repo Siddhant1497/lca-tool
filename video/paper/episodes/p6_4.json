@@ -1,0 +1,285 @@
+{
+ "html": "ep.html",
+ "out": "p6-4-brsr",
+ "fps": 60,
+ "size": [
+  1080,
+  1920
+ ],
+ "voice": "bm_george",
+ "speed": 1.06,
+ "outro": 5.0,
+ "series_file": "series_p6.json",
+ "voices": {},
+ "narration": [
+  "If you work with a listed company in India, you'll hear four letters: BRSR.",
+  "It's SEBI's Business Responsibility and Sustainability Report. The top 1,000 listed companies by market value must publish it with their annual report.",
+  "It's built on nine principles, from ethics and human rights to the environment.",
+  "A smaller set of key indicators, called BRSR Core, needs independent assurance or assessment, phased in from the top 150 companies up to the top 1,000 by 2026 to 27.",
+  "BRSR Core includes greenhouse gas emissions, energy, water, waste, and employee wellbeing and safety.",
+  "For suppliers and building owners, that means more requests for data: energy bills, refrigerant logs and water meter readings.",
+  "Clean data now saves a scramble at reporting time."
+ ],
+ "spec": {
+  "ep": 4,
+  "seriesName": "ESG AND CARBON REPORTING",
+  "tabsAt": "It's SEBI's",
+  "emph": [
+   "BRSR",
+   "1,000",
+   "nine",
+   "Core",
+   "assurance"
+  ],
+  "scenes": [
+   {
+    "plate": "annual_report",
+    "items": [
+     {
+      "type": "head",
+      "lines": [
+       "Four",
+       {
+        "s": "letters.",
+        "i": 1,
+        "c": "sand"
+       }
+      ],
+      "at": 0.3,
+      "thump": 1
+     }
+    ]
+   },
+   {
+    "at": "It's SEBI's",
+    "page": "cream",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "WHAT IT IS"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Business",
+       {
+        "s": "Responsibility.",
+        "i": 1,
+        "c": "terra"
+       }
+      ]
+     },
+     {
+      "type": "tag",
+      "text": "Sustainability Report · SEBI",
+      "y": 760,
+      "at": "Sustainability Report",
+      "style": "caps",
+      "bg": "sand",
+      "size": 26
+     },
+     {
+      "type": "tag",
+      "text": "top 1,000 listed companies",
+      "y": 860,
+      "at": "top 1,000",
+      "style": "plain",
+      "size": 30
+     }
+    ]
+   },
+   {
+    "at": "It's built on",
+    "page": "forest",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "THE FRAMEWORK",
+      "color": "sand"
+     },
+     {
+      "type": "big",
+      "text": "9",
+      "x": 90,
+      "align": "left",
+      "y": 800,
+      "size": 300,
+      "color": "sand",
+      "at": "nine principles"
+     },
+     {
+      "type": "tag",
+      "text": "principles: ethics → environment",
+      "y": 890,
+      "at": "ethics",
+      "style": "plain",
+      "size": 30
+     }
+    ]
+   },
+   {
+    "at": "A smaller set",
+    "page": "cream",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "BRSR CORE"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Checked,",
+       {
+        "s": "step by step.",
+        "i": 1,
+        "c": "terra"
+       }
+      ]
+     },
+     {
+      "type": "check",
+      "rows": [
+       {
+        "text": "top 150 · FY 2023–24",
+        "at": "top 150"
+       },
+       {
+        "text": "top 1,000 · FY 2026–27",
+        "at": "top 1,000 by"
+       }
+      ],
+      "y": 760,
+      "gap": 120,
+      "serif": false,
+      "size": 32
+     },
+     {
+      "type": "tag",
+      "text": "assurance or assessment",
+      "y": 1020,
+      "at": "assurance or",
+      "style": "caps",
+      "bg": "sand",
+      "size": 26
+     }
+    ]
+   },
+   {
+    "at": "BRSR Core includes",
+    "plate": "boardroom",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "WHAT'S IN CORE"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "The key",
+       {
+        "s": "numbers.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "check",
+      "rows": [
+       {
+        "text": "GHG emissions",
+        "at": "greenhouse gas"
+       },
+       {
+        "text": "energy · water · waste",
+        "at": "energy, water"
+       },
+       {
+        "text": "employee wellbeing + safety",
+        "at": "employee wellbeing"
+       }
+      ],
+      "y": 740,
+      "gap": 105,
+      "serif": false,
+      "size": 32
+     }
+    ]
+   },
+   {
+    "at": "For suppliers",
+    "plate": "generator",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "WHAT IT MEANS FOR YOU"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "More data",
+       {
+        "s": "requests.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "check",
+      "rows": [
+       {
+        "text": "energy bills",
+        "at": "energy bills"
+       },
+       {
+        "text": "refrigerant logs",
+        "at": "refrigerant logs"
+       },
+       {
+        "text": "water meter readings",
+        "at": "water meter"
+       }
+      ],
+      "y": 740,
+      "gap": 105,
+      "serif": false,
+      "size": 32
+     }
+    ]
+   },
+   {
+    "at": "Clean data now",
+    "page": "cream",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "THE TIP"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Clean data",
+       {
+        "s": "now.",
+        "i": 1,
+        "c": "terra"
+       }
+      ],
+      "at": 0.2,
+      "thump": 1
+     },
+     {
+      "type": "lottie",
+      "code": "2705",
+      "x": 540,
+      "y": 1050,
+      "size": 260,
+      "at": "scramble"
+     }
+    ]
+   }
+  ],
+  "next": "Is that net zero|target real?"
+ }
+}

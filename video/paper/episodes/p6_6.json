@@ -1,0 +1,287 @@
+{
+ "html": "ep.html",
+ "out": "p6-6-carbon-credits-vs-real-cuts",
+ "fps": 60,
+ "size": [
+  1080,
+  1920
+ ],
+ "voice": "bm_george",
+ "speed": 1.06,
+ "outro": 5.0,
+ "series_file": "series_p6.json",
+ "voices": {},
+ "narration": [
+  "Can a company buy its way to net zero? That's the carbon credit question.",
+  "A carbon credit represents one tonne of CO2 equivalent reduced, avoided or removed somewhere else. India's Carbon Credit Trading Scheme uses the same unit.",
+  "Credits can fund real projects, like renewable energy or forests. But quality varies a lot.",
+  "The risks: the project would have happened anyway, the carbon isn't stored for good, or the same tonne gets counted twice.",
+  "That's why credible net zero standards put real reductions first, and use high-quality removals only for what's left.",
+  "For a building, the first steps are usually the cheapest: efficiency, renewable power and refrigerant care. Credits come last.",
+  "Cut first. Offset last. And always ask which one a claim really is."
+ ],
+ "spec": {
+  "ep": 6,
+  "seriesName": "ESG AND CARBON REPORTING",
+  "tabsAt": "A carbon credit",
+  "emph": [
+   "one",
+   "tonne",
+   "quality",
+   "Cut",
+   "Offset"
+  ],
+  "scenes": [
+   {
+    "plate": "forest_solar",
+    "items": [
+     {
+      "type": "head",
+      "lines": [
+       "Buy your way",
+       {
+        "s": "to net zero?",
+        "i": 1,
+        "c": "sand"
+       }
+      ],
+      "at": 0.3,
+      "thump": 1
+     },
+     {
+      "type": "lottie",
+      "code": "1f4b8",
+      "x": 860,
+      "y": 1060,
+      "size": 220,
+      "at": "buy its way"
+     }
+    ]
+   },
+   {
+    "at": "A carbon credit",
+    "page": "forest",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "ONE CREDIT",
+      "color": "sand"
+     },
+     {
+      "type": "big",
+      "text": "1 t CO₂e",
+      "x": 90,
+      "align": "left",
+      "y": 800,
+      "size": 200,
+      "color": "sand",
+      "at": "one tonne"
+     },
+     {
+      "type": "tag",
+      "text": "reduced, avoided or removed elsewhere",
+      "y": 890,
+      "at": "removed somewhere",
+      "style": "plain",
+      "size": 30
+     },
+     {
+      "type": "tag",
+      "text": "same unit in India's CCTS",
+      "y": 990,
+      "at": "Carbon Credit Trading",
+      "style": "caps",
+      "bg": "sand",
+      "size": 26
+     }
+    ]
+   },
+   {
+    "at": "Credits can fund",
+    "plate": "forest_solar",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "THE GOOD"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Real projects.",
+       {
+        "s": "Mixed quality.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "tag",
+      "text": "renewables · forests",
+      "y": 730,
+      "at": "renewable energy"
+     },
+     {
+      "type": "tag",
+      "text": "quality varies a lot",
+      "y": 830,
+      "at": "quality varies",
+      "bg": "terra",
+      "fg": "white"
+     }
+    ]
+   },
+   {
+    "at": "The risks",
+    "page": "cream",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "THE RISKS"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Three ways",
+       {
+        "s": "it goes wrong.",
+        "i": 1,
+        "c": "terra"
+       }
+      ]
+     },
+     {
+      "type": "check",
+      "rows": [
+       {
+        "text": "would have happened anyway",
+        "at": "happened anyway"
+       },
+       {
+        "text": "carbon not stored for good",
+        "at": "stored for good"
+       },
+       {
+        "text": "same tonne counted twice",
+        "at": "counted twice"
+       }
+      ],
+      "y": 760,
+      "gap": 115,
+      "serif": false,
+      "size": 32
+     }
+    ]
+   },
+   {
+    "at": "That's why credible",
+    "plate": "target_path",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "THE RULE"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Reductions",
+       {
+        "s": "first.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "tag",
+      "text": "removals only for what's left",
+      "y": 730,
+      "at": "removals only"
+     }
+    ]
+   },
+   {
+    "at": "For a building",
+    "plate": "edge_home",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "FOR A BUILDING"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Cheapest",
+       {
+        "s": "first.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "check",
+      "rows": [
+       {
+        "text": "efficiency",
+        "at": "efficiency"
+       },
+       {
+        "text": "renewable power",
+        "at": "renewable power"
+       },
+       {
+        "text": "refrigerant care",
+        "at": "refrigerant care"
+       },
+       {
+        "text": "credits last",
+        "at": "Credits come last"
+       }
+      ],
+      "y": 740,
+      "gap": 105,
+      "serif": false,
+      "size": 32
+     }
+    ]
+   },
+   {
+    "at": "Cut first",
+    "page": "cream",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "THE POINT"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Cut first.",
+       {
+        "s": "Offset last.",
+        "i": 1,
+        "c": "terra"
+       }
+      ],
+      "at": 0.2,
+      "thump": 1
+     },
+     {
+      "type": "lottie",
+      "code": "1f4aa",
+      "x": 540,
+      "y": 1050,
+      "size": 280,
+      "at": "Cut first"
+     }
+    ]
+   }
+  ],
+  "endLines": [
+   "That's the",
+   "full roadmap."
+  ],
+  "endNote": "↑ start again from episode 1"
+ }
+}

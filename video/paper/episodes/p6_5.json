@@ -1,0 +1,253 @@
+{
+ "html": "ep.html",
+ "out": "p6-5-is-that-net-zero-real",
+ "fps": 60,
+ "size": [
+  1080,
+  1920
+ ],
+ "voice": "bm_george",
+ "speed": 1.06,
+ "outro": 5.0,
+ "series_file": "series_p6.json",
+ "voices": {},
+ "narration": [
+  "Lots of companies say net zero. Here's how to tell a real target from a slogan.",
+  "One: it covers all three scopes, including the supply chain, not just the office electricity.",
+  "Two: it has a near-term target for this decade, not just a promise for 2050.",
+  "Three: most of it comes from real cuts. The Science Based Targets initiative expects companies to cut at least 90 percent, and remove only what's left.",
+  "Four: it's public, with progress reported every year against a fixed base year.",
+  "Five: it's checked, with independent validation of the target and assurance of the numbers.",
+  "Scope, timeline, real cuts, reporting and checking. If a pledge has all five, take it seriously."
+ ],
+ "spec": {
+  "ep": 5,
+  "seriesName": "ESG AND CARBON REPORTING",
+  "tabsAt": "One: it covers",
+  "emph": [
+   "One",
+   "Two",
+   "Three",
+   "Four",
+   "Five",
+   "90"
+  ],
+  "scenes": [
+   {
+    "plate": "target_path",
+    "items": [
+     {
+      "type": "head",
+      "lines": [
+       "Real",
+       {
+        "s": "or slogan?",
+        "i": 1,
+        "c": "sand"
+       }
+      ],
+      "at": 0.3,
+      "thump": 1
+     },
+     {
+      "type": "lottie",
+      "code": "1f914",
+      "x": 860,
+      "y": 1060,
+      "size": 220,
+      "at": "slogan"
+     }
+    ]
+   },
+   {
+    "at": "One: it covers",
+    "plate": "supply_chain",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "1 · ALL SCOPES"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "All three",
+       {
+        "s": "scopes.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "tag",
+      "text": "including the supply chain",
+      "y": 730,
+      "at": "supply chain"
+     }
+    ]
+   },
+   {
+    "at": "Two: it has",
+    "plate": "target_path",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "2 · THIS DECADE"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Near-term",
+       {
+        "s": "target.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "tag",
+      "text": "not just a promise for 2050",
+      "y": 730,
+      "at": "2050"
+     }
+    ]
+   },
+   {
+    "at": "Three: most of it",
+    "page": "forest",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "3 · REAL CUTS",
+      "color": "sand"
+     },
+     {
+      "type": "big",
+      "text": "90%+",
+      "x": 90,
+      "align": "left",
+      "y": 800,
+      "size": 250,
+      "color": "sand",
+      "at": "at least 90"
+     },
+     {
+      "type": "tag",
+      "text": "cut first, remove only what's left",
+      "y": 890,
+      "at": "remove only",
+      "style": "plain",
+      "size": 30
+     },
+     {
+      "type": "tag",
+      "text": "SBTi Net-Zero Standard",
+      "y": 990,
+      "at": "Science Based",
+      "style": "caps",
+      "bg": "sand",
+      "size": 26
+     }
+    ]
+   },
+   {
+    "at": "Four: it's public",
+    "plate": "annual_report",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "4 · REPORTED"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Every",
+       {
+        "s": "year.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "tag",
+      "text": "against a fixed base year",
+      "y": 730,
+      "at": "base year"
+     }
+    ]
+   },
+   {
+    "at": "Five: it's checked",
+    "plate": "reviewer_desk",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "5 · CHECKED"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Validated.",
+       {
+        "s": "Assured.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "check",
+      "rows": [
+       {
+        "text": "target validated",
+        "at": "validation"
+       },
+       {
+        "text": "numbers assured",
+        "at": "assurance"
+       }
+      ],
+      "y": 740,
+      "gap": 105,
+      "serif": false,
+      "size": 32
+     }
+    ]
+   },
+   {
+    "at": "Scope, timeline",
+    "page": "cream",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "THE TEST"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "All five?",
+       {
+        "s": "Take it seriously.",
+        "i": 1,
+        "c": "terra"
+       }
+      ],
+      "at": "If a pledge",
+      "thump": 1
+     },
+     {
+      "type": "lottie",
+      "code": "2705",
+      "x": 540,
+      "y": 1050,
+      "size": 260,
+      "at": "all five"
+     }
+    ]
+   }
+  ],
+  "next": "Carbon credits|vs real cuts"
+ }
+}

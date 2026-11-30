@@ -30,8 +30,9 @@ def curl(method, path, body=None):
 
 
 def submit(prompt, seed, spec):
-    body = {"prompt": f"{prompt}, {spec['style']}",
-            "params": {"width": spec["width"], "height": spec["height"], "steps": 4, "cfg_scale": 1, "sampler_name": "k_euler",
+    body = {"prompt": f"{prompt}, {spec['style']}" + (f" ### {spec['negative']}" if spec.get("negative") else ""),
+            "params": {"width": spec["width"], "height": spec["height"], "steps": spec.get("steps", 4), "cfg_scale": spec.get("cfg", 1),
+                       "sampler_name": spec.get("sampler", "k_euler"),
                        "seed": str(seed), "post_processing": ["RealESRGAN_x2plus"], "n": 1},
             "models": [spec["model"]], "nsfw": False, "censor_nsfw": True, "r2": True, "shared": False}
     return curl("POST", "/generate/async", body).get("id")

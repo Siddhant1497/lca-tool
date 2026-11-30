@@ -1,0 +1,287 @@
+{
+ "html": "ep.html",
+ "out": "p2-4-white-roofs",
+ "fps": 60,
+ "size": [
+  1080,
+  1920
+ ],
+ "voice": "bm_george",
+ "speed": 1.06,
+ "outro": 5.0,
+ "series_file": "series_p2.json",
+ "voices": {},
+ "narration": [
+  "On a summer afternoon, a dark roof gets far hotter than the air around it. And the top-floor flat pays for it.",
+  "A cool roof is simply a roof that reflects sunlight instead of soaking it up: white paint, reflective tiles, or even lime wash.",
+  "Telangana's cool roof policy says cool roofs can reflect up to 80 percent of sunlight, compared with about 20 percent for a regular roof.",
+  "And it says they can lower indoor temperatures by about 2 to 4 degrees.",
+  "That means a cooler top floor, less AC, and for homes without AC, a safer night's sleep in a heatwave.",
+  "It's one of the cheapest heat fixes there is. Recoat it every few years, because dust and wear reduce how much it reflects.",
+  "Before summer, look up. If your roof is dark, it's working against you."
+ ],
+ "spec": {
+  "ep": 4,
+  "seriesName": "GREEN LIVING AT HOME",
+  "tabsAt": "A cool roof",
+  "emph": [
+   "80",
+   "20",
+   "percent",
+   "4",
+   "degrees",
+   "cheapest"
+  ],
+  "scenes": [
+   {
+    "plate": "white_roof",
+    "items": [
+     {
+      "type": "head",
+      "lines": [
+       "Hot roof.",
+       {
+        "s": "Hot flat.",
+        "i": 1,
+        "c": "sand"
+       }
+      ],
+      "at": 0.3,
+      "thump": 1
+     },
+     {
+      "type": "lottie",
+      "code": "1f975",
+      "x": 860,
+      "y": 1060,
+      "size": 220,
+      "at": "top-floor"
+     }
+    ]
+   },
+   {
+    "at": "A cool roof",
+    "plate": "white_roof",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "A COOL ROOF"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Reflect,",
+       {
+        "s": "don't soak.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "check",
+      "rows": [
+       {
+        "text": "white reflective paint",
+        "at": "white paint"
+       },
+       {
+        "text": "reflective tiles",
+        "at": "reflective tiles"
+       },
+       {
+        "text": "lime wash",
+        "at": "lime wash"
+       }
+      ],
+      "y": 740,
+      "gap": 105,
+      "serif": false,
+      "size": 32
+     }
+    ]
+   },
+   {
+    "at": "Telangana's cool roof",
+    "page": "cream",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "REFLECTS SUNLIGHT"
+     },
+     {
+      "type": "bars",
+      "x": 110,
+      "y": 880,
+      "w": 640,
+      "max": 100,
+      "gap": 170,
+      "rows": [
+       {
+        "label": "COOL ROOF",
+        "value": 80,
+        "text": "up to 80%",
+        "color": "moss",
+        "at": "up to 80 percent"
+       },
+       {
+        "label": "REGULAR ROOF",
+        "value": 20,
+        "text": "~20%",
+        "color": "terra",
+        "at": "about 20 percent"
+       }
+      ]
+     },
+     {
+      "type": "tag",
+      "text": "Telangana Cool Roof Policy 2023–28",
+      "y": 1300,
+      "at": "Telangana",
+      "style": "caps",
+      "bg": "sand",
+      "size": 24
+     }
+    ]
+   },
+   {
+    "at": "And it says",
+    "page": "forest",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "INDOORS",
+      "color": "sand"
+     },
+     {
+      "type": "big",
+      "text": "2–4 °C",
+      "x": 90,
+      "align": "left",
+      "y": 800,
+      "size": 230,
+      "color": "sand",
+      "at": "2 to 4"
+     },
+     {
+      "type": "tag",
+      "text": "cooler indoors (Telangana policy estimate)",
+      "y": 890,
+      "at": "lower indoor",
+      "style": "plain",
+      "size": 30
+     }
+    ]
+   },
+   {
+    "at": "That means",
+    "plate": "au_roof",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "WHAT YOU GET"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Cooler",
+       {
+        "s": "top floor.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "check",
+      "rows": [
+       {
+        "text": "cooler top floor",
+        "at": "cooler top floor"
+       },
+       {
+        "text": "less AC",
+        "at": "less AC"
+       },
+       {
+        "text": "safer sleep in a heatwave",
+        "at": "safer night"
+       }
+      ],
+      "y": 740,
+      "gap": 105,
+      "serif": false,
+      "size": 32
+     }
+    ]
+   },
+   {
+    "at": "It's one of the cheapest",
+    "plate": "white_roof",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "UPKEEP"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Cheap.",
+       {
+        "s": "Recoat it.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "tag",
+      "text": "recoat every few years",
+      "y": 730,
+      "at": "Recoat"
+     },
+     {
+      "type": "tag",
+      "text": "dust and wear cut reflection",
+      "y": 830,
+      "at": "dust and wear",
+      "bg": "terra",
+      "fg": "white"
+     }
+    ]
+   },
+   {
+    "at": "Before summer",
+    "page": "cream",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "BEFORE SUMMER"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Look",
+       {
+        "s": "up.",
+        "i": 1,
+        "c": "terra"
+       }
+      ],
+      "at": 0.2,
+      "thump": 1
+     },
+     {
+      "type": "lottie",
+      "code": "1f440",
+      "x": 540,
+      "y": 1050,
+      "size": 280,
+      "at": "look up"
+     }
+    ]
+   }
+  ],
+  "next": "More glass ≠|more daylight"
+ }
+}

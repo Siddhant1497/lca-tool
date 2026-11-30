@@ -1,0 +1,284 @@
+{
+ "html": "ep.html",
+ "out": "p3-6-how-a-building-gets-certified",
+ "fps": 60,
+ "size": [
+  1080,
+  1920
+ ],
+ "voice": "bm_george",
+ "speed": 1.06,
+ "outro": 5.0,
+ "series_file": "series_p3.json",
+ "voices": {},
+ "narration": [
+  "A green certificate isn't a one-day inspection. It runs alongside the whole project.",
+  "Step one: register the project, and pick the rating system and target level, early, while the design can still change.",
+  "Step two: design. The team models energy and daylight, chooses materials, and documents every measure.",
+  "Step three: the design submission. A reviewer checks the documents, and many systems award a design-stage or pre-certification here.",
+  "Step four: construction. The site collects proof: invoices, test reports, photos and commissioning records.",
+  "Step five: the final review, often with a site audit. Only then is the final certificate issued.",
+  "So when a project says certified, ask which step it has really reached."
+ ],
+ "spec": {
+  "ep": 6,
+  "seriesName": "GREEN BUILDING RATINGS, EXPLAINED",
+  "tabsAt": "Step one",
+  "emph": [
+   "one",
+   "two",
+   "three",
+   "four",
+   "five",
+   "final"
+  ],
+  "scenes": [
+   {
+    "plate": "steps_path",
+    "items": [
+     {
+      "type": "head",
+      "lines": [
+       "Not a",
+       {
+        "s": "one-day check.",
+        "i": 1,
+        "c": "sand"
+       }
+      ],
+      "at": 0.3,
+      "thump": 1
+     }
+    ]
+   },
+   {
+    "at": "Step one",
+    "page": "cream",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "STEP 1 · REGISTER"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Start",
+       {
+        "s": "early.",
+        "i": 1,
+        "c": "terra"
+       }
+      ]
+     },
+     {
+      "type": "tag",
+      "text": "rating system + target level",
+      "y": 760,
+      "at": "rating system",
+      "style": "caps",
+      "bg": "sand",
+      "size": 26
+     },
+     {
+      "type": "tag",
+      "text": "while design can still change",
+      "y": 860,
+      "at": "still change",
+      "style": "plain",
+      "size": 30
+     }
+    ]
+   },
+   {
+    "at": "Step two",
+    "plate": "ep6_plans",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "STEP 2 · DESIGN"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Model.",
+       {
+        "s": "Document.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "check",
+      "rows": [
+       {
+        "text": "energy + daylight models",
+        "at": "models energy"
+       },
+       {
+        "text": "materials",
+        "at": "chooses materials"
+       },
+       {
+        "text": "document every measure",
+        "at": "documents"
+       }
+      ],
+      "y": 740,
+      "gap": 105,
+      "serif": false,
+      "size": 32
+     }
+    ]
+   },
+   {
+    "at": "Step three",
+    "plate": "reviewer_desk",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "STEP 3 · DESIGN REVIEW"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "First",
+       {
+        "s": "check.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "tag",
+      "text": "design-stage / pre-certification",
+      "y": 730,
+      "at": "design-stage"
+     }
+    ]
+   },
+   {
+    "at": "Step four",
+    "plate": "site",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "STEP 4 · CONSTRUCTION"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Collect",
+       {
+        "s": "proof.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "check",
+      "rows": [
+       {
+        "text": "invoices",
+        "at": "invoices"
+       },
+       {
+        "text": "test reports",
+        "at": "test reports"
+       },
+       {
+        "text": "photos",
+        "at": "photos"
+       },
+       {
+        "text": "commissioning records",
+        "at": "commissioning"
+       }
+      ],
+      "y": 740,
+      "gap": 105,
+      "serif": false,
+      "size": 32
+     }
+    ]
+   },
+   {
+    "at": "Step five",
+    "plate": "ep6_done",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "STEP 5 · FINAL"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Final",
+       {
+        "s": "review.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "tag",
+      "text": "often with a site audit",
+      "y": 730,
+      "at": "site audit"
+     },
+     {
+      "type": "tag",
+      "text": "then the final certificate",
+      "y": 830,
+      "at": "final certificate",
+      "bg": "terra",
+      "fg": "white"
+     },
+     {
+      "type": "lottie",
+      "code": "2705",
+      "x": 860,
+      "y": 1060,
+      "size": 220,
+      "at": "final certificate"
+     }
+    ]
+   },
+   {
+    "at": "So when a project",
+    "page": "cream",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "ASK"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Which step",
+       {
+        "s": "really?",
+        "i": 1,
+        "c": "terra"
+       }
+      ],
+      "at": 0.2,
+      "thump": 1
+     },
+     {
+      "type": "lottie",
+      "code": "1f914",
+      "x": 540,
+      "y": 1050,
+      "size": 280,
+      "at": "which step"
+     }
+    ]
+   }
+  ],
+  "next": "How to read an|EDGE certificate"
+ }
+}

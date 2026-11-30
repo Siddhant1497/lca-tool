@@ -1,0 +1,293 @@
+{
+ "html": "ep.html",
+ "out": "p2-8-is-your-home-air-clean",
+ "fps": 60,
+ "size": [
+  1080,
+  1920
+ ],
+ "voice": "bm_george",
+ "speed": 1.06,
+ "outro": 5.0,
+ "series_file": "series_p2.json",
+ "voices": {},
+ "narration": [
+  "The air inside your home can be dirtier than the air outside.",
+  "The US EPA says some pollutants are often two to five times higher indoors than outdoors.",
+  "At home, common sources are cooking, incense and mosquito coils, dust, and new paint and furniture.",
+  "Cooking happens every day, so start there. Switch on the kitchen exhaust or chimney, and keep it running a few minutes after.",
+  "Ventilate: open windows on opposite sides for a cross breeze, when the outdoor air is clean.",
+  "On bad-air days, keep the windows closed, and use an air purifier sized for the room, if you have one.",
+  "Choose low-VOC paints, and air out new furniture. Fresh air is the cheapest health upgrade you have."
+ ],
+ "spec": {
+  "ep": 8,
+  "seriesName": "GREEN LIVING AT HOME",
+  "tabsAt": "The US EPA",
+  "emph": [
+   "five",
+   "cooking",
+   "exhaust",
+   "cross",
+   "Fresh"
+  ],
+  "scenes": [
+   {
+    "plate": "health_room",
+    "items": [
+     {
+      "type": "head",
+      "lines": [
+       "Dirtier",
+       {
+        "s": "inside?",
+        "i": 1,
+        "c": "sand"
+       }
+      ],
+      "at": 0.3,
+      "thump": 1
+     },
+     {
+      "type": "lottie",
+      "code": "1f914",
+      "x": 860,
+      "y": 1060,
+      "size": 220,
+      "at": "dirtier"
+     }
+    ]
+   },
+   {
+    "at": "The US EPA",
+    "page": "forest",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "INDOORS VS OUTDOORS",
+      "color": "sand"
+     },
+     {
+      "type": "big",
+      "text": "2–5×",
+      "x": 90,
+      "align": "left",
+      "y": 800,
+      "size": 260,
+      "color": "sand",
+      "at": "two to five"
+     },
+     {
+      "type": "tag",
+      "text": "some pollutants, often, indoors",
+      "y": 890,
+      "at": "pollutants",
+      "style": "plain",
+      "size": 30
+     },
+     {
+      "type": "tag",
+      "text": "US EPA",
+      "y": 990,
+      "at": "higher indoors",
+      "style": "caps",
+      "bg": "sand",
+      "size": 26
+     }
+    ]
+   },
+   {
+    "at": "At home, common sources",
+    "plate": "kitchen",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "THE SOURCES"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Where it",
+       {
+        "s": "comes from.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "check",
+      "rows": [
+       {
+        "text": "cooking",
+        "at": "cooking"
+       },
+       {
+        "text": "incense, mosquito coils",
+        "at": "incense"
+       },
+       {
+        "text": "dust",
+        "at": "dust"
+       },
+       {
+        "text": "new paint, furniture",
+        "at": "new paint"
+       }
+      ],
+      "y": 740,
+      "gap": 105,
+      "serif": false,
+      "size": 32
+     }
+    ]
+   },
+   {
+    "at": "Cooking happens",
+    "plate": "kitchen",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "1 · COOKING"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Exhaust",
+       {
+        "s": "on.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "tag",
+      "text": "keep it running a few minutes after",
+      "y": 730,
+      "at": "few minutes after"
+     }
+    ]
+   },
+   {
+    "at": "Ventilate",
+    "plate": "open_window",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "2 · VENTILATE"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Cross",
+       {
+        "s": "breeze.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "tag",
+      "text": "open opposite windows",
+      "y": 730,
+      "at": "opposite sides"
+     },
+     {
+      "type": "tag",
+      "text": "when outdoor air is clean",
+      "y": 830,
+      "at": "outdoor air is clean",
+      "bg": "terra",
+      "fg": "white"
+     },
+     {
+      "type": "lottie",
+      "code": "1f32c_fe0f",
+      "x": 860,
+      "y": 1060,
+      "size": 220,
+      "at": "cross breeze"
+     }
+    ]
+   },
+   {
+    "at": "On bad-air days",
+    "plate": "health_room",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "3 · BAD-AIR DAYS"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Windows",
+       {
+        "s": "closed.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "tag",
+      "text": "purifier sized for the room",
+      "y": 730,
+      "at": "air purifier"
+     }
+    ]
+   },
+   {
+    "at": "Choose low-VOC",
+    "page": "cream",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "4 · MATERIALS"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Fresh air,",
+       {
+        "s": "cheapest upgrade.",
+        "i": 1,
+        "c": "terra"
+       }
+      ],
+      "at": 0.2,
+      "thump": 1
+     },
+     {
+      "type": "check",
+      "rows": [
+       {
+        "text": "low-VOC paints",
+        "at": "low-VOC"
+       },
+       {
+        "text": "air out new furniture",
+        "at": "air out"
+       }
+      ],
+      "y": 780,
+      "gap": 110,
+      "serif": false,
+      "size": 32
+     },
+     {
+      "type": "lottie",
+      "code": "1f60c",
+      "x": 860,
+      "y": 1150,
+      "size": 220,
+      "at": "health upgrade"
+     }
+    ]
+   }
+  ],
+  "next": "Rooftop solar|for your home"
+ }
+}

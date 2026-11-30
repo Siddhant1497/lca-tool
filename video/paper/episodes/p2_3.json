@@ -1,0 +1,276 @@
+{
+ "html": "ep.html",
+ "out": "p2-3-star-label",
+ "fps": 60,
+ "size": [
+  1080,
+  1920
+ ],
+ "voice": "bm_george",
+ "speed": 1.06,
+ "outro": 5.0,
+ "series_file": "series_p2.json",
+ "voices": {},
+ "narration": [
+  "That sticker on a new AC or fridge decides your electricity bill for years. Most people never read it.",
+  "It's the star label from the Bureau of Energy Efficiency. More stars means the appliance uses less electricity for the same job.",
+  "But the stars aren't the most useful part. Look for the number of units it uses in a year. Lower is better, and you can compare it directly between models.",
+  "Check the year on the label too. BEE tightens the rules over time, so a five-star model from a few years ago may not be five-star today.",
+  "A higher-star model usually costs more up front. But it keeps saving on every bill for as long as you own it.",
+  "Rule of thumb: for things that run for hours every day, like the AC, the fridge and the fan, buy the most stars you can afford.",
+  "Read the units, check the year, then count the stars."
+ ],
+ "spec": {
+  "ep": 3,
+  "seriesName": "GREEN LIVING AT HOME",
+  "tabsAt": "It's the star label",
+  "emph": [
+   "stars",
+   "units",
+   "year",
+   "Lower"
+  ],
+  "scenes": [
+   {
+    "plate": "star_label",
+    "items": [
+     {
+      "type": "head",
+      "lines": [
+       "Read the",
+       {
+        "s": "sticker.",
+        "i": 1,
+        "c": "sand"
+       }
+      ],
+      "at": 0.3,
+      "thump": 1
+     },
+     {
+      "type": "lottie",
+      "code": "1f440",
+      "x": 860,
+      "y": 1060,
+      "size": 220,
+      "at": "never read it"
+     }
+    ]
+   },
+   {
+    "at": "It's the star label",
+    "page": "cream",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "BEE STAR LABEL"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "More stars,",
+       {
+        "s": "less electricity.",
+        "i": 1,
+        "c": "terra"
+       }
+      ]
+     },
+     {
+      "type": "tag",
+      "text": "★ ★ ★ ★ ★",
+      "y": 780,
+      "at": "More stars",
+      "style": "plain",
+      "size": 56
+     },
+     {
+      "type": "tag",
+      "text": "Bureau of Energy Efficiency",
+      "y": 900,
+      "at": "Bureau",
+      "style": "caps",
+      "bg": "sand",
+      "size": 26
+     }
+    ]
+   },
+   {
+    "at": "But the stars",
+    "page": "forest",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "THE USEFUL NUMBER",
+      "color": "sand"
+     },
+     {
+      "type": "big",
+      "text": "kWh / year",
+      "x": 90,
+      "align": "left",
+      "y": 800,
+      "size": 190,
+      "color": "sand",
+      "at": "units it uses"
+     },
+     {
+      "type": "tag",
+      "text": "units used in a year: lower is better",
+      "y": 890,
+      "at": "Lower is better",
+      "style": "plain",
+      "size": 30
+     },
+     {
+      "type": "tag",
+      "text": "compare models directly",
+      "y": 990,
+      "at": "compare it",
+      "style": "caps",
+      "bg": "sand",
+      "size": 26
+     }
+    ]
+   },
+   {
+    "at": "Check the year",
+    "plate": "star_label",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "THE YEAR"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Stars",
+       {
+        "s": "expire.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "tag",
+      "text": "BEE tightens the rules over time",
+      "y": 730,
+      "at": "tightens"
+     },
+     {
+      "type": "tag",
+      "text": "old 5-star ≠ today's 5-star",
+      "y": 830,
+      "at": "five-star today",
+      "bg": "terra",
+      "fg": "white"
+     }
+    ]
+   },
+   {
+    "at": "A higher-star model",
+    "page": "cream",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "THE MATHS"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Pay once.",
+       {
+        "s": "Save every bill.",
+        "i": 1,
+        "c": "terra"
+       }
+      ]
+     },
+     {
+      "type": "lottie",
+      "code": "1f4b8",
+      "x": 540,
+      "y": 1050,
+      "size": 280,
+      "at": "every bill"
+     }
+    ]
+   },
+   {
+    "at": "Rule of thumb",
+    "plate": "ac_room",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "RULE OF THUMB"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Runs daily?",
+       {
+        "s": "Most stars.",
+        "i": 1,
+        "c": "sand"
+       }
+      ]
+     },
+     {
+      "type": "check",
+      "rows": [
+       {
+        "text": "AC",
+        "at": "the AC"
+       },
+       {
+        "text": "fridge",
+        "at": "the fridge"
+       },
+       {
+        "text": "fan",
+        "at": "the fan"
+       }
+      ],
+      "y": 740,
+      "gap": 105,
+      "serif": false,
+      "size": 32
+     }
+    ]
+   },
+   {
+    "at": "Read the units",
+    "page": "cream",
+    "items": [
+     {
+      "type": "kicker",
+      "text": "REMEMBER"
+     },
+     {
+      "type": "head",
+      "lines": [
+       "Units. Year.",
+       {
+        "s": "Then stars.",
+        "i": 1,
+        "c": "terra"
+       }
+      ],
+      "at": 0.2,
+      "thump": 1
+     },
+     {
+      "type": "lottie",
+      "code": "2705",
+      "x": 540,
+      "y": 1050,
+      "size": 260,
+      "at": "count the stars"
+     }
+    ]
+   }
+  ],
+  "next": "Why white roofs|cool homes"
+ }
+}

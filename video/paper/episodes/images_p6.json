@@ -1,0 +1,47 @@
+{
+  "model": "Juggernaut XL",
+  "width": 768,
+  "height": 1344,
+  "style": "layered cut paper art diorama, handcrafted paper craft illustration, many overlapping paper layers with soft drop shadows, textured recycled paper, muted earthy palette of forest green, terracotta, ochre and warm cream, soft warm studio light, elegant minimal composition, large calm empty sky in the upper third, vertical format, exquisite detail, no text",
+  "images": [
+    {
+      "name": "boardroom",
+      "seed": 1100,
+      "prompt": "a calm company meeting room with a long wooden table, plants, a large window over a green city, papers and laptops, no writing"
+    },
+    {
+      "name": "generator",
+      "seed": 1113,
+      "prompt": "a building basement plant room with a diesel generator, pipes, a gas cylinder and an air conditioning outdoor unit"
+    },
+    {
+      "name": "supply_chain",
+      "seed": 1126,
+      "prompt": "a chain of paper trucks, a cement factory, a steel mill and a container ship connected by a winding road to an office building"
+    },
+    {
+      "name": "calc_desk",
+      "seed": 1139,
+      "prompt": "a desk with an electricity bill, a calculator, a notebook, a diesel receipt and a small bag of cement, warm lamp light, no writing"
+    },
+    {
+      "name": "annual_report",
+      "seed": 1152,
+      "prompt": "a neat stack of thick bound reports with green covers on a wooden table beside a plant and a pair of glasses, no writing"
+    },
+    {
+      "name": "target_path",
+      "seed": 1165,
+      "prompt": "a winding mountain path climbing to a summit with a small green flag, milestones along the path, sunrise"
+    },
+    {
+      "name": "forest_solar",
+      "seed": 1178,
+      "prompt": "a lush green forest on one side and a solar farm on the other side of a river valley, birds, bright sky"
+    }
+  ],
+  "steps": 28,
+  "cfg": 6,
+  "sampler": "k_dpmpp_2m",
+  "negative": "text, letters, watermark, logo, signature, photo, photorealistic, blurry, deformed hands, extra fingers"
+}

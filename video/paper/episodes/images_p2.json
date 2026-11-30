@@ -1,0 +1,52 @@
+{
+  "model": "Juggernaut XL",
+  "width": 768,
+  "height": 1344,
+  "style": "layered cut paper art diorama, handcrafted paper craft illustration, many overlapping paper layers with soft drop shadows, textured recycled paper, muted earthy palette of forest green, terracotta, ochre and warm cream, soft warm studio light, elegant minimal composition, large calm empty sky in the upper third, vertical format, exquisite detail, no text",
+  "images": [
+    {
+      "name": "star_label",
+      "seed": 900,
+      "prompt": "an appliance showroom with a row of refrigerators and split air conditioners, each with a small blank coloured sticker label, a shopper looking"
+    },
+    {
+      "name": "white_roof",
+      "seed": 913,
+      "prompt": "flat rooftops of an Indian neighbourhood, some painted bright white and some dark grey concrete, a worker rolling white paint on one roof, hot sun"
+    },
+    {
+      "name": "glass_office",
+      "seed": 926,
+      "prompt": "a glass-walled office tower in harsh afternoon sun, blinds pulled down inside every window and lights switched on, heat shimmer"
+    },
+    {
+      "name": "shade_window",
+      "seed": 939,
+      "prompt": "a room with a window shaded by a deep overhang and wooden louvres, soft even daylight on a desk and a plant, sunny garden outside"
+    },
+    {
+      "name": "shower",
+      "seed": 952,
+      "prompt": "a bathroom with a water-saving shower head spraying a gentle fine spray, a bucket and a tap, tiles, morning light"
+    },
+    {
+      "name": "solar_roof",
+      "seed": 965,
+      "prompt": "an Indian family home with solar panels on the flat roof, a water tank, potted plants and a clear blue sky"
+    },
+    {
+      "name": "home_buyer",
+      "seed": 978,
+      "prompt": "a young couple holding a brochure looking up at a new apartment building with balconies and trees, a sales office kiosk"
+    },
+    {
+      "name": "open_window",
+      "seed": 991,
+      "prompt": "a living room with windows open on two opposite walls, curtains moving in a cross breeze, a ceiling fan and plants"
+    }
+  ],
+  "steps": 28,
+  "cfg": 6,
+  "sampler": "k_dpmpp_2m",
+  "negative": "text, letters, watermark, logo, signature, photo, photorealistic, blurry, deformed hands, extra fingers"
+}
