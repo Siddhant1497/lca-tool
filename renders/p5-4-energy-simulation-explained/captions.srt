@@ -1,0 +1,36 @@
+1
+00:00:00,789 --> 00:00:04,543
+How do you know a building will save energy before it exists?
+
+2
+00:00:04,804 --> 00:00:07,192
+You build it on a computer first.
+
+3
+00:00:07,894 --> 00:00:17,152
+Energy simulation models the building hour by hour, for all 8,760 hours of a year, using local weather data.
+
+4
+00:00:18,158 --> 00:00:25,603
+The model includes the walls, roof, windows and shading, the people, lights and equipment, and the air conditioning system.
+
+5
+00:00:26,841 --> 00:00:33,710
+Many tools run on EnergyPlus, the simulation engine developed by the US Department of Energy.
+
+6
+00:00:34,737 --> 00:00:41,798
+For LEED, the design is compared with a baseline building defined in ASHRAE 90.1 Appendix G.
+
+7
+00:00:42,057 --> 00:00:44,874
+The difference is the saving that earns points.
+
+8
+00:00:45,789 --> 00:00:51,420
+In India, simulation can also show compliance with BEE's building energy code.
+
+9
+00:00:52,104 --> 00:00:56,564
+The best time to simulate is early, when moving a window costs nothing.
+
