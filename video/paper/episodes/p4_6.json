@@ -48,6 +48,20 @@
       ],
       "at": 0.3,
       "thump": 1
+     },
+     {
+      "type": "tag",
+      "text": "EPD: one product",
+      "y": 730,
+      "at": "one product"
+     },
+     {
+      "type": "tag",
+      "text": "LCA: the whole building",
+      "y": 830,
+      "at": "whole story",
+      "bg": "terra",
+      "fg": "white"
      }
     ]
    },
