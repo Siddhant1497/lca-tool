@@ -117,7 +117,7 @@ function endCard(g, t) {
   headline(g, t, t0 + .1, lines, 90, 430, { size: 150, lh: 1.0, shadow: false, color: P.forest });
   const y0 = list.length > 6 ? 900 : 1000, gap = list.length > 8 ? 72 : list.length > 6 ? 80 : 88, bh = Math.min(68, gap - 10);
   list.forEach((title, i) => placed(g, t, t0 + .8 + i * D.beat / 4, 96, y0 + i * gap, (hash(i, 50) - .5) * .02, sh => {
-    const isNext = i === n || (n >= list.length && i === 0);
+    const isNext = i === n || (n >= list.length && i === 0 && !SPEC.endNote);  // a finale that hands over to the next playlist highlights nothing
     paperShape(g, rectPath(0, -bh / 2, 72, bh, 8), i === n - 1 ? P.forest : isNext ? P.terra : P.white, sh);
     g.fillStyle = i === n - 1 || isNext ? P.white : P.ink; g.font = '900 36px Fraunces'; g.textAlign = 'center'; g.fillText(String(i + 1), 36, 13);
     g.fillStyle = isNext ? P.terra : P.ink; g.globalAlpha *= i === n - 1 ? .55 : 1; g.font = `${isNext ? 'italic 700' : '600'} 40px Fraunces`; g.textAlign = 'left'; g.fillText(title, 100, 14);
