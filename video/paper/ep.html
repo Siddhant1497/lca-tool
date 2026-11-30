@@ -185,7 +185,7 @@ window.loadAssets = async () => {
   FRAME = makeFrame(); OFF = document.createElement('canvas'); OFF.width = W; OFF.height = H; OG = OFF.getContext('2d');
   build();
   if (SPEC.motion) {  // GSAP motion layer: a paused timeline, seeked to t on every frame
-    gsap.registerPlugin(SplitText, MorphSVGPlugin, DrawSVGPlugin);
+    gsap.registerPlugin(SplitText, MorphSVGPlugin, DrawSVGPlugin); await Promise.all(['900 150px Fraunces', 'italic 900 150px Fraunces', '700 60px Caveat', '800 30px Inter'].map(f => document.fonts.load(f)));  /* measure headlines with the real fonts */
     await new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = `motion/${SPEC.motion}.js`; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); });
     MOTION = window.buildMotion({ gsap, SplitText, at, SC, T, D, fx: document.getElementById('fx'), W, H, E: (t, kind, dur) => EV.push(dur ? { t, kind, dur } : { t, kind }) });
     EV.sort((a, b) => a.t - b.t);

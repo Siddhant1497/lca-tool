@@ -67,6 +67,8 @@ window.buildMotion = ({ gsap, SplitText, at, SC, T, fx, E }) => {
     for (const [ln, it] of [[a, ''], [b, 'italic ']]) { const m = document.createElement('span'); m.style.cssText = `position:absolute;visibility:hidden;white-space:nowrap;font:${it}900 150px Fraunces;letter-spacing:-1px`; m.textContent = ln; fx.appendChild(m); fs = Math.min(fs, 150 * 880 / m.offsetWidth); m.remove(); }
     el.style.fontSize = Math.floor(fs) + 'px';
     const sp = SplitText.create(el, { type: 'lines,chars', mask: 'lines' });
+    const wide = () => Math.max(...[...el.querySelectorAll('div')].map(d => d.scrollWidth), el.scrollWidth);
+    for (let k = 0; k < 5 && wide() > 880; k++) { fs *= 870 / wide(); el.style.fontSize = Math.floor(fs) + 'px'; }  /* split letters lose kerning: fit the real split line */
     const t0 = Math.max(.15, st(i) + .1), t1 = end(i);
     tl.set(el, { autoAlpha: 0 }, 0).set(el, { autoAlpha: 1 }, t0 - .01)
       .from(sp.chars, { yPercent: 110, opacity: 0, duration: .7, ease: 'back.out(1.4)', stagger: .02 }, t0)
@@ -83,7 +85,7 @@ window.buildMotion = ({ gsap, SplitText, at, SC, T, fx, E }) => {
   const grow = (pct, t, dur) => tl.to('#twig', { drawSVG: `0% ${pct}%`, duration: dur, ease: 'power2.out' }, t).to(P, { p: pct / 100, v: pct, duration: dur, ease: 'power2.out' }, t);
   tl.to('#hero', { scale: 1, duration: .8, ease: 'back.out(1.6)' }, s2 + .1).to('#num', { opacity: 1, duration: .25 }, at('at least 20 percent') - .4);
   grow(20, at('at least 20 percent') - .4, 1.2);
-  tl.to('#hero', { x: 800, y: 1120, scale: .6, duration: .9, ease: 'power3.inOut' }, s3 - .3);
+  tl.to('#hero', { x: 740, y: 1120, scale: .6, duration: .9, ease: 'power3.inOut' }, s3 - .3);
   grow(40, at('40 percent') - .3, 1.2);
   tl.to('#hero', { x: 540, y: 1060, scale: .88, duration: .9, ease: 'power3.inOut' }, s4 - .3);
   grow(100, at('renewable energy') - .2, 1.0);
@@ -91,7 +93,7 @@ window.buildMotion = ({ gsap, SplitText, at, SC, T, fx, E }) => {
     .to('#sun', { opacity: 1, duration: .3 }, '<')
     .to('#sunr', { morphSVG: sunPath(), duration: 1, ease: 'back.out(1.3)' }, '<.05')
     .to('#sunc', { attr: { r: 118 }, duration: .8, ease: 'back.out(1.8)' }, '<.25')
-    .to('#hero', { x: 820, y: 1250, scale: .36, duration: .8, ease: 'power3.inOut' }, s5 - .2)
+    .to('#hero', { x: 780, y: 1250, scale: .36, duration: .8, ease: 'power3.inOut' }, s5 - .2)
     .to('#u1', { drawSVG: '0% 100%', duration: .75, ease: 'power2.out' }, at('not just the badge'))
     .to('#u1', { opacity: 0, duration: .3 }, end(5))
     .to('#hero', { scale: 0, duration: .45, ease: 'power2.in' }, s6 - .3)
@@ -114,7 +116,7 @@ window.buildMotion = ({ gsap, SplitText, at, SC, T, fx, E }) => {
     document.getElementById('sun').setAttribute('transform', `rotate(${(t * 6) % 360})`);
     let vis = 0; for (const [a, b] of pages) vis = Math.max(vis, Math.min(1, (t - a) / .8, (b - t) / .6));
     document.getElementById('drift').setAttribute('opacity', Math.max(0, vis).toFixed(3));
-    dls.forEach((d, i) => { const ph = i * 1.7, y = ((t * (38 + i * 7) + i * 410) % 1420) - 120, /* stays above the caption strip */ x = 140 + i * 190 + Math.sin(t * .7 + ph) * 70;
+    dls.forEach((d, i) => { const ph = i * 1.7, x = ((t * (46 + i * 9) + i * 260) % 1320) - 120, /* blow sideways through the empty band under the captions */ y = 1580 + (i % 4) * 70 + Math.sin(t * .8 + ph) * 26;
       d.setAttribute('transform', `translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${(Math.sin(t * .9 + ph) * 40 + i * 30).toFixed(1)}) scale(${(.8 + (i % 3) * .2).toFixed(2)})`); });
   } };
 };
