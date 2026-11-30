@@ -105,14 +105,14 @@ function endCard(g, t) {
   caps(g, t, t0, SPEC.seriesName || "THE CARBON YOU CAN'T SEE", 96, 262, { color: P.forest, shadow: false, size: 26, ls: '7px' });
   const lines = n < list.length ? [{ s: 'Next:', italic: true, w: 700, size: 96, color: P.terra }, ...SPEC.nextLines] : (SPEC.endLines ? SPEC.endLines.map((l, j) => ({ s: l, size: fit(l, 880, 150, '900'), italic: j % 2 === 1, color: j % 2 ? P.terra : undefined })) : [{ s: 'That’s the' }, { s: 'series.', italic: true, color: P.terra }]);
   headline(g, t, t0 + .1, lines, 90, 430, { size: 150, lh: 1.0, shadow: false, color: P.forest });
-  const y0 = list.length > 6 ? 940 : 1000;
-  list.forEach((title, i) => placed(g, t, t0 + .8 + i * D.beat / 4, 96, y0 + i * 88, (hash(i, 50) - .5) * .02, sh => {
+  const y0 = list.length > 6 ? 900 : 1000, gap = list.length > 8 ? 72 : list.length > 6 ? 80 : 88, bh = Math.min(68, gap - 10);
+  list.forEach((title, i) => placed(g, t, t0 + .8 + i * D.beat / 4, 96, y0 + i * gap, (hash(i, 50) - .5) * .02, sh => {
     const isNext = i === n || (n >= list.length && i === 0);
-    paperShape(g, rectPath(0, -34, 72, 68, 8), i === n - 1 ? P.forest : isNext ? P.terra : P.white, sh);
+    paperShape(g, rectPath(0, -bh / 2, 72, bh, 8), i === n - 1 ? P.forest : isNext ? P.terra : P.white, sh);
     g.fillStyle = i === n - 1 || isNext ? P.white : P.ink; g.font = '900 36px Fraunces'; g.textAlign = 'center'; g.fillText(String(i + 1), 36, 13);
     g.fillStyle = isNext ? P.terra : P.ink; g.globalAlpha *= i === n - 1 ? .55 : 1; g.font = `${isNext ? 'italic 700' : '600'} 40px Fraunces`; g.textAlign = 'left'; g.fillText(title, 100, 14);
   }));
-  const ny = y0 + list.length * 88 + 34;  // under the list, so it never runs into a title
+  const ny = y0 + list.length * gap + 34;  // under the list, so it never runs into a title
   note(g, t, t0 + 1.5, n < list.length ? `↑ up next: episode ${n + 1}` : (SPEC.endNote || '↑ start again from episode 1'), 100, ny, 50, { color: P.terra, shadow: false, rot: -.02 });
   tag(g, t, t0 + 1.8, 540, Math.max(1640, ny + 96), 'FOLLOW THE SERIES', { ax: .5, bg: P.forest, fg: P.white, size: 30, ls: '5px', font: '800 30px Inter' });
 }
@@ -120,7 +120,7 @@ function epTabs(g, t) {
   if (t < T.tabs || t > T.end + .5) return; const n = (D.series || []).length || 6;
   for (let i = 0; i < n; i++) {
     const p = Math.min(1.06, sp(t - T.tabs - i * D.beat / 4)) * (1 - eio(seg(t, T.end - .2 + i * .04, T.end + .2 + i * .04))); if (p <= 0) continue;
-    const on = i === SPEC.ep - 1, vis = on ? 112 : 70, x = W - FB - vis + (1 - p) * 170, th = n > 6 ? 64 : 80, y = (n > 6 ? 640 : 700) + i * (n > 6 ? 76 : 96);
+    const on = i === SPEC.ep - 1, vis = on ? 112 : 70, x = W - FB - vis + (1 - p) * 170, th = n > 8 ? 58 : n > 6 ? 64 : 80, y = (n > 8 ? 620 : n > 6 ? 640 : 700) + i * (n > 8 ? 68 : n > 6 ? 76 : 96);
     paperShape(g, rectPath(x, y, 220, th, 14), on ? COL(EPC[i]) : P.white, 6);
     g.fillStyle = on && !['ochre', 'sand'].includes(EPC[i]) ? P.white : P.ink; g.font = `${on ? 900 : 700} ${on ? 30 : 30}px ${on ? 'Fraunces' : 'Inter'}`; g.textAlign = 'center'; g.textBaseline = 'middle';
     g.fillText(on ? 'EP ' + (i + 1) : String(i + 1), x + vis / 2 + 3, y + th / 2 + 2); g.textBaseline = 'alphabetic';
