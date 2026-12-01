@@ -1,3 +1,4 @@
+import { storageGuard } from '../utils/storageGuard';
 import React, { createContext, useCallback, useContext, useEffect, useReducer, useRef, useState } from 'react';
 import type { HubState, GhgYear, HubSettings, CertProject, Lever, EmissionFactor, Activity, DocSet } from '../types/hub';
 import { SAMPLE } from '../data/hubSample';
@@ -92,7 +93,7 @@ export interface Client { id: string; name: string; createdAt: string }
 const CLIENTS_KEY = 'hub_clients';
 const keyFor = (id: string) => (id === 'default' ? 'hub_v1' : `hub_v1:${id}`);
 const readJSON = <T,>(k: string): T | null => { try { const s = localStorage.getItem(k); return s ? (JSON.parse(s) as T) : null; } catch { return null; } };
-const writeJSON = (k: string, v: unknown) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* ignore */ } };
+const writeJSON = (k: string, v: unknown) => { if (storageGuard.frozen) return; try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* ignore */ } };
 const loadState = (id: string): HubState => { const r = readJSON<Partial<HubState>>(keyFor(id)); return r ? migrate(r) : EMPTY; };
 
 interface HubCtx {

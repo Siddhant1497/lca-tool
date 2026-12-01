@@ -5,6 +5,7 @@ import { LCAProvider } from './context/LCAContext';
 import { HubProvider } from './context/HubContext';
 import { UiProvider, initialTheme } from './context/UiContext';
 import { ToastProvider } from './components/ui/Toast';
+import { CloudProvider } from './context/CloudContext';
 import './index.css';
 
 document.documentElement.dataset.theme = initialTheme(); // before first paint → no theme flash
@@ -15,7 +16,9 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
       <LCAProvider>
         <HubProvider>
           <ToastProvider>
-            <App />
+            <CloudProvider>
+              <App />
+            </CloudProvider>
           </ToastProvider>
         </HubProvider>
       </LCAProvider>

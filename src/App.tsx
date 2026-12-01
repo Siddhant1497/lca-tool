@@ -7,6 +7,8 @@ import Header from './components/Header';
 import Sidebar from './components/Sidebar';
 import HubSkeleton from './components/ui/Skeleton';
 import CommandPalette from './components/CommandPalette';
+import { useToast } from './components/ui/Toast';
+import { takeCloudNote } from './context/CloudContext';
 import Dashboard from './components/pages/Dashboard';
 import ProjectSetup from './components/pages/ProjectSetup';
 import MaterialInventory from './components/pages/MaterialInventory';
@@ -56,6 +58,8 @@ const AppInner: React.FC = () => {
   const Page = hidden ? CommandCenter : (PAGE_MAP[state.activePage] ?? CommandCenter);
   // New page → start at the top (the scroll container is <main>, not the window).
   useEffect(() => { document.getElementById('main')?.scrollTo({ top: 0 }); }, [state.activePage]);
+  const toast = useToast();
+  useEffect(() => { const n = takeCloudNote(); if (n) toast(n, 'info'); }, [toast]);
   return (
     <div className={`shell${collapsed ? ' collapsed' : ''}`}>
       <Header />

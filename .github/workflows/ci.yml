@@ -30,8 +30,9 @@ jobs:
         run: npm run build
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
-      - name: Browser smoke test
+      - name: Browser smoke test and two-device cloud sync test
         run: |
           npx vite preview --port 4173 --strictPort &
           npx --yes wait-on@8 -t 60000 http://localhost:4173/
           npm run smoke
+          npm run e2e:cloud

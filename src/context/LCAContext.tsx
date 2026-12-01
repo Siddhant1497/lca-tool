@@ -1,3 +1,4 @@
+import { storageGuard } from '../utils/storageGuard';
 import React, { createContext, useContext, useReducer, useEffect, useMemo } from 'react';
 import { v4 as uuid } from 'uuid';
 import type { AppState, AppPage, Project, MaterialEntry, LCAResults, ComplianceResult, BuildingType, ResilienceState } from '../types/lca';
@@ -60,19 +61,23 @@ interface LCACtx {
 }
 
 const Ctx = createContext<LCACtx | null>(null);
-const KEY = 'lca_tool_v1';
+const KEY = 'lca_tool_v1', PAGE_KEY = 'ui_page';
 
 export const LCAProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [state, dispatch] = useReducer(reducer, INITIAL, (init) => {
     try {
       const s = localStorage.getItem(KEY);
-      if (s) return { ...init, ...(JSON.parse(s) as AppState) };
+      // The open page is a per-device preference (kept apart so cloud sync does not move other devices around).
+      const page = localStorage.getItem(PAGE_KEY) as AppState['activePage'] | null;
+      if (s) { const { activePage, ...rest } = JSON.parse(s) as AppState; return { ...init, ...rest, activePage: page ?? activePage ?? init.activePage }; }
     } catch { /* ignore */ }
     return init;
   });
 
   useEffect(() => {
-    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* ignore */ }
+    if (storageGuard.frozen) return;
+    const { activePage, ...rest } = state;
+    try { localStorage.setItem(KEY, JSON.stringify(rest)); localStorage.setItem(PAGE_KEY, activePage); } catch { /* ignore */ }
   }, [state]);
 
   const results = useMemo<LCAResults | null>(() => {
