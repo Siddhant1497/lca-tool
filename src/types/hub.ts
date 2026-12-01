@@ -99,4 +99,5 @@ export interface HubState {
   /** EDGE (IFC) certification trackers. */
   edge?: import('../utils/edge').EdgeProject[];
   daylight?: import('../utils/daylight').DaylightStudy[];
+  proposals?: import('../utils/proposal').Proposal[];
 }

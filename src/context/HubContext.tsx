@@ -21,7 +21,8 @@ export type HubAction =
   | { type: 'DOC_META'; id: string; credit: string; patch: DocSet['meta'][string] }
   | { type: 'SET_CBA'; cba: NonNullable<HubState['cba']> }
   | { type: 'UPSERT_EDGE'; item: NonNullable<HubState['edge']>[number] } | { type: 'DELETE_EDGE'; id: string }
-  | { type: 'UPSERT_DAYLIGHT'; item: NonNullable<HubState['daylight']>[number] } | { type: 'DELETE_DAYLIGHT'; id: string };
+  | { type: 'UPSERT_DAYLIGHT'; item: NonNullable<HubState['daylight']>[number] } | { type: 'DELETE_DAYLIGHT'; id: string }
+  | { type: 'UPSERT_PROPOSAL'; item: NonNullable<HubState['proposals']>[number] } | { type: 'DELETE_PROPOSAL'; id: string };
 
 export const EMPTY: HubState = {
   loaded: false, isSample: false, ghg: [], projects: [], levers: [], factors: [], activities: [], docs: [],
@@ -80,6 +81,8 @@ export const reducer = (s: HubState, a: HubAction): HubState => {
     case 'UPSERT_EDGE': return { ...live, edge: upsert(s.edge ?? [], { ...a.item, updatedAt: new Date().toISOString() }) };
     case 'DELETE_EDGE': return { ...live, edge: (s.edge ?? []).filter((x) => x.id !== a.id) };
     case 'UPSERT_DAYLIGHT': return { ...live, daylight: upsert(s.daylight ?? [], { ...a.item, updatedAt: new Date().toISOString() }) };
+    case 'UPSERT_PROPOSAL': return { ...live, proposals: upsert(s.proposals ?? [], { ...a.item, updatedAt: new Date().toISOString() }) };
+    case 'DELETE_PROPOSAL': return { ...live, proposals: (s.proposals ?? []).filter((x) => x.id !== a.id) };
     case 'DELETE_DAYLIGHT': return { ...live, daylight: (s.daylight ?? []).filter((x) => x.id !== a.id) };
     case 'DOC_META': {
       const now = new Date().toISOString();

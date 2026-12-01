@@ -12,6 +12,7 @@ export const NAV: NavItem[] = [
   { page: 'daylight',   icon: 'sun',       label: 'Daylight',       module: 'certs' },
   { page: 'reports',    icon: 'clipboard', label: 'Disclosures' },
   { page: 'reportsDoc', icon: 'clipboard', label: 'Client reports' },
+  { page: 'proposals',  icon: 'file',      label: 'Proposals' },
   { page: 'share',      icon: 'link',      label: 'Client sharing' },
   { page: 'data',       icon: 'database',  label: 'Data Manager' },
   { page: 'dashboard',  icon: 'home',      label: 'LCA Overview',   sect: 'Building LCA', module: 'lca' },

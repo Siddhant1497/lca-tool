@@ -24,6 +24,7 @@ const Strategy = lazy(() => import('./components/pages/Strategy'));
 const CostBenefit = lazy(() => import('./components/pages/CostBenefit'));
 const Edge = lazy(() => import('./components/pages/Edge'));
 const Daylight = lazy(() => import('./components/pages/Daylight'));
+const Proposals = lazy(() => import('./components/pages/Proposals'));
 const Reports = lazy(() => import('./components/pages/Reports'));
 const ClientShare = lazy(() => import('./components/pages/ClientShare'));
 const Resilience = lazy(() => import('./components/pages/Resilience'));
@@ -36,6 +37,7 @@ const PAGE_MAP = {
   cba:        CostBenefit,
   edge:       Edge,
   daylight:   Daylight,
+  proposals:  Proposals,
   reportsDoc: Reports,
   share:      ClientShare,
   docs:       Documentation,
