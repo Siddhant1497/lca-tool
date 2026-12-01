@@ -52,7 +52,8 @@ Each file is a dated snapshot. When numbers change, generate a new one.
 2. Open the client's portal and use **Import update from SustainHub**. Every open client view refreshes immediately.
 3. Credits set to **Awaiting client** in Documentation become requests on the portal's **Documents we need from you** board (optional tick box). In Client sharing you can also tick an EDGE project: each claimed measure still missing evidence for the current stage becomes a request (ref `EDGE EEM01` and so on). Requests already on the board are not added twice.
 4. Invite the client from the portal's **Share** menu: *Contributor* to answer requests (attach files up to 20 MB, mark as sent, add notes), *Viewer* for read-only.
-5. Overdue requests are flagged and listed first. **Copy reminder email** (only you see it) copies a ready-to-paste chaser listing overdue and open items.
+5. Changes made by the other side since your last visit are marked **New**, counted in the header and in the browser tab title, and announced live while the page is open. **Mark as seen** clears them.
+6. Overdue requests are flagged and listed first. **Copy reminder email** (only you see it) copies a ready-to-paste chaser listing overdue and open items.
 
 Access rules (enforced by the platform): everyone invited can read; only you (and Editors) can change the dashboard data; Contributors can update requests and upload files against them; a client upload marks the request as sent. The portal holds the same minimised data as the client file, never activity data, emission factors or narrative text. Clients need a claude.ai sign-in.
 
