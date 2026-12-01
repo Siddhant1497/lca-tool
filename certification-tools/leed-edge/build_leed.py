@@ -116,13 +116,17 @@ def build(key, title, cats, levels, stage_opts, stage_map, out_dir):
                     labels.append((nm, lab, code))
                 r += 1
             # calculations that need no threshold table
-            calc = {"WE p2": [("Indoor water use reduction against the baseline", "=IF(N(WE_InBase)>0,1-N(WE_InDesign)/WE_InBase,\"\")", "WE_InPct", "0.0%")],
+            pre = CALCS.get((key, cid), []) if cid not in ("SS c3", "WE p2") else []
+            post = CALCS.get((key, cid), []) if cid in ("SS c3", "WE p2") else []
+            calc = pre + {"WE p2": [("Indoor water use reduction against the baseline", "=IF(N(WE_InBase)>0,1-N(WE_InDesign)/WE_InBase,\"\")", "WE_InPct", "0.0%")],
                     "EA p2": [("Energy cost reduction against the baseline", "=IF(N(EA_BaseCost)>0,1-N(EA_PropCost)/EA_BaseCost,\"\")", "EA_CostPct", "0.0%"),
                               ("GHG reduction against the baseline", "=IF(N(EA_BaseGHG)>0,1-N(EA_PropGHG)/EA_BaseGHG,\"\")", "EA_GHGPct", "0.0%")],
                     "MR c5": [("Diversion rate", "=IF(N(MR5_Total)>0,N(MR5_Diverted)/MR5_Total,\"\")", "MR5_Pct", "0.0%")],
                     "SS c3": [("Outdoor space as share of site area", "=IF(N(Site_Area)>0,N(SS3_Open)/Site_Area,\"\")", "SS3_Pct", "0.0%"),
-                              ("Vegetated share of outdoor space", "=IF(N(SS3_Open)>0,N(SS3_Veg)/SS3_Open,\"\")", "SS3_VegPct", "0.0%")]}.get(cid if key == "leed_bdc" else "-", [])
+                              ("Vegetated share of outdoor space", "=IF(N(SS3_Open)>0,N(SS3_Veg)/SS3_Open,\"\")", "SS3_VegPct", "0.0%")]}.get(cid if key == "leed_bdc" else "-", []) + post
             for lab, fml, nm, fmt in calc:
+                if nm.startswith("CALC_"):
+                    lab = lab + "  (points from the official table)"
                 cs.cell(r, 2, lab)
                 style_row(cs, r, 2, 3)
                 cs.cell(r, 3, fml).number_format = fmt
@@ -227,10 +231,10 @@ def build(key, title, cats, levels, stage_opts, stage_map, out_dir):
     sc["B4"], sc["C4"] = "Project", "=Proj_Name"
     sc["B5"], sc["C5"] = "Review stage", "=Proj_Stage"
     hdr = 8
-    heads = ["ID", "Credit", "Max points", "Stage", "Target", "Points targeted", "Status", "Responsible", "Documents ready", "Notes / next action"]
+    heads = ["ID", "Credit", "Max points", "Stage", "Target", "Points targeted", "Status", "Responsible", "Documents ready", "Notes / next action", "Calculated by workbook", "Check"]
     for j, h in enumerate(heads):
         sc.cell(hdr, 2 + j, h)
-    style_row(sc, hdr, 2, 11, HEAD, True)
+    style_row(sc, hdr, 2, 13, HEAD, True)
     r = hdr + 1
     cat_rows = []
     first = r
@@ -271,6 +275,12 @@ def build(key, title, cats, levels, stage_opts, stage_map, out_dir):
             dvt.add(sc.cell(r, 6))
             dvs.add(sc.cell(r, 8))
             sid = cid.replace(" ", "_")
+            if ("CALC_" + sid) in CALC_NAMES[key]:
+                sc.cell(r, 12, "=CALC_%s" % sid)
+                sc.cell(r, 13, '=IF(OR(L{0}="",G{0}=""),"",IF(G{0}>L{0},"Targeted above calculated",IF(G{0}<L{0},"Calculated above targeted","OK")))'.format(r))
+            elif pts == "Required" and ("CHK_" + sid) in CALC_NAMES[key]:
+                sc.cell(r, 12, "=CHK_%s" % sid)
+            style_row(sc, r, 12, 13)
             name(wb, "PT_" + sid, "Scorecard", "$G$%d" % r)
             name(wb, "ST_" + sid, "Scorecard", "$H$%d" % r)
             labels.append(("PT_" + sid, "Points targeted for %s %s" % (cid, cname), "Scorecard"))
@@ -303,8 +313,31 @@ def build(key, title, cats, levels, stage_opts, stage_map, out_dir):
     name(wb, "Prereq_Open", "Scorecard", "$G$%d" % r)
     style_row(sc, r, 2, 11, LIGHT, True)
     labels += [("Total_Points", "Total points targeted", "Scorecard"), ("Cert_Level", "Certification level", "Scorecard"), ("Prereq_Open", "Prerequisites still open", "Scorecard")]
-    for col, w in zip("BCDEFGHIJK", (10, 46, 11, 13, 10, 12, 22, 16, 12, 36)):
+    for col, w in zip("BCDEFGHIJKLM", (10, 46, 11, 13, 10, 12, 22, 16, 12, 36, 14, 24)):
         sc.column_dimensions[col].width = w
+    # official points tables, for reference
+    pt = wb.create_sheet("Points Tables")
+    pt["B1"] = "Points tables built into the workbook"
+    font(pt, "B1", 14, True, GREEN)
+    pt["B2"] = "Copied from %s. The formulas on the category sheets use exactly these values." % SOURCE[key]
+    font(pt, "B2", 11, italic=True)
+    rr = 4
+    for ttl, ths, pts_, unit in TABLES[key]:
+        pt.cell(rr, 2, ttl)
+        font(pt, "B%d" % rr, 12, True)
+        rr += 1
+        pt.cell(rr, 2, "Minimum (%s)" % unit)
+        pt.cell(rr, 3, "Points")
+        style_row(pt, rr, 2, 3, HEAD, True)
+        for t, p_ in zip(ths, pts_):
+            rr += 1
+            pt.cell(rr, 2, ("{:.0%}".format(t) if unit == "%" else t))
+            pt.cell(rr, 3, p_)
+            style_row(pt, rr, 2, 3)
+        rr += 2
+    pt.column_dimensions["B"].width = 60
+    pt.column_dimensions["C"].width = 12
+    pt.protection.sheet = True
     sc.freeze_panes = "B%d" % (hdr + 1)
     sc.protection.sheet = True
 
@@ -330,6 +363,67 @@ def build(key, title, cats, levels, stage_opts, stage_map, out_dir):
     fn = os.path.join(out_dir, "%s_Documentation_Workbook.xlsx" % title.replace(" ", "_").replace(":", "").replace("+", "").replace("/", "_"))
     wb.save(fn)
     return fn
+
+
+def lk(x, ths, pts):
+    """Points from an official table: below the first threshold = 0, otherwise the highest step reached."""
+    return "IF(N(%s)<%s,0,LOOKUP(N(%s),{%s},{%s}))" % (x, ths[0], x, ",".join(str(t) for t in ths), ",".join(str(p) for p in pts))
+
+
+SOURCE = {"leed_bdc": "LEED v4.1 BD+C Rating System (USGBC, February 2025), New Construction columns",
+          "leed_om": "LEED v4.1 O+M Guide (USGBC, February 2024), Existing Buildings"}
+T_WE_IN = ([0.25, 0.30, 0.35, 0.40, 0.45, 0.50], [1, 2, 3, 4, 5, 6])
+T_WE_OUT = ([0.5, 1.0], [1, 2])
+T_OEP_COST = ([0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.45], list(range(1, 10)))
+T_OEP_GHG = ([0.05, 0.10, 0.16, 0.24, 0.32, 0.40, 0.50, 0.65, 0.80], list(range(1, 10)))
+T_RE1 = ([0.02, 0.05, 0.10, 0.15, 0.20], [1, 2, 3, 4, 5])
+T_RE2 = ([0.10, 0.20, 0.30, 0.40, 0.50], [1, 2, 3, 4, 5])
+T_RE3 = ([0.35, 0.70, 1.0], [1, 2, 3])
+T_SDA = ([0.40, 0.55, 0.75], [1, 2, 3])
+T_RAIN = ([80, 85, 90], [1, 2, 3])
+T_OM_LT = ([40, 47, 54, 61, 68, 75, 83, 90, 97], list(range(6, 15)))
+T_OM_WE = ([40, 44, 50, 57, 64, 70, 77, 84, 90, 97], list(range(6, 16)))
+T_OM_EA = ([40, 41, 44, 47, 50, 54, 57, 60, 63, 66, 69, 72, 75, 78, 81, 84, 87, 90, 93, 96, 99], list(range(13, 34)))
+T_OM_MR = ([40, 44, 57, 69, 82, 94], [3, 4, 5, 6, 7, 8])
+T_OM_EQ = ([40, 43, 48, 53, 58, 63, 68, 73, 78, 83, 88, 93, 98], list(range(8, 21)))
+TABLES = {"leed_bdc": [("WE Credit Indoor Water Use Reduction – percentage reduction", T_WE_IN[0], T_WE_IN[1], "%"),
+                       ("WE Credit Outdoor Water Use Reduction – reduction in irrigation water", T_WE_OUT[0], T_WE_OUT[1], "%"),
+                       ("EA Credit Optimize Energy Performance, Option 1 – cost metric, percent PCI below PCIt", T_OEP_COST[0], T_OEP_COST[1], "%"),
+                       ("EA Credit Optimize Energy Performance, Option 1 – GHG metric, percent PCI below PCIt", T_OEP_GHG[0], T_OEP_GHG[1], "%"),
+                       ("EA Credit Renewable Energy – Tier 1 (points from each tier are added, up to 5)", T_RE1[0], T_RE1[1], "%"),
+                       ("EA Credit Renewable Energy – Tier 2", T_RE2[0], T_RE2[1], "%"),
+                       ("EA Credit Renewable Energy – Tier 3", T_RE3[0], T_RE3[1], "%"),
+                       ("EQ Credit Daylight, Option 1 – average sDA300/50%", T_SDA[0], T_SDA[1], "%"),
+                       ("SS Credit Rainwater Management, Option 1 – percentile of rainfall events (all projects)", T_RAIN[0], T_RAIN[1], "percentile")],
+          "leed_om": [("LT Prerequisite Transportation Performance – score", T_OM_LT[0], T_OM_LT[1], "score"),
+                      ("WE Prerequisite Water Performance – score", T_OM_WE[0], T_OM_WE[1], "score"),
+                      ("EA Prerequisite Energy Performance – energy performance score", T_OM_EA[0], T_OM_EA[1], "score"),
+                      ("MR Prerequisite Waste Performance – score", T_OM_MR[0], T_OM_MR[1], "score"),
+                      ("EQ Prerequisite Indoor Environmental Quality Performance – human experience score", T_OM_EQ[0], T_OM_EQ[1], "score")]}
+CALCS = {
+    ("leed_bdc", "WE p2"): [("Prerequisite: at least 20% below the baseline?", '=IF(WE_InPct="","",IF(WE_InPct>=0.2,"Met","Not met"))', "CHK_WE_p2", "@"),
+                            ("WE Credit Indoor Water Use Reduction", "=IF(WE_InPct=\"\",\"\"," + lk("WE_InPct", *T_WE_IN) + ")", "CALC_WE_c2", "0")],
+    ("leed_bdc", "WE p1"): [("WE Credit Outdoor Water Use Reduction", "=IF(WE_OutPct=\"\",\"\"," + lk("WE_OutPct", *T_WE_OUT) + ")", "CALC_WE_c1", "0")],
+    ("leed_bdc", "WE c4"): [("WE Credit Water Metering (two or more subsystems)", '=IF(WE4_Meters="","",IF(N(WE4_Meters)>=2,1,0))', "CALC_WE_c4", "0")],
+    ("leed_bdc", "EA p2"): [("Prerequisite: PCI at or below PCIt?", '=IF(EA_CostImp="","",IF(N(EA_CostImp)>=0,"Met","Not met"))', "CHK_EA_p2", "@"),
+                            ("EA Credit Optimize Energy Performance (cost points + GHG points)", "=IF(AND(EA_CostImp=\"\",EA_GHGImp=\"\"),\"\"," + lk("EA_CostImp", *T_OEP_COST) + "+" + lk("EA_GHGImp", *T_OEP_GHG) + ")", "CALC_EA_c2", "0")],
+    ("leed_bdc", "EA c5"): [("EA Credit Renewable Energy (tiers added, up to 5)", "=IF(AND(EA5_T1=\"\",EA5_T2=\"\",EA5_T3=\"\"),\"\",MIN(5," + lk("EA5_T1", *T_RE1) + "+" + lk("EA5_T2", *T_RE2) + "+" + lk("EA5_T3", *T_RE3) + "))", "CALC_EA_c5", "0")],
+    ("leed_bdc", "MR c5"): [("Option 2: new-construction waste per floor area (kg/m2)", '=IF(OR(MR5_NewWaste="",N(GFA)=0),"",MR5_NewWaste*1000/GFA)', "MR5_KgM2", "0.0"),
+                            ("MR Credit C&D Waste Management (Option 1: 50% diverted = 1; Option 2: under 50 kg/m2 with 50% demolition diverted = 2; up to 2)",
+                             '=IF(AND(MR5_Total="",MR5_NewWaste=""),"",MIN(2,IF(N(MR5_Total)>0,IF(N(MR5_Diverted)/MR5_Total>=0.5,1,0),0)+IF(AND(MR5_KgM2<>"",N(MR5_KgM2)<50,N(MR5_DemoPct)>=0.5),2,0)))', "CALC_MR_c5", "0")],
+    ("leed_bdc", "EQ c7"): [("EQ Credit Daylight, Option 1 (sDA)", "=IF(EQ7_sDA=\"\",\"\"," + lk("EQ7_sDA", *T_SDA) + ")", "CALC_EQ_c7", "0")],
+    ("leed_bdc", "EQ c8"): [("EQ Credit Quality Views (75% of regularly occupied area)", '=IF(EQ8_Pct="","",IF(N(EQ8_Pct)>=0.75,1,0))', "CALC_EQ_c8", "0")],
+    ("leed_bdc", "SS c4"): [("SS Credit Rainwater Management, Option 1", "=IF(SS4_Pct=\"\",\"\"," + lk("SS4_Pct", *T_RAIN) + ")", "CALC_SS_c4", "0")],
+    ("leed_om", "LT p1"): [("Points from the transportation performance score (minimum 40)", "=IF(LT_Score=\"\",\"\"," + lk("LT_Score", *T_OM_LT) + ")", "CALC_LT_p1", "0")],
+    ("leed_om", "WE p1"): [("Points from the water performance score (minimum 40)", "=IF(WE_Score=\"\",\"\"," + lk("WE_Score", *T_OM_WE) + ")", "CALC_WE_p1", "0")],
+    ("leed_om", "EA p3"): [("Points from the energy performance score (minimum 40)", "=IF(EA_Score=\"\",\"\"," + lk("EA_Score", *T_OM_EA) + ")", "CALC_EA_p3", "0")],
+    ("leed_om", "MR p3"): [("Points from the waste performance score (minimum 40)", "=IF(MR_Score=\"\",\"\"," + lk("MR_Score", *T_OM_MR) + ")", "CALC_MR_p3", "0")],
+    ("leed_om", "EQ p4"): [("Points from the human experience score (minimum 40)", "=IF(EQ_Score=\"\",\"\"," + lk("EQ_Score", *T_OM_EQ) + ")", "CALC_EQ_p4", "0")],
+}
+CALC_NAMES = {k: {nm for (kk, _), v in CALCS.items() if kk == k for _, _, nm, _ in v} for k in ("leed_bdc", "leed_om")}
+# SS c3 open space point (needs the two shares computed on the sheet)
+CALCS[("leed_bdc", "SS c3")] = [("SS Credit Open Space (30% of site, 25% of it vegetated)", '=IF(OR(SS3_Pct="",SS3_VegPct=""),"",IF(AND(SS3_Pct>=0.3,SS3_VegPct>=0.25),1,0))', "CALC_SS_c3", "0")]
+CALC_NAMES["leed_bdc"].add("CALC_SS_c3")
 
 
 def narratives(key, cats):

@@ -17,10 +17,17 @@ one sheet per category, Name Index, narrative content).
 
 Rebuild: `python build_leed.py out && python build_edge.py out`
 
-No LEED threshold tables are assumed: points are entered from LEED Online, the energy model or Arc. EDGE measure codes are
+Points are calculated from the official tables where a credit has a numeric threshold and entered by hand elsewhere. EDGE measure codes are
 entered from the EDGE App for the project's version and typology, and the EDGE certification thresholds are editable cells
 to be checked against the current EDGE protocol.
 
 ## evidence-desk/ (to be added)
 
 The IGBC Evidence Desk (local Windows tool) will be added here from the latest release zip.
+
+## Sources added
+- LEED points tables: LEED v4.1 BD+C Rating System (USGBC, February 2025) and LEED v4.1 O+M Guide (USGBC, February 2024),
+  from build.usgbc.org; each table is reproduced on the workbook's "Points Tables" sheet.
+- EDGE measures, codes and the preliminary / post-construction evidence for each measure: EDGE User Guide Parts 3, 4 and 5
+  (Rev 1) from edgebuildings.com; certification levels from EDGE Part 1 Building Certification Guidance (Rev 1).
+  `parse_edge.py` extracts them into `edge_measures.json`.

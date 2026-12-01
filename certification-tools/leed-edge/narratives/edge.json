@@ -23,241 +23,807 @@
   "title": "Energy",
   "credits": [
    {
-    "id": "EN m01",
-    "name": "Reduced window-to-wall ratio",
-    "pts": "EDGE measure {{CODE_EN_m01|@}}",
+    "id": "EEM01",
+    "name": "Windows-to-Wall Ratio",
+    "pts": "EDGE measure",
     "tab": "EN",
-    "intent": "Claim reduced window-to-wall ratio in the EDGE App with the value supported by project documents.",
+    "intent": "The sun is a powerful light source but is also a source of significant heat gain. Therefore, it is important to balance lighting and ventilation benefits of glazing with the impacts of heat gain on cooling needs and/or passive heating.",
     "approach": [
-     "Value entered in the EDGE App: {{VAL_EN_m01|@}} %.",
+     "Value entered in the EDGE App: {{VAL_EEM01|@}}.",
      "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
     ],
     "evidence": [
-     "Design stage: Elevations and window schedule with WWR calculation per facade [[document reference]].",
-     "Post-construction: As-built elevations / photographs of each facade [[document reference]]."
+     "Preliminary (design) stage: EEM01 calculator and/or Calculation of “Glazing Area” and “Gross Facade Area” for each façade of the building, and the average area weighted WWR [[document reference]].",
+     "Preliminary (design) stage: Elevation drawings showing glazing dimensions and general building dimensions [[document reference]].",
+     "Post-construction: Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions [[document reference]].",
+     "Post-construction: As-built façade drawings [[document reference]].",
+     "Post-construction: Date-stamped photographs of the building interior and exterior showing all the elevations [[document reference]]."
     ],
-    "result": "Status: {{ST_EN_m01|@}}.",
+    "result": "Status: {{ST_EEM01|@}}.",
     "preempt": []
    },
    {
-    "id": "EN m02",
-    "name": "Reflective roof (solar reflectivity)",
-    "pts": "EDGE measure {{CODE_EN_m02|@}}",
+    "id": "EEM02",
+    "name": "Reflective Roof",
+    "pts": "EDGE measure",
     "tab": "EN",
-    "intent": "Claim reflective roof (solar reflectivity) in the EDGE App with the value supported by project documents.",
+    "intent": "SRI defines how much visual light and heat is being reflected and not absorbed. Specifying a higher reflectance finish for the roof can reduce the cooling load in air-conditioned spaces and improve thermal comfort in non-air-conditioned spaces.",
     "approach": [
-     "Value entered in the EDGE App: {{VAL_EN_m02|@}} SRI or reflectivity.",
+     "Value entered in the EDGE App: {{VAL_EEM02|@}}.",
      "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
     ],
     "evidence": [
-     "Design stage: Roof specification and manufacturer data showing reflectivity [[document reference]].",
-     "Post-construction: Purchase invoice and photographs of the installed roof finish [[document reference]]."
+     "Preliminary (design) stage: Building plans and calculations marking the area of major roof types if more than one type of roof is present [[document reference]].",
+     "Preliminary (design) stage: Building design drawings showing the roof finish(es). Where the finish is white, this measure may be awarded without further evidence when a data sheet is not available [[document reference]].",
+     "Preliminary (design) stage: If finish is not white, provide one of the following with the solar reflectance Index of the roof surface clearly indicated, [[document reference]].",
+     "Preliminary (design) stage: Roof specifications [[document reference]].",
+     "Preliminary (design) stage: Manufacturer’s data sheets, or https://heatisland.lbl.gov/resources/roof-coatings [[document reference]].",
+     "Preliminary (design) stage: Bill of quantities [[document reference]].",
+     "Post-construction: Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions [[document reference]].",
+     "Post-construction: Date-stamped photographs of the roof(s) showing the claimed products on site [[document reference]].",
+     "Post-construction: Purchase receipts showing the installed products [[document reference]]."
     ],
-    "result": "Status: {{ST_EN_m02|@}}.",
+    "result": "Status: {{ST_EEM02|@}}.",
     "preempt": []
    },
    {
-    "id": "EN m03",
-    "name": "Reflective exterior walls",
-    "pts": "EDGE measure {{CODE_EN_m03|@}}",
+    "id": "EEM03",
+    "name": "Reflective Walls",
+    "pts": "EDGE measure",
     "tab": "EN",
-    "intent": "Claim reflective exterior walls in the EDGE App with the value supported by project documents.",
+    "intent": "Specifying a higher SRI finish for the walls can reduce the cooling load in air-conditioned spaces and improve thermal comfort in non-air-conditioned spaces. Due to the reduction in surface temperature, the service life of the finish also improves, and the impact on the urban heat island effect10 can be reduced.",
     "approach": [
-     "Value entered in the EDGE App: {{VAL_EN_m03|@}} reflectivity.",
+     "Value entered in the EDGE App: {{VAL_EEM03|@}}.",
      "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
     ],
     "evidence": [
-     "Design stage: Wall finish specification with reflectivity / colour data [[document reference]].",
-     "Post-construction: Photographs of the finished facade; paint invoice [[document reference]]."
+     "Preliminary (design) stage: Building plans or elevations highlighting the area of major external wall types if more than one type of external wall is present [[document reference]].",
+     "Preliminary (design) stage: Building design drawings showing the wall finish(es). Where the finish is white, this measure may be awarded without further evidence [[document reference]].",
+     "Preliminary (design) stage: If finish is not white, provide one of the following with the solar reflectivity Index of the wall surface clearly indicated, [[document reference]].",
+     "Preliminary (design) stage: Wall specifications [[document reference]].",
+     "Preliminary (design) stage: Manufacturer’s data sheets, [[document reference]].",
+     "Preliminary (design) stage: Bill of quantities [[document reference]].",
+     "Post-construction: Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions [[document reference]].",
+     "Post-construction: Date-stamped photographs of the wall(s) showing the claimed products on site [[document reference]].",
+     "Post-construction: Purchase receipts showing the installed products [[document reference]]."
     ],
-    "result": "Status: {{ST_EN_m03|@}}.",
+    "result": "Status: {{ST_EEM03|@}}.",
     "preempt": []
    },
    {
-    "id": "EN m04",
-    "name": "External shading devices",
-    "pts": "EDGE measure {{CODE_EN_m04|@}}",
+    "id": "EEM04",
+    "name": "External Shading Devices",
+    "pts": "EDGE measure",
     "tab": "EN",
-    "intent": "Claim external shading devices in the EDGE App with the value supported by project documents.",
+    "intent": "External shading devices are provided on the building façade to protect the glazed elements (glass windows and doors) from direct solar radiation to reduce glare and to reduce radiant solar heat gain in cooling dominated climates. This method is more effective than internal shading devices such as blinds.",
     "approach": [
-     "Value entered in the EDGE App: {{VAL_EN_m04|@}} shading factor.",
+     "Value entered in the EDGE App: {{VAL_EEM04|@}}.",
      "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
     ],
     "evidence": [
-     "Design stage: Facade sections and shading calculation (AASF) [[document reference]].",
-     "Post-construction: Photographs of installed shading [[document reference]]."
+     "Preliminary (design) stage: All façade elevation drawings highlighting the provision of horizontal and vertical shading devices [[document reference]].",
+     "Preliminary (design) stage: Window details clearly showing the depth of the shading device and the calculation of the proportion [[document reference]].",
+     "Preliminary (design) stage: For alternative compliance path, an approved SRR from IFC is required [[document reference]].",
+     "Post-construction: Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions [[document reference]].",
+     "Post-construction: Date-stamped photographs of all facades showing the shading devices on site [[document reference]].",
+     "Post-construction: Purchase receipts showing the installed products [[document reference]].",
+     "Post-construction: For alternative compliance path, an approved SRR from IFC is required [[document reference]]."
     ],
-    "result": "Status: {{ST_EN_m04|@}}.",
+    "result": "Status: {{ST_EEM04|@}}.",
     "preempt": []
    },
    {
-    "id": "EN m05",
-    "name": "Insulation of roof",
-    "pts": "EDGE measure {{CODE_EN_m05|@}}",
+    "id": "EEM05",
+    "name": "Insulation of Roof",
+    "pts": "EDGE measure",
     "tab": "EN",
-    "intent": "Claim insulation of roof in the EDGE App with the value supported by project documents.",
+    "intent": "Insulation is used to prevent heat transmission from the external environment to the internal space (for warm climates) and from the internal space to the external environment (for cold climates). Insulation aids in the reduction of heat transmission by conduction11, so more insulation implies a lower U-value and better performance.",
     "approach": [
-     "Value entered in the EDGE App: {{VAL_EN_m05|@}} U-value W/m2K.",
+     "Value entered in the EDGE App: {{VAL_EEM05|@}}.",
      "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
     ],
     "evidence": [
-     "Design stage: Roof section and U-value calculation; insulation datasheet [[document reference]].",
-     "Post-construction: Insulation invoice, delivery note and site photographs [[document reference]]."
+     "Preliminary (design) stage: Building plans highlighting the area of major roof types if more than one type of roof is present [[document reference]].",
+     "Preliminary (design) stage: Detailed drawing(s) showing the layers of roof materials and any U-value specifications [[document reference]].",
+     "Preliminary (design) stage: Calculation of overall roof U-value using either the calculator provided in the EDGE measure or external calculations [[document reference]].",
+     "Preliminary (design) stage: Manufacturer’s data sheets for the specified building materials [[document reference]].",
+     "Preliminary (design) stage: Bill of quantities with the specifications for any roof insulation materials clearly highlighted [[document reference]].",
+     "Preliminary (design) stage: Laboratory certificate containing the Thermal Conductivity of the customized material should be provided as applicable [[document reference]].",
+     "Post-construction: Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions [[document reference]].",
+     "Post-construction: Date-stamped photographs of the roof(s) taken during construction at a point when any insulation materials claimed were visible on site [[document reference]].",
+     "Post-construction: Purchase receipts showing the installed products [[document reference]]."
     ],
-    "result": "Status: {{ST_EN_m05|@}}.",
+    "result": "Status: {{ST_EEM05|@}}.",
     "preempt": []
    },
    {
-    "id": "EN m06",
-    "name": "Insulation of exterior walls",
-    "pts": "EDGE measure {{CODE_EN_m06|@}}",
+    "id": "EEM06",
+    "name": "Insulation of Ground/Raised Floor Slab",
+    "pts": "EDGE measure",
     "tab": "EN",
-    "intent": "Claim insulation of exterior walls in the EDGE App with the value supported by project documents.",
+    "intent": "Insulation is used to prevent heat transmission from the external environment to the internal space (for warm climates) and from the internal space to the external environment (for cold climates). Insulation aids in the reduction of heat transmission by conduction14, so more insulation implies a lower U-value and better performance.",
     "approach": [
-     "Value entered in the EDGE App: {{VAL_EN_m06|@}} U-value W/m2K.",
+     "Value entered in the EDGE App: {{VAL_EEM06|@}}.",
      "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
     ],
     "evidence": [
-     "Design stage: Wall sections and U-value calculation; insulation datasheet [[document reference]].",
-     "Post-construction: Insulation invoice and site photographs [[document reference]]."
+     "Preliminary (design) stage: Building plans highlighting the area of major on-grade floor slab types if more than one type is present [[document reference]].",
+     "Preliminary (design) stage: Detailed drawing(s) showing the layers of on-grade floor slabs materials and any U-value specifications [[document reference]].",
+     "Preliminary (design) stage: Calculation of overall on-grade floor slabs U-value using either the calculator provided in the EDGE measure or external calculations [[document reference]].",
+     "Preliminary (design) stage: Manufacturer’s data sheets for the specified building materials [[document reference]].",
+     "Preliminary (design) stage: Bill of quantities with the specifications for any floor insulation materials clearly highlighted [[document reference]].",
+     "Preliminary (design) stage: Laboratory certificate containing the Thermal Conductivity of the customized material should be provided as applicable [[document reference]].",
+     "Post-construction: Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions [[document reference]].",
+     "Post-construction: Date-stamped photographs of the floor(s) taken during construction at a point when any insulation materials claimed were visible on site; or Purchase receipts showing the installed products [[document reference]]."
     ],
-    "result": "Status: {{ST_EN_m06|@}}.",
+    "result": "Status: {{ST_EEM06|@}}.",
     "preempt": []
    },
    {
-    "id": "EN m07",
-    "name": "High-performance glass",
-    "pts": "EDGE measure {{CODE_EN_m07|@}}",
+    "id": "EEM07",
+    "name": "Green Roof",
+    "pts": "EDGE measure",
     "tab": "EN",
-    "intent": "Claim high-performance glass in the EDGE App with the value supported by project documents.",
+    "intent": "The presence of soil and vegetation on a roof provides insulation and shade, effectively reducing heat transfer through the roof. Additionally, transpiration from the vegetation contributes to a cooling effect.",
     "approach": [
-     "Value entered in the EDGE App: {{VAL_EN_m07|@}} U-value / SHGC.",
+     "Value entered in the EDGE App: {{VAL_EEM07|@}}.",
      "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
     ],
     "evidence": [
-     "Design stage: Glass specification with U-value, SHGC and VLT [[document reference]].",
-     "Post-construction: Glass invoice and supplier certificate; photographs of labels [[document reference]]."
+     "Preliminary (design) stage: Building plans highlighting the area of green roof [[document reference]].",
+     "Preliminary (design) stage: Section drawing(s) showing the layers of roof materials [[document reference]].",
+     "Post-construction: Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions [[document reference]].",
+     "Post-construction: Date-stamped photographs of the green roof after installation [[document reference]].",
+     "Post-construction: Contractor invoice for As Built details of the installed roof [[document reference]]."
     ],
-    "result": "Status: {{ST_EN_m07|@}}.",
+    "result": "Status: {{ST_EEM07|@}}.",
     "preempt": []
    },
    {
-    "id": "EN m08",
-    "name": "Natural ventilation / ceiling fans",
-    "pts": "EDGE measure {{CODE_EN_m08|@}}",
+    "id": "EEM08",
+    "name": "Insulation of Exterior Walls",
+    "pts": "EDGE measure",
     "tab": "EN",
-    "intent": "Claim natural ventilation / ceiling fans in the EDGE App with the value supported by project documents.",
+    "intent": "Insulation is used to prevent heat transmission from the external environment to the internal space (for warm climates) and from the internal space to the external environment (for cold climates). Insulation aids in the reduction of heat transmission by conduction18, so more insulation implies a lower U-value and better performance.",
     "approach": [
-     "Value entered in the EDGE App: {{VAL_EN_m08|@}} .",
+     "Value entered in the EDGE App: {{VAL_EEM08|@}}.",
      "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
     ],
     "evidence": [
-     "Design stage: Plans showing openable areas or ceiling fan layout [[document reference]].",
-     "Post-construction: Photographs; fan invoices [[document reference]]."
+     "Preliminary (design) stage: Building plans highlighting the area of major exterior wall types if more than one type of wall is present [[document reference]].",
+     "Preliminary (design) stage: Detailed drawing(s) showing the layers of exterior wall materials and any U-value specifications [[document reference]].",
+     "Preliminary (design) stage: Calculation of overall exterior wall U-value using either the calculator provided in the EDGE measure or external calculations [[document reference]].",
+     "Preliminary (design) stage: Manufacturer’s data sheets for the specified building materials showing the brand and product name and insulating properties of any insulation [[document reference]].",
+     "Preliminary (design) stage: Bill of quantities with the specifications for any exterior wall insulation materials clearly highlighted [[document reference]].",
+     "Preliminary (design) stage: Laboratory certificates containing the Thermal Conductivity of the customized materials should be provided [[document reference]].",
+     "Post-construction: Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions [[document reference]].",
+     "Post-construction: Date-stamped photographs of the exterior wall(s) taken during construction at a point when any insulation materials claimed were visible on site [[document reference]].",
+     "Post-construction: Purchase receipts showing the installed products [[document reference]]."
     ],
-    "result": "Status: {{ST_EN_m08|@}}.",
+    "result": "Status: {{ST_EEM08|@}}.",
     "preempt": []
    },
    {
-    "id": "EN m09",
-    "name": "Efficient air conditioning (cooling system)",
-    "pts": "EDGE measure {{CODE_EN_m09|@}}",
+    "id": "EEM09",
+    "name": "Efficiency of Glass",
+    "pts": "EDGE measure",
     "tab": "EN",
-    "intent": "Claim efficient air conditioning (cooling system) in the EDGE App with the value supported by project documents.",
+    "intent": "The benefits of glazing with lower U-values, are similar to the ones described in EEM05 – Insulation of Roofs. For glazing, the addition of a Low-E coating to glazing reduces the heat transfer from one side to the other by reflecting thermal energy.",
     "approach": [
-     "Value entered in the EDGE App: {{VAL_EN_m09|@}} COP / EER.",
+     "Value entered in the EDGE App: {{VAL_EEM09|@}}.",
      "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
     ],
     "evidence": [
-     "Design stage: HVAC schedule with efficiency at rated conditions [[document reference]].",
-     "Post-construction: Equipment nameplates, invoices and commissioning report [[document reference]]."
+     "Preliminary (design) stage: Manufacturer’s data sheets showing the U-value for the glass, the solar heat gain coefficient (SHGC) of the glass and VT [[document reference]].",
+     "Preliminary (design) stage: A list of different types of windows included in the design (window schedule) [[document reference]].",
+     "Post-construction: Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions [[document reference]].",
+     "Post-construction: Date-stamped photographs of the glazing units installed [[document reference]].",
+     "Post-construction: Purchase receipts showing the brand and product installed [[document reference]]."
     ],
-    "result": "Status: {{ST_EN_m09|@}}.",
+    "result": "Status: {{ST_EEM09|@}}.",
     "preempt": []
    },
    {
-    "id": "EN m10",
-    "name": "Efficient water heating (solar / heat pump)",
-    "pts": "EDGE measure {{CODE_EN_m10|@}}",
+    "id": "EEM10",
+    "name": "Air Infiltration of Envelope",
+    "pts": "EDGE measure",
     "tab": "EN",
-    "intent": "Claim efficient water heating (solar / heat pump) in the EDGE App with the value supported by project documents.",
+    "intent": "By reducing air infiltration, the load on the air conditioning system may be reduced significantly.",
     "approach": [
-     "Value entered in the EDGE App: {{VAL_EN_m10|@}} .",
+     "Value entered in the EDGE App: {{VAL_EEM10|@}}.",
      "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
     ],
     "evidence": [
-     "Design stage: Hot water system design and equipment data [[document reference]].",
-     "Post-construction: Installed equipment photographs and invoices [[document reference]]."
+     "Preliminary (design) stage: Drawings and/or specifications for airtightness to be confirmed during construction using a blower door test [[document reference]].",
+     "Preliminary (design) stage: For each item below that is present in the building, show schematics/detailed drawings and manufacturer’s data sheets showing air flow ratings for all materials intended for use to achieve the airtightness: [[document reference]].",
+     "Preliminary (design) stage: Continuous air barrier on all exterior opaque surfaces (walls, roof, floor if raised) with airtightness ratings [[document reference]].",
+     "Preliminary (design) stage: Sealed window and door frames and joinery details [[document reference]].",
+     "Preliminary (design) stage: Sealed envelope penetrations (pipes, ducts, cables) [[document reference]].",
+     "Preliminary (design) stage: Sealed and taped envelope junctions (wall corners, wall and roof joints) [[document reference]].",
+     "Preliminary (design) stage: Self-closing external doors [[document reference]].",
+     "Preliminary (design) stage: Entrance vestibule [[document reference]].",
+     "Preliminary (design) stage: Air Curtains on external doors [[document reference]].",
+     "Preliminary (design) stage: Door Sweeps [[document reference]].",
+     "Post-construction: Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions [[document reference]].",
+     "Post-construction: Provide whole building blower door test reports by accredited testing agencies showing air leakage rates in as-built conditions [[document reference]].",
+     "Post-construction: For each item below that is present in the building, provide date-stamped photographs taken during construction showing the make and model matching the specifications or data sheets as applicable: [[document reference]].",
+     "Post-construction: Continuous air barrier on all exterior opaque surfaces [[document reference]].",
+     "Post-construction: Sealed window and door frames and joinery details [[document reference]].",
+     "Post-construction: Sealed envelope penetrations (pipes, ducts, cables) [[document reference]].",
+     "Post-construction: Sealed and taped envelope junctions (wall corners, wall and roof joints) [[document reference]].",
+     "Post-construction: Self-closing external doors [[document reference]].",
+     "Post-construction: Entrance vestibule [[document reference]].",
+     "Post-construction: Air Curtains on external doors [[document reference]].",
+     "Post-construction: Door Sweeps [[document reference]].",
+     "Post-construction: Purchase receipts for each applicable item showing the make and model matching the specifications or data sheets as applicable [[document reference]]."
     ],
-    "result": "Status: {{ST_EN_m10|@}}.",
+    "result": "Status: {{ST_EEM10|@}}.",
     "preempt": []
    },
    {
-    "id": "EN m11",
-    "name": "Efficient lighting (internal and common areas)",
-    "pts": "EDGE measure {{CODE_EN_m11|@}}",
+    "id": "EEM11",
+    "name": "Natural Ventilation",
+    "pts": "EDGE measure",
     "tab": "EN",
-    "intent": "Claim efficient lighting (internal and common areas) in the EDGE App with the value supported by project documents.",
+    "intent": "A well-designed natural ventilation strategy can improve occupant comfort by providing access to fresh air as well as reducing cooling energy requirements, resulting in lower capital and maintenance costs.",
     "approach": [
-     "Value entered in the EDGE App: {{VAL_EN_m11|@}} W/m2 or lm/W.",
+     "Value entered in the EDGE App: {{VAL_EEM11|@}}.",
      "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
     ],
     "evidence": [
-     "Design stage: Lighting layout and fixture schedule with wattage / efficacy [[document reference]].",
-     "Post-construction: Fixture invoices and photographs [[document reference]]."
+     "Preliminary (design) stage: Typical floor plans for every floor showing the layouts of the naturally ventilated spaces and the location of openings [[document reference]].",
+     "Preliminary (design) stage: Calculations within or outside the EDGE App showing that the minimum natural ventilation requirements have been met [[document reference]].",
+     "Preliminary (design) stage: For alternative compliance path, an approved SRR from IFC is required [[document reference]].",
+     "Post-construction: Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions [[document reference]].",
+     "Post-construction: Date-stamped photographs showing that the plan layouts and location of openings as specified at the design stage have been constructed [[document reference]].",
+     "Post-construction: For alternative compliance path, an approved SRR from IFC is required [[document reference]]."
     ],
-    "result": "Status: {{ST_EN_m11|@}}.",
+    "result": "Status: {{ST_EEM11|@}}.",
     "preempt": []
    },
    {
-    "id": "EN m12",
-    "name": "Lighting controls / occupancy sensors",
-    "pts": "EDGE measure {{CODE_EN_m12|@}}",
+    "id": "EEM12",
+    "name": "Ceiling Fans",
+    "pts": "EDGE measure",
     "tab": "EN",
-    "intent": "Claim lighting controls / occupancy sensors in the EDGE App with the value supported by project documents.",
+    "intent": "Ceiling fans increase air movement, aiding human comfort by promoting the evaporation of perspiration (evaporative cooling).",
     "approach": [
-     "Value entered in the EDGE App: {{VAL_EN_m12|@}} .",
+     "Value entered in the EDGE App: {{VAL_EEM12|@}}.",
      "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
     ],
     "evidence": [
-     "Design stage: Controls layout and sensor specifications [[document reference]].",
-     "Post-construction: Photographs of installed sensors; invoices [[document reference]]."
+     "Preliminary (design) stage: Mechanical and electrical layout drawings showing the location and number of ceiling fans [[document reference]].",
+     "Preliminary (design) stage: Manufacturer’s data sheets showing the energy consumption and diameter of ceiling fans selected [[document reference]].",
+     "Post-construction: Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions [[document reference]].",
+     "Post-construction: Date-stamped photographs of the ceiling fan(s) taken during and after installation showing the make and model [[document reference]].",
+     "Post-construction: Purchase receipts for the ceiling fans showing the make and model [[document reference]]."
     ],
-    "result": "Status: {{ST_EN_m12|@}}.",
+    "result": "Status: {{ST_EEM12|@}}.",
     "preempt": []
    },
    {
-    "id": "EN m13",
-    "name": "Smart meters / energy monitoring",
-    "pts": "EDGE measure {{CODE_EN_m13|@}}",
+    "id": "EEM13",
+    "name": "Cooling System Efficiency",
+    "pts": "EDGE measure",
     "tab": "EN",
-    "intent": "Claim smart meters / energy monitoring in the EDGE App with the value supported by project documents.",
+    "intent": "In many cases, a cooling system will not be fitted as part of the original build, which increases the risk that future occupants will deal with any insufficient cooling later by installing air-conditioning units that may be inefficient and are poorly sized and installed. By carefully designing the installation of an efficient cooling system into the building, the energy needed to deliver the requi",
     "approach": [
-     "Value entered in the EDGE App: {{VAL_EN_m13|@}} .",
+     "Value entered in the EDGE App: {{VAL_EEM13|@}}.",
      "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
     ],
     "evidence": [
-     "Design stage: Metering single-line diagram [[document reference]].",
-     "Post-construction: Meter photographs and invoices [[document reference]]."
+     "Preliminary (design) stage: Mechanical and electrical layout drawings showing the location of the external and internal components of the space cooling equipment for all floors [[document reference]].",
+     "Preliminary (design) stage: Equipment Schedule or Manufacturer’s data sheets (with the project-specific info highlighted & noted) for the space cooling system specifying efficiency information [[document reference]].",
+     "Preliminary (design) stage: For systems including more than one type or size of space cooling system, the design team must provide the weighted average efficiency calculations, calculated either within or outside the EDGE App [[document reference]].",
+     "Post-construction: Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions [[document reference]].",
+     "Post-construction: Date-stamped photographs of the space cooling equipment taken during or after installation showing the make and model [[document reference]].",
+     "Post-construction: Purchase receipts for the space cooling equipment showing the make and model [[document reference]].",
+     "Post-construction: Contract with the management company showing the efficiency of the space cooling system, if the system is under separate management or off-site [[document reference]]."
     ],
-    "result": "Status: {{ST_EN_m13|@}}.",
+    "result": "Status: {{ST_EEM13|@}}.",
     "preempt": []
    },
    {
-    "id": "EN m14",
-    "name": "On-site renewable energy (solar PV)",
-    "pts": "EDGE measure {{CODE_EN_m14|@}}",
+    "id": "EEM14",
+    "name": "Variable Speed Drives",
+    "pts": "EDGE measure",
     "tab": "EN",
-    "intent": "Claim on-site renewable energy (solar pv) in the EDGE App with the value supported by project documents.",
+    "intent": "The aim is to encourage the project team to specify VSDs, as energy consumption will be reduced, and therefore the utility costs. VSD fans offer improved system reliability and process control.",
     "approach": [
-     "Value entered in the EDGE App: {{VAL_EN_m14|@}} kWp.",
+     "Value entered in the EDGE App: {{VAL_EEM14|@}}.",
      "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
     ],
     "evidence": [
-     "Design stage: PV layout, capacity and yield estimate [[document reference]].",
-     "Post-construction: PV invoices, commissioning report and photographs [[document reference]]."
+     "Preliminary (design) stage: Mechanical and electrical layout drawings/documents highlighting the use of VSDs [[document reference]].",
+     "Preliminary (design) stage: Manufacturer’s data sheets for the mechanical equipment showing VSD specifications [[document reference]].",
+     "Post-construction: Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions [[document reference]].",
+     "Post-construction: Date-stamped photographs of the equipment with VSD(s) taken during or after installation showing the make and model [[document reference]].",
+     "Post-construction: Purchase receipts for the equipment with VSD(s) showing the make and model [[document reference]]."
     ],
-    "result": "Status: {{ST_EN_m14|@}}.",
+    "result": "Status: {{ST_EEM14|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "EEM15",
+    "name": "Fresh Air Pre-Conditioning System",
+    "pts": "EDGE measure",
+    "tab": "EN",
+    "intent": "Reducing the temperature difference between the outside air entering the building and the inside conditioned air helps to reduce the load on the space conditioning system. This helps to reduce fossil fuel consumption, and lower operating costs.",
+    "approach": [
+     "Value entered in the EDGE App: {{VAL_EEM15|@}}.",
+     "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
+    ],
+    "evidence": [
+     "Preliminary (design) stage: Mechanical and electrical drawings showing the location of the pre-conditioning system, such as a heat recovery wheel, and indicating the percentage (%) of total air passing through the system [[document reference]].",
+     "Preliminary (design) stage: Manufacturer’s data sheets for the device specifying the Temperature Transfer Efficiency (TTE) [[document reference]].",
+     "Preliminary (design) stage: A calculation to demonstrate efficiency in case the manufacturer’s data does not specify the TTE [[document reference]].",
+     "Post-construction: Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As Built conditions [[document reference]].",
+     "Post-construction: Photos / Evidence of at least two TTE conducted on-site (Only in the case of TTE information that is not available) [[document reference]].",
+     "Post-construction: Date-stamped photographs of the installed device showing the make and model [[document reference]].",
+     "Post-construction: Purchase receipts for the device showing the make and model [[document reference]]."
+    ],
+    "result": "Status: {{ST_EEM15|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "EEM16",
+    "name": "Space Heating System Efficiency",
+    "pts": "EDGE measure",
+    "tab": "EN",
+    "intent": "Globally, space heating is one of the largest energy uses in buildings and often it is provided with fossil fuels. The specification of an efficient space heating system will reduce the energy required to satisfy the heating load for a building, and the resulting emissions.",
+    "approach": [
+     "Value entered in the EDGE App: {{VAL_EEM16|@}}.",
+     "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
+    ],
+    "evidence": [
+     "Preliminary (design) stage: Mechanical and electrical layout drawings showing the location of the external and internal components of the space heating equipment for all floors [[document reference]].",
+     "Preliminary (design) stage: Equipment Schedule or Manufacturer’s data sheets (with the project-specific info highlighted & noted) for the space heating system specifying efficiency information [[document reference]].",
+     "Preliminary (design) stage: For systems including more than one type or size of space heating system, the design team must provide the weighted average efficiency calculations, calculated either within or outside the EDGE App [[document reference]].",
+     "Post-construction: Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions [[document reference]].",
+     "Post-construction: Date-stamped photographs of the space heating equipment taken during or after installation showing the make and model [[document reference]].",
+     "Post-construction: Purchase receipts for the space heating equipment showing the make and model [[document reference]].",
+     "Post-construction: Contract with the management company showing the efficiency of the space heating system if the system is under separate management or off-site [[document reference]]."
+    ],
+    "result": "Status: {{ST_EEM16|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "EEM17",
+    "name": "Room Heating Controls with Thermostatic Valves",
+    "pts": "EDGE measure",
+    "tab": "EN",
+    "intent": "The intent of this measure is to reduce space heating demand. Space heating with radiators is typically provided in buildings with a central heating plant or district heating supply.",
+    "approach": [
+     "Value entered in the EDGE App: {{VAL_EEM17|@}}.",
+     "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
+    ],
+    "evidence": [
+     "Preliminary (design) stage: Mechanical system schematics showing the make and model, specifications, and location of the thermostatic radiator valves in the building [[document reference]].",
+     "Preliminary (design) stage: Manufacturer’s data sheets for the thermostatic radiator valves specified [[document reference]].",
+     "Post-construction: Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions [[document reference]].",
+     "Post-construction: Date-stamped photographs of the installed thermostatic valves showing the make and model [[document reference]].",
+     "Post-construction: Purchase receipts for the thermostatic valves showing the make and model [[document reference]]."
+    ],
+    "result": "Status: {{ST_EEM17|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "EEM18",
+    "name": "Domestic Hot Water",
+    "pts": "EDGE measure",
+    "tab": "EN",
+    "intent": "Providing hot water with high efficiency will reduce fuel consumption and related carbon emissions from water heating.",
+    "approach": [
+     "Value entered in the EDGE App: {{VAL_EEM18|@}}.",
+     "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
+    ],
+    "evidence": [
+     "Preliminary (design) stage: Mechanical and electrical layout drawings showing the location of the water heating equipment for all floors, clearly showing any solar or heat pump water heaters [[document reference]].",
+     "Preliminary (design) stage: In the case of solar water heating, briefly describe the system including the type of solar collector, the capacity of the storage tank of the boiler and its location, and the size, orientation and installed angle of the panels [[document reference]].",
+     "Preliminary (design) stage: Equipment Schedule or Manufacturer’s data sheets (with the project-specific info highlighted & noted) for the water heating system(s) specifying efficiency information [[document reference]].",
+     "Preliminary (design) stage: For systems including more than one type or size of water heating system, the design team must provide the weighted average efficiency calculations, calculated either within or outside the EDGE App [[document reference]].",
+     "Post-construction: Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions [[document reference]].",
+     "Post-construction: Date-stamped photographs of the water heating equipment taken during or after installation showing the make and model [[document reference]].",
+     "Post-construction: Purchase receipts for the water heating equipment showing the make and model [[document reference]]."
+    ],
+    "result": "Status: {{ST_EEM18|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "EEM19",
+    "name": "Domestic Hot Water Preheating System",
+    "pts": "EDGE measure",
+    "tab": "EN",
+    "intent": "Recovering waste heat to preheat the water supplied to the hot water system helps buildings to reduce the design capacity of water heaters, and lower associated fossil fuel consumption, operating costs, and pollutant emissions. For example, hospitals that use a power generator as a significant source of electricity and energy for hot water can reap benefits from the use of heat recovery systems su",
+    "approach": [
+     "Value entered in the EDGE App: {{VAL_EEM19|@}}.",
+     "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
+    ],
+    "evidence": [
+     "Preliminary (design) stage: Mechanical and electrical layout drawings showing the location and specifications of the water preheating technology, such as heat recovery from gray water or laundry wastewater, chiller or generator [[document reference]].",
+     "Preliminary (design) stage: Manufacturer’s data sheets for the recovery technology used and its efficiency [[document reference]].",
+     "Preliminary (design) stage: Calculations demonstrating that the waste heat covers the percentage of the demand for hot water calculated by the EDGE app [[document reference]].",
+     "Post-construction: Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions [[document reference]].",
+     "Post-construction: Date-stamped photographs of the heat recovery equipment taken during or after installation showing the make and model [[document reference]].",
+     "Post-construction: Purchase receipts for the heating recovery equipment showing the make and model [[document reference]]."
+    ],
+    "result": "Status: {{ST_EEM19|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "EEM20",
+    "name": "Economizers",
+    "pts": "EDGE measure",
+    "tab": "EN",
+    "intent": "Cooling energy use can be reduced in buildings when outside air conditions are suitable to cool the building with little or no need for mechanical cooling.",
+    "approach": [
+     "Value entered in the EDGE App: {{VAL_EEM20|@}}.",
+     "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
+    ],
+    "evidence": [
+     "Preliminary (design) stage: System schematics showing the location, brand and model of the economizers [[document reference]].",
+     "Preliminary (design) stage: Manufacturer’s data sheets for the economizers specified [[document reference]].",
+     "Post-construction: Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions [[document reference]].",
+     "Post-construction: Date-stamped photographs of the economizers taken during or after installation showing the make and model [[document reference]].",
+     "Post-construction: Purchase receipts for the economizers showing the make and model [[document reference]]."
+    ],
+    "result": "Status: {{ST_EEM20|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "EEM21",
+    "name": "Demand control ventilation using CO2 sensors",
+    "pts": "EDGE measure",
+    "tab": "EN",
+    "intent": "Mechanical ventilation introduces fresh air into the space. By installing CO2 sensors in core areas, mechanical ventilation can be switched off when it is not required, thus consuming lesser energy.",
+    "approach": [
+     "Value entered in the EDGE App: {{VAL_EEM21|@}}.",
+     "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
+    ],
+    "evidence": [
+     "Preliminary (design) stage: HVAC layout drawings showing the location of the CO2 sensors for the ventilation system including the mounting height [[document reference]].",
+     "Preliminary (design) stage: Manufacturer specifications of the sensors [[document reference]].",
+     "Post-construction: Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions [[document reference]].",
+     "Post-construction: Date-stamped photographs of the CO2 sensors taken during or after installation showing the make and model [[document reference]].",
+     "Post-construction: Purchase receipts for the CO2 sensors showing the make and model [[document reference]]."
+    ],
+    "result": "Status: {{ST_EEM21|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "EEM22",
+    "name": "Efficient Lighting for Internal Areas",
+    "pts": "EDGE measure",
+    "tab": "EN",
+    "intent": "Efficient lamps, that produce more light with less power compared to standard incandescent bulbs, reduce the building’s energy use for lighting. Due to the reduction in waste heat from efficient lamps, heat gains to the space are also lowered, which in turn reduces cooling requirements.",
+    "approach": [
+     "Value entered in the EDGE App: {{VAL_EEM22|@}}.",
+     "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
+    ],
+    "evidence": [
+     "Preliminary (design) stage: Electrical layout drawings showing the location and type of all interior lighting fixtures [[document reference]].",
+     "Preliminary (design) stage: Lighting schedule listing the type and number of lamps specified for all fixtures [[document reference]].",
+     "Preliminary (design) stage: Manufacturer’s data sheets or calculations showing that the lamps meet the minimum lumens per watt threshold [[document reference]].",
+     "Post-construction: Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions [[document reference]].",
+     "Post-construction: Date-stamped photographs of the installed lighting; it is not necessary to take photos of every single installed lamp, but the auditor is responsible for checking and verifying a reasonable proportion [[document reference]].",
+     "Post-construction: Purchase receipts for the lighting [[document reference]].",
+     "Post-construction: For Core & Shell subprojects, the signed tenants fit out guides for commercial buildings / binding lease agreements or similar provisions [[document reference]]."
+    ],
+    "result": "Status: {{ST_EEM22|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "EEM23",
+    "name": "Efficient Lighting for External Areas",
+    "pts": "EDGE measure",
+    "tab": "EN",
+    "intent": "Same as EEM22 – Efficient Lighting for Internal Areas.",
+    "approach": [
+     "Value entered in the EDGE App: {{VAL_EEM23|@}}.",
+     "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
+    ],
+    "evidence": [
+     "Preliminary (design) stage: Electrical layout drawings showing the location and type of all interior lighting fixtures [[document reference]].",
+     "Preliminary (design) stage: Lighting schedule listing the type and number of lamps specified for all fixtures [[document reference]].",
+     "Preliminary (design) stage: Manufacturer’s data sheets or calculations showing that the lamps meet the minimum lumens per watt threshold [[document reference]].",
+     "Post-construction: Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions [[document reference]].",
+     "Post-construction: Date-stamped photographs of the installed lighting; it is not necessary to take photos of every single installed lamp, but the auditor is responsible for checking and verifying a reasonable proportion [[document reference]].",
+     "Post-construction: Purchase receipts for the lighting [[document reference]].",
+     "Post-construction: For Core & Shell subprojects, the signed tenants fit out guides for commercial buildings / binding lease agreements or similar provisions [[document reference]]."
+    ],
+    "result": "Status: {{ST_EEM23|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "EEM24",
+    "name": "Lighting Controls",
+    "pts": "EDGE measure",
+    "tab": "EN",
+    "intent": "By installing lighting controls in rooms, lighting usage is reduced. Occupancy sensors reduce the possibility for lights to be left on when the room is unoccupied and photoelectric sensors reduce it when sufficient natural light is available.",
+    "approach": [
+     "Value entered in the EDGE App: {{VAL_EEM24|@}}.",
+     "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
+    ],
+    "evidence": [
+     "Preliminary (design) stage: Electrical layout drawings showing the location and type of all lighting controls [[document reference]].",
+     "Preliminary (design) stage: Lighting schedule listing the specifications for all controls, if applicable [[document reference]].",
+     "Preliminary (design) stage: Manufacturer’s data sheets for the lighting controls [[document reference]].",
+     "Post-construction: Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions [[document reference]].",
+     "Post-construction: Date-stamped photographs of the installed controls; it is not necessary to take photos of every single installed control, but the auditor is responsible for checking and verifying a reasonable proportion [[document reference]].",
+     "Post-construction: Purchase receipts for the controls [[document reference]]."
+    ],
+    "result": "Status: {{ST_EEM24|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "EEM25",
+    "name": "Skylights",
+    "pts": "EDGE measure",
+    "tab": "EN",
+    "intent": "The intent of this measure is to reduce the use of electricity for artificial lighting by using natural daylight while accounting for the effect of skylights in the thermal loads. The use of daylight for lighting interior spaces requires only a part of the roof to be transparent and can save significant amounts of electricity usage for lighting, especially in spaces that are used mostly in the day",
+    "approach": [
+     "Value entered in the EDGE App: {{VAL_EEM25|@}}.",
+     "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
+    ],
+    "evidence": [
+     "Preliminary (design) stage: Building plans and sections showing the Daylight Zones with the location and size of skylight(s) and any obstructions [[document reference]].",
+     "Preliminary (design) stage: Manufacturer’s data sheets showing the U-value for the skylight (including glass and frame) and the solar heat gain coefficient (SHGC) of the glass [[document reference]].",
+     "Preliminary (design) stage: Lighting plans showing the photosensitive lighting controls in the Daylight Zones [[document reference]].",
+     "Post-construction: Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions [[document reference]].",
+     "Post-construction: Date-stamped photographs of the installed skylights and associated photosensitive lighting controls [[document reference]].",
+     "Post-construction: Purchase receipts for the skylights and associated photosensitive lighting controls [[document reference]]."
+    ],
+    "result": "Status: {{ST_EEM25|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "EEM26",
+    "name": "Demand Control Ventilation for Parking using CO Sensors",
+    "pts": "EDGE measure",
+    "tab": "EN",
+    "intent": "Mechanical ventilation introduces fresh air into the space. By installing CO sensors in at least 70% of the parking areas, mechanical ventilation shall be switched off when it is not required, thus consuming lesser energy.",
+    "approach": [
+     "Value entered in the EDGE App: {{VAL_EEM26|@}}.",
+     "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
+    ],
+    "evidence": [
+     "Preliminary (design) stage: HVAC layout drawings showing the location of the CO sensors for the parking ventilation system including the mounting height [[document reference]].",
+     "Preliminary (design) stage: Manufacturer specifications of the sensors [[document reference]].",
+     "Post-construction: Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions [[document reference]].",
+     "Post-construction: Date-stamped photographs of the CO sensors taken during or after installation showing the make and model [[document reference]].",
+     "Post-construction: Purchase receipts for the CO sensors showing the make and model [[document reference]]."
+    ],
+    "result": "Status: {{ST_EEM26|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "EEM27",
+    "name": "Insulation for Cold Storage Envelope",
+    "pts": "EDGE measure",
+    "tab": "EN",
+    "intent": "Minimize the energy consumed by refrigeration rooms installed in industrial and retail buildings, to reduce the operational emissions and costs.",
+    "approach": [
+     "Value entered in the EDGE App: {{VAL_EEM27|@}}.",
+     "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
+    ],
+    "evidence": [
+     "Preliminary (design) stage: Plans of the cold storage space highlighting the envelope elements such as types of wall, floor slab, roof, and glass [[document reference]].",
+     "Preliminary (design) stage: Detailed drawing(s) showing the materials used in the envelope with U-value specifications [[document reference]].",
+     "Preliminary (design) stage: Calculations of U-value for each element [[document reference]].",
+     "Preliminary (design) stage: Manufacturer’s data sheets for the specified insulation and glass showing the brand and product name and insulating properties [[document reference]].",
+     "Post-construction: Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions [[document reference]].",
+     "Post-construction: Date-stamped photographs of the envelope elements taken during construction at a point when any insulation materials claimed were visible on site [[document reference]].",
+     "Post-construction: Purchase receipts showing the installed products [[document reference]]."
+    ],
+    "result": "Status: {{ST_EEM27|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "EEM28",
+    "name": "Efficient Refrigeration for Cold Storage",
+    "pts": "EDGE measure",
+    "tab": "EN",
+    "intent": "Minimize the energy consumed by refrigeration equipment installed in the buildings, such as supermarkets and small food retail, to reduce the operational emissions and costs.",
+    "approach": [
+     "Value entered in the EDGE App: {{VAL_EEM28|@}}.",
+     "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
+    ],
+    "evidence": [
+     "Preliminary (design) stage: Summary list of the refrigerated cases to be installed in the building, including quantity, energy use, and proof of certification by Energy Star, EU Energy Efficiency Labeling Scheme, Energy Technology Product List (ETL), or equivalent [[document reference]].",
+     "Preliminary (design) stage: Manufacturer’s specifications of the refrigerators/freezers [[document reference]].",
+     "Post-construction: Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions [[document reference]].",
+     "Post-construction: Date-stamped photographs of the installed refrigerators/freezers showing the make and model [[document reference]].",
+     "Post-construction: Purchase receipts for the refrigerators/freezers showing the make and model [[document reference]]."
+    ],
+    "result": "Status: {{ST_EEM28|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "EEM29",
+    "name": "Efficient Refrigerators and Clothes Washing Machines",
+    "pts": "EDGE measure",
+    "tab": "EN",
+    "intent": "Minimize the energy consumed by refrigerators and clothes washing machines installed.",
+    "approach": [
+     "Value entered in the EDGE App: {{VAL_EEM29|@}}.",
+     "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
+    ],
+    "evidence": [
+     "Preliminary (design) stage: Summary list of the refrigerators and clothes washing machines to be installed in the building, including quantity, energy use, and proof of certification by Energy Star, EU Energy Efficiency Labeling Scheme, Energy Technology Product List (ETL), or equivalent [[document reference]].",
+     "Preliminary (design) stage: Manufacturer’s specifications of the refrigerators and clothes washing machines [[document reference]].",
+     "Post-construction: Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions [[document reference]].",
+     "Post-construction: Date-stamped photographs of the installed refrigerators and clothes washing machines showing the make and model [[document reference]].",
+     "Post-construction: Purchase receipts for the refrigerators and clothes washing machines showing the make and model [[document reference]]."
+    ],
+    "result": "Status: {{ST_EEM29|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "EEM30",
+    "name": "Submeters for Heating and/or Cooling Systems",
+    "pts": "EDGE measure",
+    "tab": "EN",
+    "intent": "The intent is to reduce the energy used for space conditioning by increasing the awareness of it.",
+    "approach": [
+     "Value entered in the EDGE App: {{VAL_EEM30|@}}.",
+     "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
+    ],
+    "evidence": [
+     "Preliminary (design) stage: Electrical drawings/specifications showing the type of electricity meters and the connection with the mains [[document reference]].",
+     "Preliminary (design) stage: Manufacturer’s data sheets of the meters [[document reference]].",
+     "Preliminary (design) stage: Technical specifications for an equivalent online system [[document reference]].",
+     "Post-construction: Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions [[document reference]].",
+     "Post-construction: Date-stamped photographs of the installed meters showing the make and model [[document reference]].",
+     "Post-construction: Purchase receipts for the meters showing the make and model [[document reference]].",
+     "Post-construction: Purchase receipts for subscription(s) to an equivalent online system [[document reference]]."
+    ],
+    "result": "Status: {{ST_EEM30|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "EEM31",
+    "name": "Smart Meters for Energy",
+    "pts": "EDGE measure",
+    "tab": "EN",
+    "intent": "In residential subprojects, the objective is to decrease energy demand by promoting greater awareness of energy consumption. Smart meters enable end-users to gain a better understanding of their energy usage and actively participate in responsible energy management within the building.",
+    "approach": [
+     "Value entered in the EDGE App: {{VAL_EEM31|@}}.",
+     "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
+    ],
+    "evidence": [
+     "Preliminary (design) stage: Electric drawings/specifications showing the make and model of the smart energy meters and the connection with the electric system [[document reference]].",
+     "Preliminary (design) stage: Manufacturer’s data sheets of the meters [[document reference]].",
+     "Preliminary (design) stage: Technical specifications for an equivalent online system [[document reference]].",
+     "Post-construction: Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions [[document reference]].",
+     "Post-construction: Date-stamped photographs of the installed meters showing the make and model [[document reference]].",
+     "Post-construction: Purchase receipts for the meters showing the make and model [[document reference]].",
+     "Post-construction: Purchase receipts for subscription(s) to an equivalent online system [[document reference]]."
+    ],
+    "result": "Status: {{ST_EEM31|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "EEM32",
+    "name": "Power Factor Corrections",
+    "pts": "EDGE measure",
+    "tab": "EN",
+    "intent": "Power factor correction (PFC) refers to a set of techniques employed to enhance the power factor and power quality of a device or system. The primary objective of PFC is to improve energy efficiency and reduce electricity expenses by adjusting the power factor to a value closer to 1.",
+    "approach": [
+     "Value entered in the EDGE App: {{VAL_EEM32|@}}.",
+     "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
+    ],
+    "evidence": [
+     "Preliminary (design) stage: Electrical drawings/specifications including the make and model of the power factor correction devices [[document reference]].",
+     "Preliminary (design) stage: Manufacturer’s specifications of the power correction devices [[document reference]].",
+     "Post-construction: Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions [[document reference]].",
+     "Post-construction: Date-stamped photographs of the installed power factor correction devices showing the make and model [[document reference]].",
+     "Post-construction: Purchase receipts for the power factor correction devices showing the make and model [[document reference]]."
+    ],
+    "result": "Status: {{ST_EEM32|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "EEM33",
+    "name": "Onsite Renewable Energy",
+    "pts": "EDGE measure",
+    "tab": "EN",
+    "intent": "The intent of this measure is to reduce the use of electricity generated from fossil fuels such as coal and gas. The use of renewable energy reduces the primary energy, e.g.",
+    "approach": [
+     "Value entered in the EDGE App: {{VAL_EEM33|@}}.",
+     "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
+    ],
+    "evidence": [
+     "Preliminary (design) stage: Briefly describe the system type [[document reference]].",
+     "Preliminary (design) stage: Supporting calculation showing the proposed system will deliver sufficient electricity to achieve the claimed proportion of total demand, including product efficiency and system size [[document reference]].",
+     "Preliminary (design) stage: Manufacturer’s data sheets for the proposed system including peak and average production wattage [[document reference]].",
+     "Post-construction: Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions [[document reference]].",
+     "Post-construction: Date-stamped photographs of the installed system [[document reference]].",
+     "Post-construction: Purchase receipts of the system [[document reference]].",
+     "Post-construction: Contract with the energy management company if the system is owned by a third party [[document reference]]."
+    ],
+    "result": "Status: {{ST_EEM33|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "EEM34",
+    "name": "Additional Energy Savings Measures",
+    "pts": "EDGE measure",
+    "tab": "EN",
+    "intent": "The intent of this measure is to invite project teams to save energy using strategies and technologies beyond the measures listed in EDGE.",
+    "approach": [
+     "Value entered in the EDGE App: {{VAL_EEM34|@}}.",
+     "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
+    ],
+    "evidence": [
+     "Preliminary (design) stage: Drawings showing the design intent [[document reference]].",
+     "Preliminary (design) stage: Evidence and calculations showing the percentage of energy savings compared to the EDGE baseline [[document reference]].",
+     "Preliminary (design) stage: Approved SRR documentation from IFC [[document reference]].",
+     "Post-construction: Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions; and/or [[document reference]].",
+     "Post-construction: Date-stamped photographs of the installed system; and/or [[document reference]].",
+     "Post-construction: Purchase receipts of the system; and/or [[document reference]].",
+     "Post-construction: Contract documents if the system is owned by a third party [[document reference]].",
+     "Post-construction: Approved SRR documentation from IFC [[document reference]]."
+    ],
+    "result": "Status: {{ST_EEM34|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "EEM35",
+    "name": "Offsite Renewable Energy Procurement",
+    "pts": "EDGE measure",
+    "tab": "EN",
+    "intent": "Investment in off-site renewable energy supports the creation of new clean energy resources on the electrical grid. This allows project teams to access renewable energy even if they are in a dense urban environment and do not have sufficient open space or solar access to generate energy on site.",
+    "approach": [
+     "Value entered in the EDGE App: {{VAL_EEM35|@}}.",
+     "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
+    ],
+    "evidence": [
+     "Preliminary (design) stage: No documentation is required at the design stage [[document reference]].",
+     "Post-construction: Copy of contract or other formal document stating the quantity and term of renewable energy provided to the project [[document reference]].",
+     "Post-construction: Description of the form of renewable energy that is procured and its origin or project name [[document reference]].",
+     "Post-construction: Documentation that it meets the definition of any applicable local authority [[document reference]]."
+    ],
+    "result": "Status: {{ST_EEM35|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "EEM36",
+    "name": "Carbon Offsets",
+    "pts": "EDGE measure",
+    "tab": "EN",
+    "intent": "Investing in carbon offsets reduces the net impact of building construction and operations on the atmosphere. By putting a value on carbon emissions reduction, the market is incentivized to implement additional measures to mitigate carbon emissions impact.",
+    "approach": [
+     "Value entered in the EDGE App: {{VAL_EEM36|@}}.",
+     "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
+    ],
+    "evidence": [
+     "Preliminary (design) stage: No documentation is required at the design stage [[document reference]].",
+     "Post-construction: Documentation of the carbon offset provider, stating formal certification or other third-party verification by an appropriate authority [[document reference]].",
+     "Post-construction: Description of carbon offset project, including the methods by which carbon reductions are made [[document reference]].",
+     "Post-construction: Copy of contract or other formal document stating the number of offsets procured in equivalent metric tons of CO2 [[document reference]]."
+    ],
+    "result": "Status: {{ST_EEM36|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "EEM37",
+    "name": "Low Impact Refrigerants",
+    "pts": "EDGE measure",
+    "tab": "EN",
+    "intent": "Conventional refrigerants have high Global Warming Potential (GWP), and refrigerants that end up in the atmosphere through leakage or mismanagement at the end of life have a disproportionate impact on global warming. The intent of this measure is to reduce the amount of conventional refrigerants being used in buildings.",
+    "approach": [
+     "Value entered in the EDGE App: {{VAL_EEM37|@}}.",
+     "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
+    ],
+    "evidence": [
+     "Preliminary (design) stage: Documentation of the proposed system sizes for all equipment types in the building that use refrigerants including refrigerators, freezers, or air conditioning systems, [[document reference]].",
+     "Preliminary (design) stage: The types and amounts of refrigerant charge for these systems [[document reference]].",
+     "Preliminary (design) stage: The associated global warming potential [[document reference]].",
+     "Post-construction: Documents from the design stage if not already submitted. Include any updates made to the design stage documents to clearly reflect as-built conditions [[document reference]].",
+     "Post-construction: Date-stamped photographs of the system [[document reference]].",
+     "Post-construction: Purchase receipts of the system and refrigerants [[document reference]]."
+    ],
+    "result": "Status: {{ST_EEM37|@}}.",
     "preempt": []
    }
   ]
@@ -266,156 +832,318 @@
   "title": "Water",
   "credits": [
    {
-    "id": "WA m01",
-    "name": "Low-flow showerheads",
-    "pts": "EDGE measure {{CODE_WA_m01|@}}",
+    "id": "WEM01",
+    "name": "Water-efficient Showerheads",
+    "pts": "EDGE measure",
     "tab": "WA",
-    "intent": "Claim low-flow showerheads in the EDGE App with the value supported by project documents.",
+    "intent": "The intention of this measure is to reduce shower water consumption.",
     "approach": [
-     "Value entered in the EDGE App: {{VAL_WA_m01|@}} L/min.",
+     "Value entered in the EDGE App: {{VAL_WEM01|@}}.",
      "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
     ],
     "evidence": [
-     "Design stage: Plumbing fixture schedule and cut-sheets with flow rate [[document reference]].",
-     "Post-construction: Invoices and photographs of installed showerheads [[document reference]]."
+     "Preliminary (design) stage: Plumbing drawings/specifications including make, model, and flow rate of the showerhead(s) [[document reference]].",
+     "Preliminary (design) stage: Manufacturer’s data sheets for the specified showerhead(s) confirming the flow rate at a standard pressure of 3 bar [[document reference]].",
+     "Post-construction: Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions [[document reference]].",
+     "Post-construction: On site test results using actual water pressure on site, which will supersede the standard design flow rate values; with average flow rate sampled from multiple locations, floors, or units, as applicable, measured at the highest flow per minute, using a timer and a measurement container [[document reference]].",
+     "Post-construction: Date-stamped photographs of the showerhead(s) taken during or after installation showing the make and model [[document reference]].",
+     "Post-construction: Purchase receipts for the showerheads showing the make and model [[document reference]]."
     ],
-    "result": "Status: {{ST_WA_m01|@}}.",
+    "result": "Status: {{ST_WEM01|@}}.",
     "preempt": []
    },
    {
-    "id": "WA m02",
-    "name": "Low-flow wash basin faucets",
-    "pts": "EDGE measure {{CODE_WA_m02|@}}",
+    "id": "WEM02",
+    "name": "Water-efficient Faucets for all Bathrooms",
+    "pts": "EDGE measure",
     "tab": "WA",
-    "intent": "Claim low-flow wash basin faucets in the EDGE App with the value supported by project documents.",
+    "intent": "The intention of this measure is to reduce water consumption from faucets.",
     "approach": [
-     "Value entered in the EDGE App: {{VAL_WA_m02|@}} L/min.",
+     "Value entered in the EDGE App: {{VAL_WEM02|@}}.",
      "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
     ],
     "evidence": [
-     "Design stage: Fixture schedule and cut-sheets [[document reference]].",
-     "Post-construction: Invoices and photographs [[document reference]]."
+     "Preliminary (design) stage: Plumbing drawings/specifications including make, model, and flow rate of the washbasin faucet(s) [[document reference]].",
+     "Preliminary (design) stage: Manufacturer’s data sheets for the specified faucet(s)/flow aerator(s) confirming the flow rate at a standard pressure of 3 bar [[document reference]].",
+     "Post-construction: Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions [[document reference]].",
+     "Post-construction: On site test results using actual water pressure on site, which will supersede the standard design flow rate values; with average flow rate sampled from multiple locations, floors, or units, as applicable, measured at the highest flow per minute, using a timer and a measurement container [[document reference]].",
+     "Post-construction: Date-stamped photographs of the faucet(s) taken during or after installation showing the make and model [[document reference]].",
+     "Post-construction: Purchase receipts for the faucet(s) showing the make and model [[document reference]]."
     ],
-    "result": "Status: {{ST_WA_m02|@}}.",
+    "result": "Status: {{ST_WEM02|@}}.",
     "preempt": []
    },
    {
-    "id": "WA m03",
-    "name": "Low-flow kitchen faucets",
-    "pts": "EDGE measure {{CODE_WA_m03|@}}",
+    "id": "WEM04",
+    "name": "Efficient Water Closets for All Bathrooms",
+    "pts": "EDGE measure",
     "tab": "WA",
-    "intent": "Claim low-flow kitchen faucets in the EDGE App with the value supported by project documents.",
+    "intent": "The intention of this measure is to reduce water consumption with the use of efficient water closets.",
     "approach": [
-     "Value entered in the EDGE App: {{VAL_WA_m03|@}} L/min.",
+     "Value entered in the EDGE App: {{VAL_WEM04|@}}.",
      "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
     ],
     "evidence": [
-     "Design stage: Fixture schedule and cut-sheets [[document reference]].",
-     "Post-construction: Invoices and photographs [[document reference]]."
+     "Preliminary (design) stage: Plumbing drawings/specifications including make, model and flush volumes of water closet(s) [[document reference]].",
+     "Preliminary (design) stage: Manufacturer’s data sheets for the specified water closet(s) with information on the flush volume of the main and reduced flushes [[document reference]].",
+     "Post-construction: Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions [[document reference]].",
+     "Post-construction: Date-stamped photographs of the water closet(s) taken during or after installation showing the make and model [[document reference]].",
+     "Post-construction: Purchase receipts for the water closet(s) showing the make and model [[document reference]]."
     ],
-    "result": "Status: {{ST_WA_m03|@}}.",
+    "result": "Status: {{ST_WEM04|@}}.",
     "preempt": []
    },
    {
-    "id": "WA m04",
-    "name": "Efficient water closets (dual / single flush)",
-    "pts": "EDGE measure {{CODE_WA_m04|@}}",
+    "id": "WEM06",
+    "name": "Water Efficient Bidet",
+    "pts": "EDGE measure",
     "tab": "WA",
-    "intent": "Claim efficient water closets (dual / single flush) in the EDGE App with the value supported by project documents.",
+    "intent": "The intention of this measure is to reduce water consumption with the use of water efficient bidets.",
     "approach": [
-     "Value entered in the EDGE App: {{VAL_WA_m04|@}} L/flush.",
+     "Value entered in the EDGE App: {{VAL_WEM06|@}}.",
      "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
     ],
     "evidence": [
-     "Design stage: Fixture schedule and cut-sheets [[document reference]].",
-     "Post-construction: Invoices and photographs [[document reference]]."
+     "Preliminary (design) stage: Plumbing drawings/specifications including make, model and flush volumes of water closet(s) and bidets [[document reference]].",
+     "Preliminary (design) stage: Manufacturer’s data sheets for water closet(s) with information on the flush volume of the main and reduced flushes [[document reference]].",
+     "Post-construction: Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions [[document reference]].",
+     "Post-construction: Date-stamped photographs of the water closet(s) taken during or after installation showing the make and model [[document reference]].",
+     "Post-construction: Purchase receipts for the water closet(s) showing the make and model [[document reference]]."
     ],
-    "result": "Status: {{ST_WA_m04|@}}.",
+    "result": "Status: {{ST_WEM06|@}}.",
     "preempt": []
    },
    {
-    "id": "WA m05",
-    "name": "Water-efficient urinals",
-    "pts": "EDGE measure {{CODE_WA_m05|@}}",
+    "id": "WEM07",
+    "name": "Water Efficient Urinals",
+    "pts": "EDGE measure",
     "tab": "WA",
-    "intent": "Claim water-efficient urinals in the EDGE App with the value supported by project documents.",
+    "intent": "The intention of this measure is to reduce water demand with the use of water efficient urinals.",
     "approach": [
-     "Value entered in the EDGE App: {{VAL_WA_m05|@}} L/flush.",
+     "Value entered in the EDGE App: {{VAL_WEM07|@}}.",
      "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
     ],
     "evidence": [
-     "Design stage: Fixture schedule and cut-sheets [[document reference]].",
-     "Post-construction: Invoices and photographs [[document reference]]."
+     "Preliminary (design) stage: Plumbing drawings/specifications including make, model and flush volume of the urinal(s) [[document reference]].",
+     "Preliminary (design) stage: Manufacturer’s data sheets for urinal(s) with information on the flush volume [[document reference]].",
+     "Post-construction: Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions [[document reference]].",
+     "Post-construction: Date-stamped photographs of the urinal(s) taken during or after installation showing the make and model [[document reference]].",
+     "Post-construction: Purchase receipts for the urinal(s) showing the make and model [[document reference]]."
     ],
-    "result": "Status: {{ST_WA_m05|@}}.",
+    "result": "Status: {{ST_WEM07|@}}.",
     "preempt": []
    },
    {
-    "id": "WA m06",
-    "name": "Rainwater harvesting",
-    "pts": "EDGE measure {{CODE_WA_m06|@}}",
+    "id": "WEM08",
+    "name": "Water-efficient Faucets for Kitchen Sinks",
+    "pts": "EDGE measure",
     "tab": "WA",
-    "intent": "Claim rainwater harvesting in the EDGE App with the value supported by project documents.",
+    "intent": "The intention of this measure is to reduce water consumption with the use of water efficient faucets for kitchen sinks. Hot water demand will also be reduced, thereby reducing energy consumption for heating the water.",
     "approach": [
-     "Value entered in the EDGE App: {{VAL_WA_m06|@}} m3.",
+     "Value entered in the EDGE App: {{VAL_WEM08|@}}.",
      "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
     ],
     "evidence": [
-     "Design stage: RWH design: catchment, storage and use [[document reference]].",
-     "Post-construction: Photographs of tanks; commissioning [[document reference]]."
+     "Preliminary (design) stage: Plumbing drawings/specifications including make, model and flow rate of kitchen faucet(s) or flow restrictor(s) [[document reference]].",
+     "Preliminary (design) stage: Manufacturer’s data sheets for faucet(s)/flow restrictor(s) confirming the flow rate at 3 bar [[document reference]].",
+     "Post-construction: Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions [[document reference]].",
+     "Post-construction: On site test results by the auditor of the flow rate at the highest flow per minute, using a timer and a measurement container [[document reference]].",
+     "Post-construction: Date-stamped photographs of the faucet(s) or flow restrictor(s) taken during or after installation showing the make and model [[document reference]].",
+     "Post-construction: Purchase receipts for the faucet(s) or flow restrictor(s) showing the make and model [[document reference]]."
     ],
-    "result": "Status: {{ST_WA_m06|@}}.",
+    "result": "Status: {{ST_WEM08|@}}.",
     "preempt": []
    },
    {
-    "id": "WA m07",
-    "name": "Grey / black water treatment and reuse",
-    "pts": "EDGE measure {{CODE_WA_m07|@}}",
+    "id": "WEM09",
+    "name": "Water Efficient Dishwashers",
+    "pts": "EDGE measure",
     "tab": "WA",
-    "intent": "Claim grey / black water treatment and reuse in the EDGE App with the value supported by project documents.",
+    "intent": "Minimize the water consumed by the dishwashers installed in the building.",
     "approach": [
-     "Value entered in the EDGE App: {{VAL_WA_m07|@}} m3/day.",
+     "Value entered in the EDGE App: {{VAL_WEM09|@}}.",
      "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
     ],
     "evidence": [
-     "Design stage: STP design and reuse plumbing [[document reference]].",
-     "Post-construction: STP commissioning and photographs [[document reference]]."
+     "Preliminary (design) stage: Summary of the dishwasher(s) to be installed in the building, including quantity and proof of maximum water use [[document reference]].",
+     "Preliminary (design) stage: Specifications from manufacturer on water use per dishwashing cycle [[document reference]].",
+     "Post-construction: Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions [[document reference]].",
+     "Post-construction: Updated summary of dishwasher(s) installed in the building including quantity, manufacturer, and model [[document reference]].",
+     "Post-construction: Proof of maximum water consumption from manufacturer [[document reference]].",
+     "Post-construction: Date-stamped photographs of the dishwasher(s) taken during or after installation showing the make and model [[document reference]].",
+     "Post-construction: Purchase receipts for the dishwashers showing the make and model [[document reference]]."
     ],
-    "result": "Status: {{ST_WA_m07|@}}.",
+    "result": "Status: {{ST_WEM09|@}}.",
     "preempt": []
    },
    {
-    "id": "WA m08",
-    "name": "Water-efficient landscaping / irrigation",
-    "pts": "EDGE measure {{CODE_WA_m08|@}}",
+    "id": "WEM10",
+    "name": "Water Efficient Pre-Rinse Spray Valves for Kitchen",
+    "pts": "EDGE measure",
     "tab": "WA",
-    "intent": "Claim water-efficient landscaping / irrigation in the EDGE App with the value supported by project documents.",
+    "intent": "The intention of this measure is to reduce water consumption with the use of pre-rinse spray valves in kitchens. Pre-rinse spray valves are designed to remove food waste from dishes prior to dishwashing.",
     "approach": [
-     "Value entered in the EDGE App: {{VAL_WA_m08|@}} .",
+     "Value entered in the EDGE App: {{VAL_WEM10|@}}.",
      "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
     ],
     "evidence": [
-     "Design stage: Landscape plan, species and irrigation design [[document reference]].",
-     "Post-construction: Photographs of landscape and irrigation [[document reference]]."
+     "Preliminary (design) stage: Plumbing drawings/specifications including make, model, and flow rate of the pre-rinse valve(s) [[document reference]].",
+     "Preliminary (design) stage: Manufacturer’s data sheets for pre-rinse valve(s) confirming the flow rate at a standard pressure of 3 bar [[document reference]].",
+     "Post-construction: Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions [[document reference]].",
+     "Post-construction: On site test results by the auditor of the flow rate at the highest flow per minute, using a timer and a measurement container [[document reference]].",
+     "Post-construction: Date-stamped photographs of the pre-rinse valve(s) taken during or after installation showing the make and model [[document reference]].",
+     "Post-construction: Purchase receipts for the pre-rinse valve(s) showing the make and model [[document reference]]."
     ],
-    "result": "Status: {{ST_WA_m08|@}}.",
+    "result": "Status: {{ST_WEM10|@}}.",
     "preempt": []
    },
    {
-    "id": "WA m09",
-    "name": "Condensate water recovery",
-    "pts": "EDGE measure {{CODE_WA_m09|@}}",
+    "id": "WEM11",
+    "name": "Water Efficient Washing Machine",
+    "pts": "EDGE measure",
     "tab": "WA",
-    "intent": "Claim condensate water recovery in the EDGE App with the value supported by project documents.",
+    "intent": "Using high efficient front-loading washing machines reduces the water used for laundry. Other benefits, of high efficient washing machines, include energy saving due to the reduction of hot water use, better performance in cleaning the clothes, reduce fabric wear, and usually less detergent use.",
     "approach": [
-     "Value entered in the EDGE App: {{VAL_WA_m09|@}} .",
+     "Value entered in the EDGE App: {{VAL_WEM11|@}}.",
      "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
     ],
     "evidence": [
-     "Design stage: HVAC condensate recovery design [[document reference]].",
-     "Post-construction: Photographs [[document reference]]."
+     "Preliminary (design) stage: Plumbing drawings/specifications including make, model, and flow rate of the washing machines [[document reference]].",
+     "Preliminary (design) stage: Manufacturer’s data sheets for washing machines confirming the standard water use per cycle [[document reference]].",
+     "Post-construction: Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions [[document reference]].",
+     "Post-construction: On site verification of the model by the auditor [[document reference]].",
+     "Post-construction: Date-stamped photographs of the washing machines taken during or after installation showing the make and model [[document reference]].",
+     "Post-construction: Purchase receipts for the washing machines showing the make and model [[document reference]]."
     ],
-    "result": "Status: {{ST_WA_m09|@}}.",
+    "result": "Status: {{ST_WEM11|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "WEM12",
+    "name": "Swimming Pool Covers",
+    "pts": "EDGE measure",
+    "tab": "WA",
+    "intent": "The intention is to prevent heat and water lost through evaporation from the surface of the pool. The use of a cover for the entire pool(s) can reduce the use of fresh water from the municipal supply as well as heating energy for heating the pool.",
+    "approach": [
+     "Value entered in the EDGE App: {{VAL_WEM12|@}}.",
+     "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
+    ],
+    "evidence": [
+     "Preliminary (design) stage: Sizing calculations and manufacturer’s data sheets for pool cover(s) to fit the entire pool(s) [[document reference]].",
+     "Post-construction: Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions [[document reference]].",
+     "Post-construction: Date-stamped photographs of the installed pool cover(s) [[document reference]].",
+     "Post-construction: Purchase receipts for the pool cover(s) [[document reference]]."
+    ],
+    "result": "Status: {{ST_WEM12|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "WEM13",
+    "name": "Water Efficient Landscape Irrigation",
+    "pts": "EDGE measure",
+    "tab": "WA",
+    "intent": "Water-efficient outdoor landscaped areas can reduce the use of fresh water from the municipal supply, as well as fertilizers and maintenance costs, while preserving the habitat of plants and wildlife. Areas where irrigation systems are not permanently installed or eligible xeriscape shall be excluded from the calculation of the total irrigated area.",
+    "approach": [
+     "Value entered in the EDGE App: {{VAL_WEM13|@}}.",
+     "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
+    ],
+    "evidence": [
+     "Preliminary (design) stage: A landscape plan showing the zoning for plants and the type of plants used, highlighting native species and the irrigation system selected [[document reference]].",
+     "Preliminary (design) stage: Description of the water requirements in landscaped areas [[document reference]].",
+     "Preliminary (design) stage: Calculation of the landscape water consumption in liters/m²/day [[document reference]].",
+     "Preliminary (design) stage: Note that protected green areas cannot be counted towards landscaped areas [[document reference]].",
+     "Preliminary (design) stage: Intentionally planted xeriscapes can claim low water use with an ecologist or a landscape specialist report [[document reference]].",
+     "Post-construction: Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions [[document reference]].",
+     "Post-construction: Date-stamped photographs of the planted species, landscaping area and irrigation system if applicable [[document reference]].",
+     "Post-construction: Purchase receipts for the vegetation and irrigation system if applicable [[document reference]]."
+    ],
+    "result": "Status: {{ST_WEM13|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "WEM14",
+    "name": "Rainwater Harvesting System",
+    "pts": "EDGE measure",
+    "tab": "WA",
+    "intent": "This measure aims to reduce the use of fresh water from the municipal supply.",
+    "approach": [
+     "Value entered in the EDGE App: {{VAL_WEM14|@}}.",
+     "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
+    ],
+    "evidence": [
+     "Preliminary (design) stage: A system schematic showing the collection area, feed pipes and storage tank [[document reference]].",
+     "Preliminary (design) stage: Sizing calculations for the rainwater harvesting system [[document reference]].",
+     "Preliminary (design) stage: EDGE assumes that the rainwater is being used within the building to replace potable water use. If the harvested rainwater is being used only to irrigate the landscape, the project team shall demonstrate that (1) there is need for irrigation with municipal water (in addition to just natural rainwater) and (2) that the plumbing layout shows that the recycled water will be directed to this use [[document reference]].",
+     "Post-construction: Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions [[document reference]].",
+     "Post-construction: Date-stamped photographs of the installed rainwater harvesting system and dual piping [[document reference]].",
+     "Post-construction: Purchase receipts for the rainwater harvesting/storage system [[document reference]].",
+     "Post-construction: If the harvested rainwater is being used for landscape, provide date-stamped photographs that show the piping system connected to the irrigation system [[document reference]]."
+    ],
+    "result": "Status: {{ST_WEM14|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "WEM15",
+    "name": "Wastewater Treatment and Recycling System",
+    "pts": "EDGE measure",
+    "tab": "WA",
+    "intent": "By recycling the black or gray water, the use of fresh water from the municipal supply can be reduced. The load on the local water and sewage infrastructure is also reduced.",
+    "approach": [
+     "Value entered in the EDGE App: {{VAL_WEM15|@}}.",
+     "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
+    ],
+    "evidence": [
+     "Preliminary (design) stage: A schematic layout of the system showing the plumbing including the dual plumbing lines [[document reference]].",
+     "Preliminary (design) stage: Manufacturer’s data sheets of the specified gray water treatment plant [[document reference]].",
+     "Preliminary (design) stage: Calculations including the following: [[document reference]].",
+     "Preliminary (design) stage: Designed capacity of the gray water treatment system in m3/day. ii. Quantity of gray water available daily to recycle in liters/day. iii. Efficiency of the gray water system to produce treated water in liters/day. iv. Water balance chart [[document reference]].",
+     "Post-construction: Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions [[document reference]].",
+     "Post-construction: Date-stamped photographs of the installed system [[document reference]].",
+     "Post-construction: Purchase receipts for the water treatment and storage system [[document reference]].",
+     "Post-construction: Contract documents with the management company if the system is centralized or off-site [[document reference]]."
+    ],
+    "result": "Status: {{ST_WEM15|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "WEM16",
+    "name": "Condensate Water Recovery",
+    "pts": "EDGE measure",
+    "tab": "WA",
+    "intent": "By recovering the condensate water from HVAC equipment, the use of fresh water from the municipal supply can be reduced.",
+    "approach": [
+     "Value entered in the EDGE App: {{VAL_WEM16|@}}.",
+     "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
+    ],
+    "evidence": [
+     "Preliminary (design) stage: Calculations for condensate water recovery specifying cooling load and water collected in liters per day [[document reference]].",
+     "Preliminary (design) stage: Hydraulic layout showing the location and technology of the recovery, collection, and reuse components. Boulware, B. Environmental leader magazine. Air Conditioning Condensate Recovery, January 15, 2013 [[document reference]].",
+     "Post-construction: Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions [[document reference]].",
+     "Post-construction: Date-stamped photographs of installed system [[document reference]].",
+     "Post-construction: Purchase receipts for the condensate recovery system [[document reference]]."
+    ],
+    "result": "Status: {{ST_WEM16|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "WEM17",
+    "name": "Smart Meters for Water",
+    "pts": "EDGE measure",
+    "tab": "WA",
+    "intent": "The intent is to reduce demand by increasing awareness of consumption and improving monitoring. Smart water meters allow end-users to participate in responsible water usage within the building and prevent unnoticed waste.",
+    "approach": [
+     "Value entered in the EDGE App: {{VAL_WEM17|@}}.",
+     "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
+    ],
+    "evidence": [
+     "Preliminary (design) stage: Plumbing drawings/specifications including the make and model of smart meters and the connection with the water supply system, or an equivalent system online [[document reference]].",
+     "Preliminary (design) stage: Manufacturer’s specifications of the smart meters [[document reference]].",
+     "Post-construction: Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions [[document reference]].",
+     "Post-construction: Date-stamped photographs of the installed smart water meters showing the make and model [[document reference]].",
+     "Post-construction: Purchase receipts for the smart water meters showing the make and model [[document reference]].",
+     "Post-construction: Purchase receipts of subscription(s) to the equivalent online system [[document reference]]."
+    ],
+    "result": "Status: {{ST_WEM17|@}}.",
     "preempt": []
    }
   ]
@@ -424,122 +1152,254 @@
   "title": "Materials",
   "credits": [
    {
-    "id": "MA m01",
-    "name": "Floor slabs",
-    "pts": "EDGE measure {{CODE_MA_m01|@}}",
+    "id": "MEM01",
+    "name": "Bottom Floor Construction",
+    "pts": "EDGE measure",
     "tab": "MA",
-    "intent": "Claim floor slabs in the EDGE App with the value supported by project documents.",
+    "intent": "The intent is to reduce the embodied carbon in the building by specifying floor types with lower embodied carbon than a typical floor slab.",
     "approach": [
-     "Value entered in the EDGE App: {{VAL_MA_m01|@}} specification.",
+     "Value entered in the EDGE App: {{VAL_MEM01|@}}.",
      "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
     ],
     "evidence": [
-     "Design stage: Structural drawings / BOQ with slab specification and thickness [[document reference]].",
-     "Post-construction: Concrete delivery records and photographs [[document reference]]."
+     "Preliminary (design) stage: Floor sections showing the materials and thicknesses of the floor type(s) [[document reference]].",
+     "Preliminary (design) stage: Building plans marking the area of major floor types if more than one type of floor is present [[document reference]].",
+     "Preliminary (design) stage: Manufacturer’s data sheets for the specified building materials [[document reference]].",
+     "Preliminary (design) stage: Bill of quantities with the floor slab specifications clearly highlighted [[document reference]].",
+     "Post-construction: Documents from the design stage if not already submitted. Include any updates made to the design stage documents to clearly reflect as-built conditions [[document reference]].",
+     "Post-construction: Geolocated and date-stamped photographs of the floor slabs taken during construction showing the claimed products on site [[document reference]].",
+     "Post-construction: Purchase receipts showing the installed products [[document reference]]."
     ],
-    "result": "Status: {{ST_MA_m01|@}}.",
+    "result": "Status: {{ST_MEM01|@}}.",
     "preempt": []
    },
    {
-    "id": "MA m02",
-    "name": "Roof construction",
-    "pts": "EDGE measure {{CODE_MA_m02|@}}",
+    "id": "MEM02",
+    "name": "Intermediate Floor Construction",
+    "pts": "EDGE measure",
     "tab": "MA",
-    "intent": "Claim roof construction in the EDGE App with the value supported by project documents.",
+    "intent": "The intent is to reduce the embodied carbon in the building by specifying floor types with lower embodied carbon than a typical floor slab.",
     "approach": [
-     "Value entered in the EDGE App: {{VAL_MA_m02|@}} specification.",
+     "Value entered in the EDGE App: {{VAL_MEM02|@}}.",
      "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
     ],
     "evidence": [
-     "Design stage: Roof sections and specification [[document reference]].",
-     "Post-construction: Invoices and photographs [[document reference]]."
+     "Preliminary (design) stage: Floor sections showing the materials and thicknesses of the floor(s) [[document reference]].",
+     "Preliminary (design) stage: Building plans marking the area of major floor types if more than one type of floor is present [[document reference]].",
+     "Preliminary (design) stage: Manufacturer’s data sheets for the specified building materials [[document reference]].",
+     "Preliminary (design) stage: Bill of quantities with the floor slab specifications clearly highlighted [[document reference]].",
+     "Post-construction: Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions [[document reference]].",
+     "Post-construction: Geolocated and date-stamped photographs of the floor slabs taken during construction showing the claimed products on site and its thickness [[document reference]].",
+     "Post-construction: Purchase receipts showing the installed products [[document reference]]."
     ],
-    "result": "Status: {{ST_MA_m02|@}}.",
+    "result": "Status: {{ST_MEM02|@}}.",
     "preempt": []
    },
    {
-    "id": "MA m03",
-    "name": "External walls",
-    "pts": "EDGE measure {{CODE_MA_m03|@}}",
+    "id": "MEM03",
+    "name": "Floor Finish",
+    "pts": "EDGE measure",
     "tab": "MA",
-    "intent": "Claim external walls in the EDGE App with the value supported by project documents.",
+    "intent": "The intent is to reduce the embodied carbon in the building by specifying floor finishes with lower embodied carbon than a typical floor finish.",
     "approach": [
-     "Value entered in the EDGE App: {{VAL_MA_m03|@}} specification.",
+     "Value entered in the EDGE App: {{VAL_MEM03|@}}.",
      "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
     ],
     "evidence": [
-     "Design stage: Wall sections and block / brick specification [[document reference]].",
-     "Post-construction: Block invoices and photographs [[document reference]]."
+     "Preliminary (design) stage: Drawings showing the flooring specifications selected [[document reference]].",
+     "Preliminary (design) stage: Building plans highlighting the area of major flooring types if more than one type of flooring is present [[document reference]].",
+     "Preliminary (design) stage: Manufacturer’s data sheets for the specified building materials [[document reference]].",
+     "Preliminary (design) stage: Bill of quantities with the specifications for the flooring materials clearly highlighted [[document reference]].",
+     "Post-construction: Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions [[document reference]].",
+     "Post-construction: Geolocated and date-stamped photographs of the flooring during or after installation showing the claimed products on site [[document reference]].",
+     "Post-construction: Purchase receipts showing the installed products [[document reference]]."
     ],
-    "result": "Status: {{ST_MA_m03|@}}.",
+    "result": "Status: {{ST_MEM03|@}}.",
     "preempt": []
    },
    {
-    "id": "MA m04",
-    "name": "Internal walls",
-    "pts": "EDGE measure {{CODE_MA_m04|@}}",
+    "id": "MEM04",
+    "name": "Roof Construction",
+    "pts": "EDGE measure",
     "tab": "MA",
-    "intent": "Claim internal walls in the EDGE App with the value supported by project documents.",
+    "intent": "The intent is to reduce the embodied carbon in the building by specifying roof types with lower embodied carbon than a typical roof slab.",
     "approach": [
-     "Value entered in the EDGE App: {{VAL_MA_m04|@}} specification.",
+     "Value entered in the EDGE App: {{VAL_MEM04|@}}.",
      "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
     ],
     "evidence": [
-     "Design stage: Wall specification [[document reference]].",
-     "Post-construction: Invoices and photographs [[document reference]]."
+     "Preliminary (design) stage: Roof sections showing the materials and thicknesses of the roof(s) [[document reference]].",
+     "Preliminary (design) stage: Building plans marking the area of major roof types if more than one type of roof is present [[document reference]].",
+     "Preliminary (design) stage: Manufacturer’s data sheets for the specified building materials [[document reference]].",
+     "Preliminary (design) stage: Bill of quantities with the roof material specifications clearly highlighted [[document reference]].",
+     "Post-construction: Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions [[document reference]].",
+     "Post-construction: Geolocated and date-stamped photographs of the roof(s) taken during construction showing the claimed products on site and its thickness [[document reference]].",
+     "Post-construction: Purchase receipts showing the installed products [[document reference]]."
     ],
-    "result": "Status: {{ST_MA_m04|@}}.",
+    "result": "Status: {{ST_MEM04|@}}.",
     "preempt": []
    },
    {
-    "id": "MA m05",
-    "name": "Flooring",
-    "pts": "EDGE measure {{CODE_MA_m05|@}}",
+    "id": "MEM05",
+    "name": "Exterior Walls",
+    "pts": "EDGE measure",
     "tab": "MA",
-    "intent": "Claim flooring in the EDGE App with the value supported by project documents.",
+    "intent": "The intent is to reduce the embodied carbon in the building by specifying exterior wall types with lower embodied carbon than a typical exterior wall.",
     "approach": [
-     "Value entered in the EDGE App: {{VAL_MA_m05|@}} specification.",
+     "Value entered in the EDGE App: {{VAL_MEM05|@}}.",
      "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
     ],
     "evidence": [
-     "Design stage: Finishes schedule [[document reference]].",
-     "Post-construction: Invoices and photographs [[document reference]]."
+     "Preliminary (design) stage: Drawings of the external wall sections [[document reference]].",
+     "Preliminary (design) stage: Building plans or elevations highlighting the area of major external wall types if more than one type of external wall is present [[document reference]].",
+     "Preliminary (design) stage: Manufacturer’s data sheets for the specified building materials [[document reference]].",
+     "Preliminary (design) stage: Bill of quantities with the specifications for the materials used for the walls clearly highlighted [[document reference]].",
+     "Post-construction: Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions [[document reference]].",
+     "Post-construction: Geolocated and date-stamped photographs of the walls taken during construction showing the claimed products on site and its thickness [[document reference]].",
+     "Post-construction: Purchase receipts showing the installed products [[document reference]]."
     ],
-    "result": "Status: {{ST_MA_m05|@}}.",
+    "result": "Status: {{ST_MEM05|@}}.",
     "preempt": []
    },
    {
-    "id": "MA m06",
-    "name": "Window frames",
-    "pts": "EDGE measure {{CODE_MA_m06|@}}",
+    "id": "MEM06",
+    "name": "Interior Walls",
+    "pts": "EDGE measure",
     "tab": "MA",
-    "intent": "Claim window frames in the EDGE App with the value supported by project documents.",
+    "intent": "The intent is to reduce the embodied carbon in the building by specifying interior wall types with lower embodied carbon than a typical interior wall.",
     "approach": [
-     "Value entered in the EDGE App: {{VAL_MA_m06|@}} specification.",
+     "Value entered in the EDGE App: {{VAL_MEM06|@}}.",
      "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
     ],
     "evidence": [
-     "Design stage: Window schedule with frame material [[document reference]].",
-     "Post-construction: Invoices and photographs [[document reference]]."
+     "Preliminary (design) stage: Drawings of the internal wall sections [[document reference]].",
+     "Preliminary (design) stage: Building plans or elevations highlighting the area of major internal wall types if more than one type of internal wall is present [[document reference]].",
+     "Preliminary (design) stage: Manufacturer’s data sheets for the specified building materials [[document reference]].",
+     "Preliminary (design) stage: Bill of quantities with the specifications for the materials used for the walls clearly highlighted [[document reference]].",
+     "Post-construction: Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions [[document reference]].",
+     "Post-construction: Geolocated and date-stamped photographs of the walls taken during construction showing the claimed products on site and its thickness [[document reference]].",
+     "Post-construction: Purchase receipts showing the installed products [[document reference]]."
     ],
-    "result": "Status: {{ST_MA_m06|@}}.",
+    "result": "Status: {{ST_MEM06|@}}.",
     "preempt": []
    },
    {
-    "id": "MA m07",
-    "name": "Roof and wall insulation material",
-    "pts": "EDGE measure {{CODE_MA_m07|@}}",
+    "id": "MEM07",
+    "name": "Window Frames",
+    "pts": "EDGE measure",
     "tab": "MA",
-    "intent": "Claim roof and wall insulation material in the EDGE App with the value supported by project documents.",
+    "intent": "The intent is to reduce the embodied carbon in the building by specifying window frames with lower embodied carbon than the typical window frames.",
     "approach": [
-     "Value entered in the EDGE App: {{VAL_MA_m07|@}} specification.",
+     "Value entered in the EDGE App: {{VAL_MEM07|@}}.",
      "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
     ],
     "evidence": [
-     "Design stage: Insulation specification [[document reference]].",
-     "Post-construction: Invoices and photographs [[document reference]]."
+     "Preliminary (design) stage: Building elevations marking the window frame(s) specifications [[document reference]].",
+     "Preliminary (design) stage: A window schedule for the building showing the major window frame types if more than one type of window frame is present [[document reference]].",
+     "Preliminary (design) stage: Manufacturer’s data sheets for the specified window frames [[document reference]].",
+     "Preliminary (design) stage: Bill of quantities with the specifications for the windows/window frames highlighted [[document reference]].",
+     "Preliminary (design) stage: This measure includes exterior glass doors [[document reference]].",
+     "Post-construction: Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions [[document reference]].",
+     "Post-construction: Manufacturer’s data sheets showing the make and model, material and U-value of the installed window frames [[document reference]].",
+     "Post-construction: Geolocated and date-stamped photographs of the window frames during or after installation showing the make and model [[document reference]].",
+     "Post-construction: Purchase receipts showing the make and model of the installed window frames [[document reference]].",
+     "Post-construction: This measure includes exterior glass doors [[document reference]]."
     ],
-    "result": "Status: {{ST_MA_m07|@}}.",
+    "result": "Status: {{ST_MEM07|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "MEM08",
+    "name": "Window Glazing",
+    "pts": "EDGE measure",
+    "tab": "MA",
+    "intent": "The intent is to reduce the embodied carbon in the building by specifying window glazing with relatively lower embodied carbon.",
+    "approach": [
+     "Value entered in the EDGE App: {{VAL_MEM08|@}}.",
+     "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
+    ],
+    "evidence": [
+     "Preliminary (design) stage: Building elevations marking the window glass specifications [[document reference]].",
+     "Preliminary (design) stage: A window schedule for the building showing the major window glass types if more than one type of glass is present [[document reference]].",
+     "Preliminary (design) stage: Manufacturer’s data sheets for the specified glazing [[document reference]].",
+     "Preliminary (design) stage: Bill of quantities with the specifications for the window glass highlighted [[document reference]].",
+     "Preliminary (design) stage: This measure includes exterior glass doors [[document reference]].",
+     "Post-construction: Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions [[document reference]].",
+     "Post-construction: Manufacturer’s data sheets showing the make and model, U-value and SHGC of the installed glass [[document reference]].",
+     "Post-construction: Date-stamped photographs of the glazing during or after installation showing the make and model [[document reference]].",
+     "Post-construction: Purchase receipts showing the make and model of the installed windows/glass [[document reference]].",
+     "Post-construction: This measure includes exterior glass doors [[document reference]]."
+    ],
+    "result": "Status: {{ST_MEM08|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "MEM09",
+    "name": "Roof Insulation",
+    "pts": "EDGE measure",
+    "tab": "MA",
+    "intent": "The intent is to reduce the embodied carbon in the building by specifying roof insulation with relatively lower embodied carbon.",
+    "approach": [
+     "Value entered in the EDGE App: {{VAL_MEM09|@}}.",
+     "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
+    ],
+    "evidence": [
+     "Preliminary (design) stage: Drawings marking the type(s) of insulation specified [[document reference]].",
+     "Preliminary (design) stage: Building plans marking the area of major insulation types if more than one type of insulation is present [[document reference]].",
+     "Preliminary (design) stage: Manufacturer’s data sheets for the specified insulation [[document reference]].",
+     "Preliminary (design) stage: Bill of quantities with the specifications for the insulation materials highlighted [[document reference]].",
+     "Post-construction: Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions [[document reference]].",
+     "Post-construction: Manufacturer’s data sheets showing the brand and product name and insulating properties of the installed insulation [[document reference]].",
+     "Post-construction: Date-stamped photographs of the insulation during construction showing the product [[document reference]].",
+     "Post-construction: Purchase receipts showing the brand and product installed [[document reference]]."
+    ],
+    "result": "Status: {{ST_MEM09|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "MEM10",
+    "name": "Wall Insulation",
+    "pts": "EDGE measure",
+    "tab": "MA",
+    "intent": "The intent is to reduce the embodied carbon in the building by specifying wall insulation with relatively lower embodied carbon.",
+    "approach": [
+     "Value entered in the EDGE App: {{VAL_MEM10|@}}.",
+     "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
+    ],
+    "evidence": [
+     "Preliminary (design) stage: Drawings marking the type(s) of insulation specified [[document reference]].",
+     "Preliminary (design) stage: Building plans marking the area of major insulation types if more than one type of insulation is present [[document reference]].",
+     "Preliminary (design) stage: Manufacturer’s data sheets for the specified insulation [[document reference]].",
+     "Preliminary (design) stage: Bill of quantities with the specifications for the insulation materials highlighted [[document reference]].",
+     "Post-construction: Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions [[document reference]].",
+     "Post-construction: Manufacturer’s data sheets showing the brand and product name and insulating properties of the installed insulation [[document reference]].",
+     "Post-construction: Date-stamped photographs of the insulation during construction showing the product [[document reference]].",
+     "Post-construction: Purchase receipts showing the brand and product installed [[document reference]]."
+    ],
+    "result": "Status: {{ST_MEM10|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "MEM11",
+    "name": "Floor Insulation",
+    "pts": "EDGE measure",
+    "tab": "MA",
+    "intent": "The intent is to reduce the embodied carbon in the building by specifying floor insulation with relatively lower embodied carbon.",
+    "approach": [
+     "Value entered in the EDGE App: {{VAL_MEM11|@}}.",
+     "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
+    ],
+    "evidence": [
+     "Preliminary (design) stage: Drawings marking the type(s) of insulation specified [[document reference]].",
+     "Preliminary (design) stage: Building plans marking the area of major insulation types if more than one type of insulation is present [[document reference]].",
+     "Preliminary (design) stage: Manufacturer’s data sheets for the specified insulation [[document reference]].",
+     "Preliminary (design) stage: Bill of quantities with the specifications for the insulation materials highlighted [[document reference]].",
+     "Post-construction: Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions [[document reference]].",
+     "Post-construction: Manufacturer’s data sheets showing the brand and product name and insulating properties of the installed insulation [[document reference]].",
+     "Post-construction: Date-stamped photographs of the insulation during construction showing the product [[document reference]].",
+     "Post-construction: Purchase receipts showing the brand and product installed [[document reference]]."
+    ],
+    "result": "Status: {{ST_MEM11|@}}.",
     "preempt": []
    }
   ]

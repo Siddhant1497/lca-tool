@@ -256,7 +256,7 @@
     "tab": "SS",
     "intent": "Reduce runoff volume and improve water quality by replicating natural site hydrology.",
     "approach": [
-     "Percentile rainfall event managed on site: {{SS4_Pct|0.0%}} .",
+     "Percentile rainfall event managed on site (e.g. 85): {{SS4_Pct|#,##0.##}} percentile.",
      "Strategy: {{NOTE_SS_c4|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
     ],
     "evidence": [
@@ -449,6 +449,8 @@
     "intent": "Reach a minimum level of energy efficiency to reduce cost and GHG emissions.",
     "approach": [
      "Energy cost is {{EA_CostPct|0.0%}} and GHG emissions {{EA_GHGPct|0.0%}} below the ASHRAE 90.1-2016 Appendix G baseline.",
+     "Cost metric: percent PCI below PCIt (Appendix G report): {{EA_CostImp|0.0%}} .",
+     "GHG metric: percent PCI below PCIt (Appendix G report): {{EA_GHGImp|0.0%}} .",
      "Strategy: {{NOTE_EA_p2|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
     ],
     "evidence": [
@@ -558,7 +560,9 @@
     "tab": "EA",
     "intent": "Reduce the environmental and economic harm of fossil-fuel energy through renewable energy.",
     "approach": [
-     "Renewable energy share of total energy use: {{EA5_Pct|0.0%}} .",
+     "Tier 1 – on-site renewable energy, share of annual energy use: {{EA5_T1|0.0%}} .",
+     "Tier 2 – new off-site renewable energy, share: {{EA5_T2|0.0%}} .",
+     "Tier 3 – off-site renewable energy (Green-e or equivalent), share: {{EA5_T3|0.0%}} .",
      "Strategy: {{NOTE_EA_c5|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
     ],
     "evidence": [

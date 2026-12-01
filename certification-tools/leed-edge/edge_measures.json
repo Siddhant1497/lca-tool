@@ -1,0 +1,1058 @@
+[
+ {
+  "code": "EEM01",
+  "name": "Windows-to-Wall Ratio",
+  "category": "Energy",
+  "intent": "The sun is a powerful light source but is also a source of significant heat gain. Therefore, it is important to balance lighting and ventilation benefits of glazing with the impacts of heat gain on cooling needs and/or passive heating.",
+  "design": [
+   "EEM01 calculator and/or Calculation of “Glazing Area” and “Gross Facade Area” for each façade of the building, and the average area weighted WWR;",
+   "Elevation drawings showing glazing dimensions and general building dimensions."
+  ],
+  "post": [
+   "Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions;",
+   "As-built façade drawings;",
+   "Date-stamped photographs of the building interior and exterior showing all the elevations."
+  ]
+ },
+ {
+  "code": "EEM02",
+  "name": "Reflective Roof",
+  "category": "Energy",
+  "intent": "SRI defines how much visual light and heat is being reflected and not absorbed. Specifying a higher reflectance finish for the roof can reduce the cooling load in air-conditioned spaces and improve thermal comfort in non-air-conditioned spaces.",
+  "design": [
+   "Building plans and calculations marking the area of major roof types if more than one type of roof is present;",
+   "Building design drawings showing the roof finish(es). Where the finish is white, this measure may be awarded without further evidence when a data sheet is not available.",
+   "If finish is not white, provide one of the following with the solar reflectance Index of the roof surface clearly indicated,",
+   "Roof specifications;",
+   "Manufacturer’s data sheets, or https://heatisland.lbl.gov/resources/roof-coatings",
+   "Bill of quantities."
+  ],
+  "post": [
+   "Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions;",
+   "Date-stamped photographs of the roof(s) showing the claimed products on site;",
+   "Purchase receipts showing the installed products."
+  ]
+ },
+ {
+  "code": "EEM03",
+  "name": "Reflective Walls",
+  "category": "Energy",
+  "intent": "Specifying a higher SRI finish for the walls can reduce the cooling load in air-conditioned spaces and improve thermal comfort in non-air-conditioned spaces. Due to the reduction in surface temperature, the service life of the finish also improves, and the impact on the urban heat island effect10 can be reduced.",
+  "design": [
+   "Building plans or elevations highlighting the area of major external wall types if more than one type of external wall is present;",
+   "Building design drawings showing the wall finish(es). Where the finish is white, this measure may be awarded without further evidence",
+   "If finish is not white, provide one of the following with the solar reflectivity Index of the wall surface clearly indicated,",
+   "Wall specifications;",
+   "Manufacturer’s data sheets,",
+   "Bill of quantities."
+  ],
+  "post": [
+   "Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions;",
+   "Date-stamped photographs of the wall(s) showing the claimed products on site;",
+   "Purchase receipts showing the installed products."
+  ]
+ },
+ {
+  "code": "EEM04",
+  "name": "External Shading Devices",
+  "category": "Energy",
+  "intent": "External shading devices are provided on the building façade to protect the glazed elements (glass windows and doors) from direct solar radiation to reduce glare and to reduce radiant solar heat gain in cooling dominated climates. This method is more effective than internal shading devices such as blinds.",
+  "design": [
+   "All façade elevation drawings highlighting the provision of horizontal and vertical shading devices;",
+   "Window details clearly showing the depth of the shading device and the calculation of the proportion.",
+   "For alternative compliance path, an approved SRR from IFC is required."
+  ],
+  "post": [
+   "Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions;",
+   "Date-stamped photographs of all facades showing the shading devices on site;",
+   "Purchase receipts showing the installed products.",
+   "For alternative compliance path, an approved SRR from IFC is required."
+  ]
+ },
+ {
+  "code": "EEM05",
+  "name": "Insulation of Roof",
+  "category": "Energy",
+  "intent": "Insulation is used to prevent heat transmission from the external environment to the internal space (for warm climates) and from the internal space to the external environment (for cold climates). Insulation aids in the reduction of heat transmission by conduction11, so more insulation implies a lower U-value and better performance.",
+  "design": [
+   "Building plans highlighting the area of major roof types if more than one type of roof is present;",
+   "Detailed drawing(s) showing the layers of roof materials and any U-value specifications;",
+   "Calculation of overall roof U-value using either the calculator provided in the EDGE measure or external calculations;",
+   "Manufacturer’s data sheets for the specified building materials;",
+   "Bill of quantities with the specifications for any roof insulation materials clearly highlighted.",
+   "Laboratory certificate containing the Thermal Conductivity of the customized material should be provided as applicable."
+  ],
+  "post": [
+   "Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions;",
+   "Date-stamped photographs of the roof(s) taken during construction at a point when any insulation materials claimed were visible on site;",
+   "Purchase receipts showing the installed products."
+  ]
+ },
+ {
+  "code": "EEM06",
+  "name": "Insulation of Ground/Raised Floor Slab",
+  "category": "Energy",
+  "intent": "Insulation is used to prevent heat transmission from the external environment to the internal space (for warm climates) and from the internal space to the external environment (for cold climates). Insulation aids in the reduction of heat transmission by conduction14, so more insulation implies a lower U-value and better performance.",
+  "design": [
+   "Building plans highlighting the area of major on-grade floor slab types if more than one type is present;",
+   "Detailed drawing(s) showing the layers of on-grade floor slabs materials and any U-value specifications;",
+   "Calculation of overall on-grade floor slabs U-value using either the calculator provided in the EDGE measure or external calculations;",
+   "Manufacturer’s data sheets for the specified building materials;",
+   "Bill of quantities with the specifications for any floor insulation materials clearly highlighted.",
+   "Laboratory certificate containing the Thermal Conductivity of the customized material should be provided as applicable."
+  ],
+  "post": [
+   "Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions;",
+   "Date-stamped photographs of the floor(s) taken during construction at a point when any insulation materials claimed were visible on site; or Purchase receipts showing the installed products."
+  ]
+ },
+ {
+  "code": "EEM07",
+  "name": "Green Roof",
+  "category": "Energy",
+  "intent": "The presence of soil and vegetation on a roof provides insulation and shade, effectively reducing heat transfer through the roof. Additionally, transpiration from the vegetation contributes to a cooling effect.",
+  "design": [
+   "Building plans highlighting the area of green roof;",
+   "Section drawing(s) showing the layers of roof materials"
+  ],
+  "post": [
+   "Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions;",
+   "Date-stamped photographs of the green roof after installation;",
+   "Contractor invoice for As Built details of the installed roof."
+  ]
+ },
+ {
+  "code": "EEM08",
+  "name": "Insulation of Exterior Walls",
+  "category": "Energy",
+  "intent": "Insulation is used to prevent heat transmission from the external environment to the internal space (for warm climates) and from the internal space to the external environment (for cold climates). Insulation aids in the reduction of heat transmission by conduction18, so more insulation implies a lower U-value and better performance.",
+  "design": [
+   "Building plans highlighting the area of major exterior wall types if more than one type of wall is present;",
+   "Detailed drawing(s) showing the layers of exterior wall materials and any U-value specifications;",
+   "Calculation of overall exterior wall U-value using either the calculator provided in the EDGE measure or external calculations;",
+   "Manufacturer’s data sheets for the specified building materials showing the brand and product name and insulating properties of any insulation;",
+   "Bill of quantities with the specifications for any exterior wall insulation materials clearly highlighted.",
+   "Laboratory certificates containing the Thermal Conductivity of the customized materials should be provided."
+  ],
+  "post": [
+   "Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions;",
+   "Date-stamped photographs of the exterior wall(s) taken during construction at a point when any insulation materials claimed were visible on site;",
+   "Purchase receipts showing the installed products."
+  ]
+ },
+ {
+  "code": "EEM09",
+  "name": "Efficiency of Glass",
+  "category": "Energy",
+  "intent": "The benefits of glazing with lower U-values, are similar to the ones described in EEM05 – Insulation of Roofs. For glazing, the addition of a Low-E coating to glazing reduces the heat transfer from one side to the other by reflecting thermal energy.",
+  "design": [
+   "Manufacturer’s data sheets showing the U-value for the glass, the solar heat gain coefficient (SHGC) of the glass and VT;",
+   "A list of different types of windows included in the design (window schedule)."
+  ],
+  "post": [
+   "Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions;",
+   "Date-stamped photographs of the glazing units installed;",
+   "Purchase receipts showing the brand and product installed."
+  ]
+ },
+ {
+  "code": "EEM10",
+  "name": "Air Infiltration of Envelope",
+  "category": "Energy",
+  "intent": "By reducing air infiltration, the load on the air conditioning system may be reduced significantly.",
+  "design": [
+   "Drawings and/or specifications for airtightness to be confirmed during construction using a blower door test;",
+   "For each item below that is present in the building, show schematics/detailed drawings and manufacturer’s data sheets showing air flow ratings for all materials intended for use to achieve the airtightness:",
+   "Continuous air barrier on all exterior opaque surfaces (walls, roof, floor if raised) with airtightness ratings",
+   "Sealed window and door frames and joinery details",
+   "Sealed envelope penetrations (pipes, ducts, cables)",
+   "Sealed and taped envelope junctions (wall corners, wall and roof joints)",
+   "Self-closing external doors",
+   "Entrance vestibule",
+   "Air Curtains on external doors",
+   "Door Sweeps"
+  ],
+  "post": [
+   "Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions;",
+   "Provide whole building blower door test reports by accredited testing agencies showing air leakage rates in as-built conditions;",
+   "For each item below that is present in the building, provide date-stamped photographs taken during construction showing the make and model matching the specifications or data sheets as applicable:",
+   "Continuous air barrier on all exterior opaque surfaces",
+   "Sealed window and door frames and joinery details",
+   "Sealed envelope penetrations (pipes, ducts, cables)",
+   "Sealed and taped envelope junctions (wall corners, wall and roof joints)",
+   "Self-closing external doors",
+   "Entrance vestibule",
+   "Air Curtains on external doors",
+   "Door Sweeps",
+   "Purchase receipts for each applicable item showing the make and model matching the specifications or data sheets as applicable."
+  ]
+ },
+ {
+  "code": "EEM11",
+  "name": "Natural Ventilation",
+  "category": "Energy",
+  "intent": "A well-designed natural ventilation strategy can improve occupant comfort by providing access to fresh air as well as reducing cooling energy requirements, resulting in lower capital and maintenance costs.",
+  "design": [
+   "Typical floor plans for every floor showing the layouts of the naturally ventilated spaces and the location of openings",
+   "Calculations within or outside the EDGE App showing that the minimum natural ventilation requirements have been met.",
+   "For alternative compliance path, an approved SRR from IFC is required."
+  ],
+  "post": [
+   "Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions;",
+   "Date-stamped photographs showing that the plan layouts and location of openings as specified at the design stage have been constructed.",
+   "For alternative compliance path, an approved SRR from IFC is required."
+  ]
+ },
+ {
+  "code": "EEM12",
+  "name": "Ceiling Fans",
+  "category": "Energy",
+  "intent": "Ceiling fans increase air movement, aiding human comfort by promoting the evaporation of perspiration (evaporative cooling).",
+  "design": [
+   "Mechanical and electrical layout drawings showing the location and number of ceiling fans;",
+   "Manufacturer’s data sheets showing the energy consumption and diameter of ceiling fans selected."
+  ],
+  "post": [
+   "Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions;",
+   "Date-stamped photographs of the ceiling fan(s) taken during and after installation showing the make and model;",
+   "Purchase receipts for the ceiling fans showing the make and model."
+  ]
+ },
+ {
+  "code": "EEM13",
+  "name": "Cooling System Efficiency",
+  "category": "Energy",
+  "intent": "In many cases, a cooling system will not be fitted as part of the original build, which increases the risk that future occupants will deal with any insufficient cooling later by installing air-conditioning units that may be inefficient and are poorly sized and installed. By carefully designing the installation of an efficient cooling system into the building, the energy needed to deliver the requi",
+  "design": [
+   "Mechanical and electrical layout drawings showing the location of the external and internal components of the space cooling equipment for all floors;",
+   "Equipment Schedule or Manufacturer’s data sheets (with the project-specific info highlighted & noted) for the space cooling system specifying efficiency information.",
+   "For systems including more than one type or size of space cooling system, the design team must provide the weighted average efficiency calculations, calculated either within or outside the EDGE App."
+  ],
+  "post": [
+   "Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions;",
+   "Date-stamped photographs of the space cooling equipment taken during or after installation showing the make and model;",
+   "Purchase receipts for the space cooling equipment showing the make and model;",
+   "Contract with the management company showing the efficiency of the space cooling system, if the system is under separate management or off-site."
+  ]
+ },
+ {
+  "code": "EEM14",
+  "name": "Variable Speed Drives",
+  "category": "Energy",
+  "intent": "The aim is to encourage the project team to specify VSDs, as energy consumption will be reduced, and therefore the utility costs. VSD fans offer improved system reliability and process control.",
+  "design": [
+   "Mechanical and electrical layout drawings/documents highlighting the use of VSDs;",
+   "Manufacturer’s data sheets for the mechanical equipment showing VSD specifications."
+  ],
+  "post": [
+   "Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions;",
+   "Date-stamped photographs of the equipment with VSD(s) taken during or after installation showing the make and model;",
+   "Purchase receipts for the equipment with VSD(s) showing the make and model."
+  ]
+ },
+ {
+  "code": "EEM15",
+  "name": "Fresh Air Pre-Conditioning System",
+  "category": "Energy",
+  "intent": "Reducing the temperature difference between the outside air entering the building and the inside conditioned air helps to reduce the load on the space conditioning system. This helps to reduce fossil fuel consumption, and lower operating costs.",
+  "design": [
+   "Mechanical and electrical drawings showing the location of the pre-conditioning system, such as a heat recovery wheel, and indicating the percentage (%) of total air passing through the system;",
+   "Manufacturer’s data sheets for the device specifying the Temperature Transfer Efficiency (TTE);",
+   "A calculation to demonstrate efficiency in case the manufacturer’s data does not specify the TTE."
+  ],
+  "post": [
+   "Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As Built conditions",
+   "Photos / Evidence of at least two TTE conducted on-site (Only in the case of TTE information that is not available);",
+   "Date-stamped photographs of the installed device showing the make and model;",
+   "Purchase receipts for the device showing the make and model."
+  ]
+ },
+ {
+  "code": "EEM16",
+  "name": "Space Heating System Efficiency",
+  "category": "Energy",
+  "intent": "Globally, space heating is one of the largest energy uses in buildings and often it is provided with fossil fuels. The specification of an efficient space heating system will reduce the energy required to satisfy the heating load for a building, and the resulting emissions.",
+  "design": [
+   "Mechanical and electrical layout drawings showing the location of the external and internal components of the space heating equipment for all floors;",
+   "Equipment Schedule or Manufacturer’s data sheets (with the project-specific info highlighted & noted) for the space heating system specifying efficiency information.",
+   "For systems including more than one type or size of space heating system, the design team must provide the weighted average efficiency calculations, calculated either within or outside the EDGE App."
+  ],
+  "post": [
+   "Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions;",
+   "Date-stamped photographs of the space heating equipment taken during or after installation showing the make and model;",
+   "Purchase receipts for the space heating equipment showing the make and model;",
+   "Contract with the management company showing the efficiency of the space heating system if the system is under separate management or off-site."
+  ]
+ },
+ {
+  "code": "EEM17",
+  "name": "Room Heating Controls with Thermostatic Valves",
+  "category": "Energy",
+  "intent": "The intent of this measure is to reduce space heating demand. Space heating with radiators is typically provided in buildings with a central heating plant or district heating supply.",
+  "design": [
+   "Mechanical system schematics showing the make and model, specifications, and location of the thermostatic radiator valves in the building;",
+   "Manufacturer’s data sheets for the thermostatic radiator valves specified."
+  ],
+  "post": [
+   "Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions;",
+   "Date-stamped photographs of the installed thermostatic valves showing the make and model;",
+   "Purchase receipts for the thermostatic valves showing the make and model."
+  ]
+ },
+ {
+  "code": "EEM18",
+  "name": "Domestic Hot Water",
+  "category": "Energy",
+  "intent": "Providing hot water with high efficiency will reduce fuel consumption and related carbon emissions from water heating.",
+  "design": [
+   "Mechanical and electrical layout drawings showing the location of the water heating equipment for all floors, clearly showing any solar or heat pump water heaters;",
+   "In the case of solar water heating, briefly describe the system including the type of solar collector, the capacity of the storage tank of the boiler and its location, and the size, orientation and installed angle of the panels.",
+   "Equipment Schedule or Manufacturer’s data sheets (with the project-specific info highlighted & noted) for the water heating system(s) specifying efficiency information.",
+   "For systems including more than one type or size of water heating system, the design team must provide the weighted average efficiency calculations, calculated either within or outside the EDGE App."
+  ],
+  "post": [
+   "Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions;",
+   "Date-stamped photographs of the water heating equipment taken during or after installation showing the make and model;",
+   "Purchase receipts for the water heating equipment showing the make and model."
+  ]
+ },
+ {
+  "code": "EEM19",
+  "name": "Domestic Hot Water Preheating System",
+  "category": "Energy",
+  "intent": "Recovering waste heat to preheat the water supplied to the hot water system helps buildings to reduce the design capacity of water heaters, and lower associated fossil fuel consumption, operating costs, and pollutant emissions. For example, hospitals that use a power generator as a significant source of electricity and energy for hot water can reap benefits from the use of heat recovery systems su",
+  "design": [
+   "Mechanical and electrical layout drawings showing the location and specifications of the water preheating technology, such as heat recovery from gray water or laundry wastewater, chiller or generator;",
+   "Manufacturer’s data sheets for the recovery technology used and its efficiency;",
+   "Calculations demonstrating that the waste heat covers the percentage of the demand for hot water calculated by the EDGE app."
+  ],
+  "post": [
+   "Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions;",
+   "Date-stamped photographs of the heat recovery equipment taken during or after installation showing the make and model;",
+   "Purchase receipts for the heating recovery equipment showing the make and model."
+  ]
+ },
+ {
+  "code": "EEM20",
+  "name": "Economizers",
+  "category": "Energy",
+  "intent": "Cooling energy use can be reduced in buildings when outside air conditions are suitable to cool the building with little or no need for mechanical cooling.",
+  "design": [
+   "System schematics showing the location, brand and model of the economizers;",
+   "Manufacturer’s data sheets for the economizers specified."
+  ],
+  "post": [
+   "Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions;",
+   "Date-stamped photographs of the economizers taken during or after installation showing the make and model;",
+   "Purchase receipts for the economizers showing the make and model."
+  ]
+ },
+ {
+  "code": "EEM21",
+  "name": "Demand control ventilation using CO2 sensors",
+  "category": "Energy",
+  "intent": "Mechanical ventilation introduces fresh air into the space. By installing CO2 sensors in core areas, mechanical ventilation can be switched off when it is not required, thus consuming lesser energy.",
+  "design": [
+   "HVAC layout drawings showing the location of the CO2 sensors for the ventilation system including the mounting height;",
+   "Manufacturer specifications of the sensors."
+  ],
+  "post": [
+   "Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions;",
+   "Date-stamped photographs of the CO2 sensors taken during or after installation showing the make and model;",
+   "Purchase receipts for the CO2 sensors showing the make and model."
+  ]
+ },
+ {
+  "code": "EEM22",
+  "name": "Efficient Lighting for Internal Areas",
+  "category": "Energy",
+  "intent": "Efficient lamps, that produce more light with less power compared to standard incandescent bulbs, reduce the building’s energy use for lighting. Due to the reduction in waste heat from efficient lamps, heat gains to the space are also lowered, which in turn reduces cooling requirements.",
+  "design": [
+   "Electrical layout drawings showing the location and type of all interior lighting fixtures;",
+   "Lighting schedule listing the type and number of lamps specified for all fixtures;",
+   "Manufacturer’s data sheets or calculations showing that the lamps meet the minimum lumens per watt threshold."
+  ],
+  "post": [
+   "Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions;",
+   "Date-stamped photographs of the installed lighting; it is not necessary to take photos of every single installed lamp, but the auditor is responsible for checking and verifying a reasonable proportion;",
+   "Purchase receipts for the lighting",
+   "For Core & Shell subprojects, the signed tenants fit out guides for commercial buildings / binding lease agreements or similar provisions."
+  ]
+ },
+ {
+  "code": "EEM23",
+  "name": "Efficient Lighting for External Areas",
+  "category": "Energy",
+  "intent": "Same as EEM22 – Efficient Lighting for Internal Areas.",
+  "design": [
+   "Electrical layout drawings showing the location and type of all interior lighting fixtures;",
+   "Lighting schedule listing the type and number of lamps specified for all fixtures;",
+   "Manufacturer’s data sheets or calculations showing that the lamps meet the minimum lumens per watt threshold."
+  ],
+  "post": [
+   "Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions;",
+   "Date-stamped photographs of the installed lighting; it is not necessary to take photos of every single installed lamp, but the auditor is responsible for checking and verifying a reasonable proportion;",
+   "Purchase receipts for the lighting",
+   "For Core & Shell subprojects, the signed tenants fit out guides for commercial buildings / binding lease agreements or similar provisions."
+  ],
+  "note": "Compliance guidance same as EEM22"
+ },
+ {
+  "code": "EEM24",
+  "name": "Lighting Controls",
+  "category": "Energy",
+  "intent": "By installing lighting controls in rooms, lighting usage is reduced. Occupancy sensors reduce the possibility for lights to be left on when the room is unoccupied and photoelectric sensors reduce it when sufficient natural light is available.",
+  "design": [
+   "Electrical layout drawings showing the location and type of all lighting controls;",
+   "Lighting schedule listing the specifications for all controls, if applicable;",
+   "Manufacturer’s data sheets for the lighting controls."
+  ],
+  "post": [
+   "Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions;",
+   "Date-stamped photographs of the installed controls; it is not necessary to take photos of every single installed control, but the auditor is responsible for checking and verifying a reasonable proportion;",
+   "Purchase receipts for the controls."
+  ]
+ },
+ {
+  "code": "EEM25",
+  "name": "Skylights",
+  "category": "Energy",
+  "intent": "The intent of this measure is to reduce the use of electricity for artificial lighting by using natural daylight while accounting for the effect of skylights in the thermal loads. The use of daylight for lighting interior spaces requires only a part of the roof to be transparent and can save significant amounts of electricity usage for lighting, especially in spaces that are used mostly in the day",
+  "design": [
+   "Building plans and sections showing the Daylight Zones with the location and size of skylight(s) and any obstructions;",
+   "Manufacturer’s data sheets showing the U-value for the skylight (including glass and frame) and the solar heat gain coefficient (SHGC) of the glass;",
+   "Lighting plans showing the photosensitive lighting controls in the Daylight Zones."
+  ],
+  "post": [
+   "Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions;",
+   "Date-stamped photographs of the installed skylights and associated photosensitive lighting controls;",
+   "Purchase receipts for the skylights and associated photosensitive lighting controls."
+  ]
+ },
+ {
+  "code": "EEM26",
+  "name": "Demand Control Ventilation for Parking using CO Sensors",
+  "category": "Energy",
+  "intent": "Mechanical ventilation introduces fresh air into the space. By installing CO sensors in at least 70% of the parking areas, mechanical ventilation shall be switched off when it is not required, thus consuming lesser energy.",
+  "design": [
+   "HVAC layout drawings showing the location of the CO sensors for the parking ventilation system including the mounting height;",
+   "Manufacturer specifications of the sensors."
+  ],
+  "post": [
+   "Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions;",
+   "Date-stamped photographs of the CO sensors taken during or after installation showing the make and model;",
+   "Purchase receipts for the CO sensors showing the make and model."
+  ]
+ },
+ {
+  "code": "EEM27",
+  "name": "Insulation for Cold Storage Envelope",
+  "category": "Energy",
+  "intent": "Minimize the energy consumed by refrigeration rooms installed in industrial and retail buildings, to reduce the operational emissions and costs.",
+  "design": [
+   "Plans of the cold storage space highlighting the envelope elements such as types of wall, floor slab, roof, and glass;",
+   "Detailed drawing(s) showing the materials used in the envelope with U-value specifications;",
+   "Calculations of U-value for each element;",
+   "Manufacturer’s data sheets for the specified insulation and glass showing the brand and product name and insulating properties."
+  ],
+  "post": [
+   "Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions;",
+   "Date-stamped photographs of the envelope elements taken during construction at a point when any insulation materials claimed were visible on site;",
+   "Purchase receipts showing the installed products."
+  ]
+ },
+ {
+  "code": "EEM28",
+  "name": "Efficient Refrigeration for Cold Storage",
+  "category": "Energy",
+  "intent": "Minimize the energy consumed by refrigeration equipment installed in the buildings, such as supermarkets and small food retail, to reduce the operational emissions and costs.",
+  "design": [
+   "Summary list of the refrigerated cases to be installed in the building, including quantity, energy use, and proof of certification by Energy Star, EU Energy Efficiency Labeling Scheme, Energy Technology Product List (ETL), or equivalent;",
+   "Manufacturer’s specifications of the refrigerators/freezers."
+  ],
+  "post": [
+   "Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions;",
+   "Date-stamped photographs of the installed refrigerators/freezers showing the make and model;",
+   "Purchase receipts for the refrigerators/freezers showing the make and model."
+  ]
+ },
+ {
+  "code": "EEM29",
+  "name": "Efficient Refrigerators and Clothes Washing Machines",
+  "category": "Energy",
+  "intent": "Minimize the energy consumed by refrigerators and clothes washing machines installed.",
+  "design": [
+   "Summary list of the refrigerators and clothes washing machines to be installed in the building, including quantity, energy use, and proof of certification by Energy Star, EU Energy Efficiency Labeling Scheme, Energy Technology Product List (ETL), or equivalent;",
+   "Manufacturer’s specifications of the refrigerators and clothes washing machines."
+  ],
+  "post": [
+   "Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions;",
+   "Date-stamped photographs of the installed refrigerators and clothes washing machines showing the make and model;",
+   "Purchase receipts for the refrigerators and clothes washing machines showing the make and model."
+  ]
+ },
+ {
+  "code": "EEM30",
+  "name": "Submeters for Heating and/or Cooling Systems",
+  "category": "Energy",
+  "intent": "The intent is to reduce the energy used for space conditioning by increasing the awareness of it.",
+  "design": [
+   "Electrical drawings/specifications showing the type of electricity meters and the connection with the mains;",
+   "Manufacturer’s data sheets of the meters;",
+   "Technical specifications for an equivalent online system."
+  ],
+  "post": [
+   "Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions;",
+   "Date-stamped photographs of the installed meters showing the make and model;",
+   "Purchase receipts for the meters showing the make and model;",
+   "Purchase receipts for subscription(s) to an equivalent online system."
+  ]
+ },
+ {
+  "code": "EEM31",
+  "name": "Smart Meters for Energy",
+  "category": "Energy",
+  "intent": "In residential subprojects, the objective is to decrease energy demand by promoting greater awareness of energy consumption. Smart meters enable end-users to gain a better understanding of their energy usage and actively participate in responsible energy management within the building.",
+  "design": [
+   "Electric drawings/specifications showing the make and model of the smart energy meters and the connection with the electric system;",
+   "Manufacturer’s data sheets of the meters;",
+   "Technical specifications for an equivalent online system."
+  ],
+  "post": [
+   "Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions;",
+   "Date-stamped photographs of the installed meters showing the make and model;",
+   "Purchase receipts for the meters showing the make and model;",
+   "Purchase receipts for subscription(s) to an equivalent online system."
+  ]
+ },
+ {
+  "code": "EEM32",
+  "name": "Power Factor Corrections",
+  "category": "Energy",
+  "intent": "Power factor correction (PFC) refers to a set of techniques employed to enhance the power factor and power quality of a device or system. The primary objective of PFC is to improve energy efficiency and reduce electricity expenses by adjusting the power factor to a value closer to 1.",
+  "design": [
+   "Electrical drawings/specifications including the make and model of the power factor correction devices;",
+   "Manufacturer’s specifications of the power correction devices."
+  ],
+  "post": [
+   "Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions;",
+   "Date-stamped photographs of the installed power factor correction devices showing the make and model;",
+   "Purchase receipts for the power factor correction devices showing the make and model."
+  ]
+ },
+ {
+  "code": "EEM33",
+  "name": "Onsite Renewable Energy",
+  "category": "Energy",
+  "intent": "The intent of this measure is to reduce the use of electricity generated from fossil fuels such as coal and gas. The use of renewable energy reduces the primary energy, e.g.",
+  "design": [
+   "Briefly describe the system type",
+   "Supporting calculation showing the proposed system will deliver sufficient electricity to achieve the claimed proportion of total demand, including product efficiency and system size;",
+   "Manufacturer’s data sheets for the proposed system including peak and average production wattage."
+  ],
+  "post": [
+   "Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions;",
+   "Date-stamped photographs of the installed system;",
+   "Purchase receipts of the system;",
+   "Contract with the energy management company if the system is owned by a third party."
+  ]
+ },
+ {
+  "code": "EEM34",
+  "name": "Additional Energy Savings Measures",
+  "category": "Energy",
+  "intent": "The intent of this measure is to invite project teams to save energy using strategies and technologies beyond the measures listed in EDGE.",
+  "design": [
+   "Drawings showing the design intent;",
+   "Evidence and calculations showing the percentage of energy savings compared to the EDGE baseline;",
+   "Approved SRR documentation from IFC."
+  ],
+  "post": [
+   "Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions; and/or",
+   "Date-stamped photographs of the installed system; and/or",
+   "Purchase receipts of the system; and/or",
+   "Contract documents if the system is owned by a third party;",
+   "Approved SRR documentation from IFC."
+  ]
+ },
+ {
+  "code": "EEM35",
+  "name": "Offsite Renewable Energy Procurement",
+  "category": "Energy",
+  "intent": "Investment in off-site renewable energy supports the creation of new clean energy resources on the electrical grid. This allows project teams to access renewable energy even if they are in a dense urban environment and do not have sufficient open space or solar access to generate energy on site.",
+  "design": [
+   "No documentation is required at the design stage."
+  ],
+  "post": [
+   "Copy of contract or other formal document stating the quantity and term of renewable energy provided to the project;",
+   "Description of the form of renewable energy that is procured and its origin or project name;",
+   "Documentation that it meets the definition of any applicable local authority."
+  ]
+ },
+ {
+  "code": "EEM36",
+  "name": "Carbon Offsets",
+  "category": "Energy",
+  "intent": "Investing in carbon offsets reduces the net impact of building construction and operations on the atmosphere. By putting a value on carbon emissions reduction, the market is incentivized to implement additional measures to mitigate carbon emissions impact.",
+  "design": [
+   "No documentation is required at the design stage."
+  ],
+  "post": [
+   "Documentation of the carbon offset provider, stating formal certification or other third-party verification by an appropriate authority;",
+   "Description of carbon offset project, including the methods by which carbon reductions are made;",
+   "Copy of contract or other formal document stating the number of offsets procured in equivalent metric tons of CO2."
+  ]
+ },
+ {
+  "code": "EEM37",
+  "name": "Low Impact Refrigerants",
+  "category": "Energy",
+  "intent": "Conventional refrigerants have high Global Warming Potential (GWP), and refrigerants that end up in the atmosphere through leakage or mismanagement at the end of life have a disproportionate impact on global warming. The intent of this measure is to reduce the amount of conventional refrigerants being used in buildings.",
+  "design": [
+   "Documentation of the proposed system sizes for all equipment types in the building that use refrigerants including refrigerators, freezers, or air conditioning systems,",
+   "The types and amounts of refrigerant charge for these systems;",
+   "The associated global warming potential."
+  ],
+  "post": [
+   "Documents from the design stage if not already submitted. Include any updates made to the design stage documents to clearly reflect as-built conditions;",
+   "Date-stamped photographs of the system",
+   "Purchase receipts of the system and refrigerants."
+  ]
+ },
+ {
+  "code": "WEM01",
+  "name": "Water-efficient Showerheads",
+  "category": "Water",
+  "intent": "The intention of this measure is to reduce shower water consumption.",
+  "design": [
+   "Plumbing drawings/specifications including make, model, and flow rate of the showerhead(s);",
+   "Manufacturer’s data sheets for the specified showerhead(s) confirming the flow rate at a standard pressure of 3 bar."
+  ],
+  "post": [
+   "Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions;",
+   "On site test results using actual water pressure on site, which will supersede the standard design flow rate values; with average flow rate sampled from multiple locations, floors, or units, as applicable, measured at the highest flow per minute, using a timer and a measurement container;",
+   "Date-stamped photographs of the showerhead(s) taken during or after installation showing the make and model;",
+   "Purchase receipts for the showerheads showing the make and model."
+  ]
+ },
+ {
+  "code": "WEM02",
+  "name": "Water-efficient Faucets for all Bathrooms",
+  "category": "Water",
+  "intent": "The intention of this measure is to reduce water consumption from faucets.",
+  "design": [
+   "Plumbing drawings/specifications including make, model, and flow rate of the washbasin faucet(s);",
+   "Manufacturer’s data sheets for the specified faucet(s)/flow aerator(s) confirming the flow rate at a standard pressure of 3 bar."
+  ],
+  "post": [
+   "Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions;",
+   "On site test results using actual water pressure on site, which will supersede the standard design flow rate values; with average flow rate sampled from multiple locations, floors, or units, as applicable, measured at the highest flow per minute, using a timer and a measurement container;",
+   "Date-stamped photographs of the faucet(s) taken during or after installation showing the make and model;",
+   "Purchase receipts for the faucet(s) showing the make and model."
+  ]
+ },
+ {
+  "code": "WEM04",
+  "name": "Efficient Water Closets for All Bathrooms",
+  "category": "Water",
+  "intent": "The intention of this measure is to reduce water consumption with the use of efficient water closets.",
+  "design": [
+   "Plumbing drawings/specifications including make, model and flush volumes of water closet(s);",
+   "Manufacturer’s data sheets for the specified water closet(s) with information on the flush volume of the main and reduced flushes."
+  ],
+  "post": [
+   "Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions;",
+   "Date-stamped photographs of the water closet(s) taken during or after installation showing the make and model;",
+   "Purchase receipts for the water closet(s) showing the make and model."
+  ]
+ },
+ {
+  "code": "WEM06",
+  "name": "Water Efficient Bidet",
+  "category": "Water",
+  "intent": "The intention of this measure is to reduce water consumption with the use of water efficient bidets.",
+  "design": [
+   "Plumbing drawings/specifications including make, model and flush volumes of water closet(s) and bidets;",
+   "Manufacturer’s data sheets for water closet(s) with information on the flush volume of the main and reduced flushes."
+  ],
+  "post": [
+   "Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions;",
+   "Date-stamped photographs of the water closet(s) taken during or after installation showing the make and model;",
+   "Purchase receipts for the water closet(s) showing the make and model."
+  ]
+ },
+ {
+  "code": "WEM07",
+  "name": "Water Efficient Urinals",
+  "category": "Water",
+  "intent": "The intention of this measure is to reduce water demand with the use of water efficient urinals.",
+  "design": [
+   "Plumbing drawings/specifications including make, model and flush volume of the urinal(s);",
+   "Manufacturer’s data sheets for urinal(s) with information on the flush volume."
+  ],
+  "post": [
+   "Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions;",
+   "Date-stamped photographs of the urinal(s) taken during or after installation showing the make and model;",
+   "Purchase receipts for the urinal(s) showing the make and model."
+  ]
+ },
+ {
+  "code": "WEM08",
+  "name": "Water-efficient Faucets for Kitchen Sinks",
+  "category": "Water",
+  "intent": "The intention of this measure is to reduce water consumption with the use of water efficient faucets for kitchen sinks. Hot water demand will also be reduced, thereby reducing energy consumption for heating the water.",
+  "design": [
+   "Plumbing drawings/specifications including make, model and flow rate of kitchen faucet(s) or flow restrictor(s);",
+   "Manufacturer’s data sheets for faucet(s)/flow restrictor(s) confirming the flow rate at 3 bar."
+  ],
+  "post": [
+   "Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions;",
+   "On site test results by the auditor of the flow rate at the highest flow per minute, using a timer and a measurement container;",
+   "Date-stamped photographs of the faucet(s) or flow restrictor(s) taken during or after installation showing the make and model;",
+   "Purchase receipts for the faucet(s) or flow restrictor(s) showing the make and model."
+  ]
+ },
+ {
+  "code": "WEM09",
+  "name": "Water Efficient Dishwashers",
+  "category": "Water",
+  "intent": "Minimize the water consumed by the dishwashers installed in the building.",
+  "design": [
+   "Summary of the dishwasher(s) to be installed in the building, including quantity and proof of maximum water use;",
+   "Specifications from manufacturer on water use per dishwashing cycle."
+  ],
+  "post": [
+   "Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions;",
+   "Updated summary of dishwasher(s) installed in the building including quantity, manufacturer, and model;",
+   "Proof of maximum water consumption from manufacturer;",
+   "Date-stamped photographs of the dishwasher(s) taken during or after installation showing the make and model;",
+   "Purchase receipts for the dishwashers showing the make and model."
+  ]
+ },
+ {
+  "code": "WEM10",
+  "name": "Water Efficient Pre-Rinse Spray Valves for Kitchen",
+  "category": "Water",
+  "intent": "The intention of this measure is to reduce water consumption with the use of pre-rinse spray valves in kitchens. Pre-rinse spray valves are designed to remove food waste from dishes prior to dishwashing.",
+  "design": [
+   "Plumbing drawings/specifications including make, model, and flow rate of the pre-rinse valve(s);",
+   "Manufacturer’s data sheets for pre-rinse valve(s) confirming the flow rate at a standard pressure of 3 bar."
+  ],
+  "post": [
+   "Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions;",
+   "On site test results by the auditor of the flow rate at the highest flow per minute, using a timer and a measurement container;",
+   "Date-stamped photographs of the pre-rinse valve(s) taken during or after installation showing the make and model;",
+   "Purchase receipts for the pre-rinse valve(s) showing the make and model."
+  ]
+ },
+ {
+  "code": "WEM11",
+  "name": "Water Efficient Washing Machine",
+  "category": "Water",
+  "intent": "Using high efficient front-loading washing machines reduces the water used for laundry. Other benefits, of high efficient washing machines, include energy saving due to the reduction of hot water use, better performance in cleaning the clothes, reduce fabric wear, and usually less detergent use.",
+  "design": [
+   "Plumbing drawings/specifications including make, model, and flow rate of the washing machines;",
+   "Manufacturer’s data sheets for washing machines confirming the standard water use per cycle."
+  ],
+  "post": [
+   "Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions;",
+   "On site verification of the model by the auditor;",
+   "Date-stamped photographs of the washing machines taken during or after installation showing the make and model;",
+   "Purchase receipts for the washing machines showing the make and model."
+  ]
+ },
+ {
+  "code": "WEM12",
+  "name": "Swimming Pool Covers",
+  "category": "Water",
+  "intent": "The intention is to prevent heat and water lost through evaporation from the surface of the pool. The use of a cover for the entire pool(s) can reduce the use of fresh water from the municipal supply as well as heating energy for heating the pool.",
+  "design": [
+   "Sizing calculations and manufacturer’s data sheets for pool cover(s) to fit the entire pool(s)."
+  ],
+  "post": [
+   "Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions;",
+   "Date-stamped photographs of the installed pool cover(s);",
+   "Purchase receipts for the pool cover(s)."
+  ]
+ },
+ {
+  "code": "WEM13",
+  "name": "Water Efficient Landscape Irrigation",
+  "category": "Water",
+  "intent": "Water-efficient outdoor landscaped areas can reduce the use of fresh water from the municipal supply, as well as fertilizers and maintenance costs, while preserving the habitat of plants and wildlife. Areas where irrigation systems are not permanently installed or eligible xeriscape shall be excluded from the calculation of the total irrigated area.",
+  "design": [
+   "A landscape plan showing the zoning for plants and the type of plants used, highlighting native species and the irrigation system selected;",
+   "Description of the water requirements in landscaped areas;",
+   "Calculation of the landscape water consumption in liters/m²/day.",
+   "Note that protected green areas cannot be counted towards landscaped areas.",
+   "Intentionally planted xeriscapes can claim low water use with an ecologist or a landscape specialist report."
+  ],
+  "post": [
+   "Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions;",
+   "Date-stamped photographs of the planted species, landscaping area and irrigation system if applicable;",
+   "Purchase receipts for the vegetation and irrigation system if applicable."
+  ]
+ },
+ {
+  "code": "WEM14",
+  "name": "Rainwater Harvesting System",
+  "category": "Water",
+  "intent": "This measure aims to reduce the use of fresh water from the municipal supply.",
+  "design": [
+   "A system schematic showing the collection area, feed pipes and storage tank;",
+   "Sizing calculations for the rainwater harvesting system.",
+   "EDGE assumes that the rainwater is being used within the building to replace potable water use. If the harvested rainwater is being used only to irrigate the landscape, the project team shall demonstrate that (1) there is need for irrigation with municipal water (in addition to just natural rainwater) and (2) that the plumbing layout shows that the recycled water will be directed to this use."
+  ],
+  "post": [
+   "Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions;",
+   "Date-stamped photographs of the installed rainwater harvesting system and dual piping;",
+   "Purchase receipts for the rainwater harvesting/storage system.",
+   "If the harvested rainwater is being used for landscape, provide date-stamped photographs that show the piping system connected to the irrigation system."
+  ]
+ },
+ {
+  "code": "WEM15",
+  "name": "Wastewater Treatment and Recycling System",
+  "category": "Water",
+  "intent": "By recycling the black or gray water, the use of fresh water from the municipal supply can be reduced. The load on the local water and sewage infrastructure is also reduced.",
+  "design": [
+   "A schematic layout of the system showing the plumbing including the dual plumbing lines;",
+   "Manufacturer’s data sheets of the specified gray water treatment plant;",
+   "Calculations including the following:",
+   "Designed capacity of the gray water treatment system in m3/day. ii. Quantity of gray water available daily to recycle in liters/day. iii. Efficiency of the gray water system to produce treated water in liters/day. iv. Water balance chart."
+  ],
+  "post": [
+   "Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions;",
+   "Date-stamped photographs of the installed system;",
+   "Purchase receipts for the water treatment and storage system;",
+   "Contract documents with the management company if the system is centralized or off-site."
+  ]
+ },
+ {
+  "code": "WEM16",
+  "name": "Condensate Water Recovery",
+  "category": "Water",
+  "intent": "By recovering the condensate water from HVAC equipment, the use of fresh water from the municipal supply can be reduced.",
+  "design": [
+   "Calculations for condensate water recovery specifying cooling load and water collected in liters per day;",
+   "Hydraulic layout showing the location and technology of the recovery, collection, and reuse components. Boulware, B. Environmental leader magazine. Air Conditioning Condensate Recovery, January 15, 2013."
+  ],
+  "post": [
+   "Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions;",
+   "Date-stamped photographs of installed system;",
+   "Purchase receipts for the condensate recovery system."
+  ]
+ },
+ {
+  "code": "WEM17",
+  "name": "Smart Meters for Water",
+  "category": "Water",
+  "intent": "The intent is to reduce demand by increasing awareness of consumption and improving monitoring. Smart water meters allow end-users to participate in responsible water usage within the building and prevent unnoticed waste.",
+  "design": [
+   "Plumbing drawings/specifications including the make and model of smart meters and the connection with the water supply system, or an equivalent system online;",
+   "Manufacturer’s specifications of the smart meters."
+  ],
+  "post": [
+   "Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions;",
+   "Date-stamped photographs of the installed smart water meters showing the make and model;",
+   "Purchase receipts for the smart water meters showing the make and model;",
+   "Purchase receipts of subscription(s) to the equivalent online system."
+  ]
+ },
+ {
+  "code": "MEM01",
+  "name": "Bottom Floor Construction",
+  "category": "Materials",
+  "intent": "The intent is to reduce the embodied carbon in the building by specifying floor types with lower embodied carbon than a typical floor slab.",
+  "design": [
+   "Floor sections showing the materials and thicknesses of the floor type(s);",
+   "Building plans marking the area of major floor types if more than one type of floor is present;",
+   "Manufacturer’s data sheets for the specified building materials;",
+   "Bill of quantities with the floor slab specifications clearly highlighted."
+  ],
+  "post": [
+   "Documents from the design stage if not already submitted. Include any updates made to the design stage documents to clearly reflect as-built conditions;",
+   "Geolocated and date-stamped photographs of the floor slabs taken during construction showing the claimed products on site;",
+   "Purchase receipts showing the installed products."
+  ]
+ },
+ {
+  "code": "MEM02",
+  "name": "Intermediate Floor Construction",
+  "category": "Materials",
+  "intent": "The intent is to reduce the embodied carbon in the building by specifying floor types with lower embodied carbon than a typical floor slab.",
+  "design": [
+   "Floor sections showing the materials and thicknesses of the floor(s);",
+   "Building plans marking the area of major floor types if more than one type of floor is present;",
+   "Manufacturer’s data sheets for the specified building materials;",
+   "Bill of quantities with the floor slab specifications clearly highlighted."
+  ],
+  "post": [
+   "Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions;",
+   "Geolocated and date-stamped photographs of the floor slabs taken during construction showing the claimed products on site and its thickness;",
+   "Purchase receipts showing the installed products."
+  ]
+ },
+ {
+  "code": "MEM03",
+  "name": "Floor Finish",
+  "category": "Materials",
+  "intent": "The intent is to reduce the embodied carbon in the building by specifying floor finishes with lower embodied carbon than a typical floor finish.",
+  "design": [
+   "Drawings showing the flooring specifications selected;",
+   "Building plans highlighting the area of major flooring types if more than one type of flooring is present;",
+   "Manufacturer’s data sheets for the specified building materials;",
+   "Bill of quantities with the specifications for the flooring materials clearly highlighted."
+  ],
+  "post": [
+   "Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions;",
+   "Geolocated and date-stamped photographs of the flooring during or after installation showing the claimed products on site;",
+   "Purchase receipts showing the installed products."
+  ]
+ },
+ {
+  "code": "MEM04",
+  "name": "Roof Construction",
+  "category": "Materials",
+  "intent": "The intent is to reduce the embodied carbon in the building by specifying roof types with lower embodied carbon than a typical roof slab.",
+  "design": [
+   "Roof sections showing the materials and thicknesses of the roof(s);",
+   "Building plans marking the area of major roof types if more than one type of roof is present;",
+   "Manufacturer’s data sheets for the specified building materials;",
+   "Bill of quantities with the roof material specifications clearly highlighted."
+  ],
+  "post": [
+   "Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions;",
+   "Geolocated and date-stamped photographs of the roof(s) taken during construction showing the claimed products on site and its thickness;",
+   "Purchase receipts showing the installed products."
+  ]
+ },
+ {
+  "code": "MEM05",
+  "name": "Exterior Walls",
+  "category": "Materials",
+  "intent": "The intent is to reduce the embodied carbon in the building by specifying exterior wall types with lower embodied carbon than a typical exterior wall.",
+  "design": [
+   "Drawings of the external wall sections;",
+   "Building plans or elevations highlighting the area of major external wall types if more than one type of external wall is present;",
+   "Manufacturer’s data sheets for the specified building materials;",
+   "Bill of quantities with the specifications for the materials used for the walls clearly highlighted."
+  ],
+  "post": [
+   "Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions;",
+   "Geolocated and date-stamped photographs of the walls taken during construction showing the claimed products on site and its thickness;",
+   "Purchase receipts showing the installed products."
+  ]
+ },
+ {
+  "code": "MEM06",
+  "name": "Interior Walls",
+  "category": "Materials",
+  "intent": "The intent is to reduce the embodied carbon in the building by specifying interior wall types with lower embodied carbon than a typical interior wall.",
+  "design": [
+   "Drawings of the internal wall sections;",
+   "Building plans or elevations highlighting the area of major internal wall types if more than one type of internal wall is present;",
+   "Manufacturer’s data sheets for the specified building materials;",
+   "Bill of quantities with the specifications for the materials used for the walls clearly highlighted."
+  ],
+  "post": [
+   "Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions;",
+   "Geolocated and date-stamped photographs of the walls taken during construction showing the claimed products on site and its thickness;",
+   "Purchase receipts showing the installed products."
+  ]
+ },
+ {
+  "code": "MEM07",
+  "name": "Window Frames",
+  "category": "Materials",
+  "intent": "The intent is to reduce the embodied carbon in the building by specifying window frames with lower embodied carbon than the typical window frames.",
+  "design": [
+   "Building elevations marking the window frame(s) specifications;",
+   "A window schedule for the building showing the major window frame types if more than one type of window frame is present;",
+   "Manufacturer’s data sheets for the specified window frames;",
+   "Bill of quantities with the specifications for the windows/window frames highlighted.",
+   "This measure includes exterior glass doors."
+  ],
+  "post": [
+   "Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions;",
+   "Manufacturer’s data sheets showing the make and model, material and U-value of the installed window frames;",
+   "Geolocated and date-stamped photographs of the window frames during or after installation showing the make and model;",
+   "Purchase receipts showing the make and model of the installed window frames.",
+   "This measure includes exterior glass doors."
+  ]
+ },
+ {
+  "code": "MEM08",
+  "name": "Window Glazing",
+  "category": "Materials",
+  "intent": "The intent is to reduce the embodied carbon in the building by specifying window glazing with relatively lower embodied carbon.",
+  "design": [
+   "Building elevations marking the window glass specifications;",
+   "A window schedule for the building showing the major window glass types if more than one type of glass is present;",
+   "Manufacturer’s data sheets for the specified glazing;",
+   "Bill of quantities with the specifications for the window glass highlighted.",
+   "This measure includes exterior glass doors."
+  ],
+  "post": [
+   "Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions;",
+   "Manufacturer’s data sheets showing the make and model, U-value and SHGC of the installed glass;",
+   "Date-stamped photographs of the glazing during or after installation showing the make and model;",
+   "Purchase receipts showing the make and model of the installed windows/glass.",
+   "This measure includes exterior glass doors."
+  ]
+ },
+ {
+  "code": "MEM09",
+  "name": "Roof Insulation",
+  "category": "Materials",
+  "intent": "The intent is to reduce the embodied carbon in the building by specifying roof insulation with relatively lower embodied carbon.",
+  "design": [
+   "Drawings marking the type(s) of insulation specified;",
+   "Building plans marking the area of major insulation types if more than one type of insulation is present;",
+   "Manufacturer’s data sheets for the specified insulation;",
+   "Bill of quantities with the specifications for the insulation materials highlighted."
+  ],
+  "post": [
+   "Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions;",
+   "Manufacturer’s data sheets showing the brand and product name and insulating properties of the installed insulation;",
+   "Date-stamped photographs of the insulation during construction showing the product;",
+   "Purchase receipts showing the brand and product installed."
+  ]
+ },
+ {
+  "code": "MEM10",
+  "name": "Wall Insulation",
+  "category": "Materials",
+  "intent": "The intent is to reduce the embodied carbon in the building by specifying wall insulation with relatively lower embodied carbon.",
+  "design": [
+   "Drawings marking the type(s) of insulation specified;",
+   "Building plans marking the area of major insulation types if more than one type of insulation is present;",
+   "Manufacturer’s data sheets for the specified insulation;",
+   "Bill of quantities with the specifications for the insulation materials highlighted."
+  ],
+  "post": [
+   "Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions;",
+   "Manufacturer’s data sheets showing the brand and product name and insulating properties of the installed insulation;",
+   "Date-stamped photographs of the insulation during construction showing the product;",
+   "Purchase receipts showing the brand and product installed."
+  ]
+ },
+ {
+  "code": "MEM11",
+  "name": "Floor Insulation",
+  "category": "Materials",
+  "intent": "The intent is to reduce the embodied carbon in the building by specifying floor insulation with relatively lower embodied carbon.",
+  "design": [
+   "Drawings marking the type(s) of insulation specified;",
+   "Building plans marking the area of major insulation types if more than one type of insulation is present;",
+   "Manufacturer’s data sheets for the specified insulation;",
+   "Bill of quantities with the specifications for the insulation materials highlighted."
+  ],
+  "post": [
+   "Documents from the design stage if not already submitted. Include any updates made to the documents to clearly reflect As-Built conditions;",
+   "Manufacturer’s data sheets showing the brand and product name and insulating properties of the installed insulation;",
+   "Date-stamped photographs of the insulation during construction showing the product;",
+   "Purchase receipts showing the brand and product installed."
+  ]
+ }
+]

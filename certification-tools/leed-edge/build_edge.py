@@ -15,45 +15,11 @@ from build_leed import F, GREEN, LIGHT, HEAD, STATUSES, font, name, style_row, i
 
 DESIGN = "Design"
 POST = "Post-construction"
-# (category code, category, [(measure name, unit of the value entered in the App, [design docs], [post-construction docs])])
-MEASURES = [
-    ("EN", "Energy", [
-        ("Reduced window-to-wall ratio", "%", ["Elevations and window schedule with WWR calculation per facade"], ["As-built elevations / photographs of each facade"]),
-        ("Reflective roof (solar reflectivity)", "SRI or reflectivity", ["Roof specification and manufacturer data showing reflectivity"], ["Purchase invoice and photographs of the installed roof finish"]),
-        ("Reflective exterior walls", "reflectivity", ["Wall finish specification with reflectivity / colour data"], ["Photographs of the finished facade; paint invoice"]),
-        ("External shading devices", "shading factor", ["Facade sections and shading calculation (AASF)"], ["Photographs of installed shading"]),
-        ("Insulation of roof", "U-value W/m2K", ["Roof section and U-value calculation; insulation datasheet"], ["Insulation invoice, delivery note and site photographs"]),
-        ("Insulation of exterior walls", "U-value W/m2K", ["Wall sections and U-value calculation; insulation datasheet"], ["Insulation invoice and site photographs"]),
-        ("High-performance glass", "U-value / SHGC", ["Glass specification with U-value, SHGC and VLT"], ["Glass invoice and supplier certificate; photographs of labels"]),
-        ("Natural ventilation / ceiling fans", "", ["Plans showing openable areas or ceiling fan layout"], ["Photographs; fan invoices"]),
-        ("Efficient air conditioning (cooling system)", "COP / EER", ["HVAC schedule with efficiency at rated conditions"], ["Equipment nameplates, invoices and commissioning report"]),
-        ("Efficient water heating (solar / heat pump)", "", ["Hot water system design and equipment data"], ["Installed equipment photographs and invoices"]),
-        ("Efficient lighting (internal and common areas)", "W/m2 or lm/W", ["Lighting layout and fixture schedule with wattage / efficacy"], ["Fixture invoices and photographs"]),
-        ("Lighting controls / occupancy sensors", "", ["Controls layout and sensor specifications"], ["Photographs of installed sensors; invoices"]),
-        ("Smart meters / energy monitoring", "", ["Metering single-line diagram"], ["Meter photographs and invoices"]),
-        ("On-site renewable energy (solar PV)", "kWp", ["PV layout, capacity and yield estimate"], ["PV invoices, commissioning report and photographs"]),
-    ]),
-    ("WA", "Water", [
-        ("Low-flow showerheads", "L/min", ["Plumbing fixture schedule and cut-sheets with flow rate"], ["Invoices and photographs of installed showerheads"]),
-        ("Low-flow wash basin faucets", "L/min", ["Fixture schedule and cut-sheets"], ["Invoices and photographs"]),
-        ("Low-flow kitchen faucets", "L/min", ["Fixture schedule and cut-sheets"], ["Invoices and photographs"]),
-        ("Efficient water closets (dual / single flush)", "L/flush", ["Fixture schedule and cut-sheets"], ["Invoices and photographs"]),
-        ("Water-efficient urinals", "L/flush", ["Fixture schedule and cut-sheets"], ["Invoices and photographs"]),
-        ("Rainwater harvesting", "m3", ["RWH design: catchment, storage and use"], ["Photographs of tanks; commissioning"]),
-        ("Grey / black water treatment and reuse", "m3/day", ["STP design and reuse plumbing"], ["STP commissioning and photographs"]),
-        ("Water-efficient landscaping / irrigation", "", ["Landscape plan, species and irrigation design"], ["Photographs of landscape and irrigation"]),
-        ("Condensate water recovery", "", ["HVAC condensate recovery design"], ["Photographs"]),
-    ]),
-    ("MA", "Materials", [
-        ("Floor slabs", "specification", ["Structural drawings / BOQ with slab specification and thickness"], ["Concrete delivery records and photographs"]),
-        ("Roof construction", "specification", ["Roof sections and specification"], ["Invoices and photographs"]),
-        ("External walls", "specification", ["Wall sections and block / brick specification"], ["Block invoices and photographs"]),
-        ("Internal walls", "specification", ["Wall specification"], ["Invoices and photographs"]),
-        ("Flooring", "specification", ["Finishes schedule"], ["Invoices and photographs"]),
-        ("Window frames", "specification", ["Window schedule with frame material"], ["Invoices and photographs"]),
-        ("Roof and wall insulation material", "specification", ["Insulation specification"], ["Invoices and photographs"]),
-    ]),
-]
+# Measures, codes and evidence are taken from the official EDGE User Guide Parts 3, 4 and 5 (Rev 1),
+# edgebuildings.com/resources/user-documents, extracted into edge_measures.json by parse_edge.py.
+_M = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "edge_measures.json"), encoding="utf-8"))
+MEASURES = [(code, cat, [(m["code"], m["name"], m["design"], m["post"], m["intent"]) for m in _M if m["category"] == cat])
+            for code, cat in (("EN", "Energy"), ("WA", "Water"), ("MA", "Materials"))]
 
 
 def build(out):
@@ -65,7 +31,7 @@ def build(out):
     font(ws, "B2", 16, True, GREEN)
     for i, t in enumerate([
             "The EDGE App calculates the savings. This workbook tracks the measures selected, the value entered in the App, and the evidence for each measure at design and post-construction stage.",
-            "Enter the measure codes from your EDGE version and typology in the Scorecard (column C). Measure names are the common EDGE measures; add or rename rows to match your App report.",
+            "Measures, codes and the evidence required at preliminary (design) and post-construction stage are taken from the official EDGE User Guide Parts 3–5 (Rev 1). Mark the measures your typology uses in the EDGE App as Yes.",
             "Enter the App's final savings for energy, water and embodied energy in materials on Project Inputs. The certification level uses the thresholds on Project Inputs: check them against the current EDGE certification protocol.",
             "Works with the IGBC Evidence Desk: it fills the Document Tracker, inputs and grids from your project folder, pending your review."]):
         ws.cell(4 + i, 2, "• " + t).font = Font(name=F, size=12)
@@ -97,7 +63,7 @@ def build(out):
     dv.add("C8")
     pi["C17"], pi["C18"], pi["C19"] = 0.2, 0.4, 1.0
     for rr in (17, 18, 19):
-        pi.cell(rr, 4, "check against the current EDGE protocol").font = Font(name=F, size=10, italic=True, color="A35B00")
+        pi.cell(rr, 4, "from EDGE Part 1 Building Certification Guidance Rev 1").font = Font(name=F, size=10, italic=True, color="A35B00")
     r = 21
     pi.cell(r, 2, "Certification level (from the savings above)")
     pi.cell(r, 3, '=IF(OR(EDGE_Energy="",EDGE_Water="",EDGE_Materials=""),"Enter the App savings",IF(AND(EDGE_Energy>=TH_Base,EDGE_Water>=TH_Base,EDGE_Materials>=TH_Base),'
@@ -117,7 +83,7 @@ def build(out):
     font(sc, "B2", 11, italic=True)
     sc["B4"], sc["C4"], sc["B5"], sc["C5"] = "Project", "=Proj_Name", "Certification level", "=Cert_Level"
     hdr = 8
-    for j, h in enumerate(["ID", "Measure", "EDGE code (your version)", "Unit", "Target", "Value entered in the App", "Status", "Responsible", "Documents ready", "Notes"]):
+    for j, h in enumerate(["ID", "Measure", "EDGE code", "Unit", "Target", "Value entered in the App", "Status", "Responsible", "Documents ready", "Notes"]):
         sc.cell(hdr, 2 + j, h)
     style_row(sc, hdr, 2, 11, HEAD, True)
     dvt = DataValidation(type="list", formula1='"Yes,Maybe,No"', allow_blank=True)
@@ -134,8 +100,8 @@ def build(out):
         sc.merge_cells(start_row=r, start_column=2, end_row=r, end_column=6)
         r += 1
         items = []
-        for k, (mname, unit, d1, d2) in enumerate(ms, 1):
-            mid = "%s m%02d" % (code, k)
+        for k, (mid, mname, d1, d2, intent) in enumerate(ms, 1):
+            unit = ""
             sid = mid.replace(" ", "_")
             sc.cell(r, 2, mid)
             sc.cell(r, 3, mname)
@@ -145,7 +111,8 @@ def build(out):
             sc.cell(r, 10, '=IFERROR(IF(COUNTIFS(DT_TAB,"{0}",DT_DOC,"{1}*")=0,"",(COUNTIFS(DT_TAB,"{0}",DT_DOC,"{1}*",DT_STAT,"Ready")+COUNTIFS(DT_TAB,"{0}",DT_DOC,"{1}*",DT_STAT,"Submitted"))/COUNTIFS(DT_TAB,"{0}",DT_DOC,"{1}*")),"")'.format(code, mid))
             sc.cell(r, 10).number_format = "0%"
             style_row(sc, r, 2, 11)
-            for c in (4, 6, 7, 8, 9, 11):
+            sc.cell(r, 4, mid)
+            for c in (6, 7, 8, 9, 11):
                 inp(sc.cell(r, c))
             dvt.add(sc.cell(r, 6))
             dvs.add(sc.cell(r, 8))
@@ -158,7 +125,7 @@ def build(out):
                 dt_rows.append((code, "%s %s: %s" % (mid, mname, d), DESIGN))
             for d in d2:
                 dt_rows.append((code, "%s %s: %s" % (mid, mname, d), POST))
-            items.append((mid, mname, unit))
+            items.append((mid, mname, unit, intent, d1, d2))
             r += 1
         cats.append((code, cat, items))
     last = r - 1
@@ -174,7 +141,7 @@ def build(out):
         cs["B2"] = "%s – %s measures" % (code, cat)
         font(cs, "B2", 16, True, GREEN)
         rr = 4
-        for mid, mname, unit in items:
+        for mid, mname, unit, intent, d1, d2 in items:
             cs.cell(rr, 2, "%s  %s" % (mid, mname))
             style_row(cs, rr, 2, 3, LIGHT, True)
             rr += 1
@@ -217,8 +184,8 @@ def build(out):
         dt.cell(rr, 2, code)
         dt.cell(rr, 3, doc)
         dt.cell(rr, 4, stage)
-        mid = doc.split(" ", 2)[0] + " " + doc.split(" ", 2)[1]
-        dt.cell(rr, 5, '=IF(IFERROR(INDEX(SC_TARGET,MATCH("{0}",SC_ID,0)),"Maybe")="No","No",IF(OR(D{1}="Design",Proj_Stage="Post-construction"),"Yes","No"))'.format(mid.rstrip(":"), rr))
+        mid = doc.split(" ", 1)[0]
+        dt.cell(rr, 5, '=IF(IFERROR(INDEX(SC_TARGET,MATCH("{0}",SC_ID,0)),"Maybe")="No","No",IF(OR(D{1}="Design",Proj_Stage="Post-construction"),"Yes","No"))'.format(mid, rr))
         dt.cell(rr, 6, "Not started")
         dt.cell(rr, 11, '=IF(OR(H{0}="",F{0}="Ready",F{0}="Submitted",F{0}="Not applicable"),"",IF(H{0}<TODAY(),"Overdue",""))'.format(rr))
         style_row(dt, rr, 2, 11)
@@ -268,13 +235,12 @@ def build(out):
              "evidence": ["EDGE App project report for the {{Proj_Stage|@}} [[report date and version]]."], "result": "Certification level on these savings: {{Cert_Level|@}}.", "preempt": []}]}]
     for code, cat, items in cats:
         cr = []
-        for mid, mname, unit in items:
+        for mid, mname, unit, intent, d1, d2 in items:
             sid = mid.replace(" ", "_")
-            m = next(x for c_, _, xs in MEASURES if c_ == code for x in xs if x[0] == mname)
-            cr.append({"id": mid, "name": mname, "pts": "EDGE measure {{CODE_%s|@}}" % sid, "tab": code,
-                       "intent": "Claim %s in the EDGE App with the value supported by project documents." % mname.lower(),
-                       "approach": ["Value entered in the EDGE App: {{VAL_%s|@}} %s." % (sid, unit), "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."],
-                       "evidence": ["Design stage: %s [[document reference]]." % d for d in m[2]] + ["Post-construction: %s [[document reference]]." % d for d in m[3]],
+            cr.append({"id": mid, "name": mname, "pts": "EDGE measure", "tab": code,
+                       "intent": intent or "Claim %s in the EDGE App with the value supported by project documents." % mname.lower(),
+                       "approach": ["Value entered in the EDGE App: {{VAL_%s|@}}." % sid, "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."],
+                       "evidence": ["Preliminary (design) stage: %s [[document reference]]." % d.rstrip(".;") for d in d1] + ["Post-construction: %s [[document reference]]." % d.rstrip(".;") for d in d2],
                        "result": "Status: {{ST_%s|@}}." % sid, "preempt": []})
         secs.append({"title": cat, "credits": cr})
     with open(os.path.join(out, "narratives", "edge.json"), "w", encoding="utf-8") as fh:
