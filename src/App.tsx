@@ -20,6 +20,7 @@ const Disclosures = lazy(() => import('./components/pages/Disclosures'));
 const CarbonCalculator = lazy(() => import('./components/pages/CarbonCalculator'));
 const Strategy = lazy(() => import('./components/pages/Strategy'));
 const CostBenefit = lazy(() => import('./components/pages/CostBenefit'));
+const Edge = lazy(() => import('./components/pages/Edge'));
 const ClientShare = lazy(() => import('./components/pages/ClientShare'));
 const Resilience = lazy(() => import('./components/pages/Resilience'));
 const Documentation = lazy(() => import('./components/pages/Documentation'));
@@ -29,6 +30,7 @@ const PAGE_MAP = {
   calculator: CarbonCalculator,
   strategy:   Strategy,
   cba:        CostBenefit,
+  edge:       Edge,
   share:      ClientShare,
   docs:       Documentation,
   data:       DataManager,

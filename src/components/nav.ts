@@ -8,6 +8,7 @@ export const NAV: NavItem[] = [
   { page: 'strategy',   icon: 'target',    label: 'Decarbonisation Strategy' },
   { page: 'cba',        icon: 'trendDown', label: 'Cost–Benefit' },
   { page: 'docs',       icon: 'file',      label: 'Documentation',  module: 'certs' },
+  { page: 'edge',       icon: 'building',  label: 'EDGE',           module: 'certs' },
   { page: 'reports',    icon: 'clipboard', label: 'Disclosures' },
   { page: 'share',      icon: 'link',      label: 'Client sharing' },
   { page: 'data',       icon: 'database',  label: 'Data Manager' },

@@ -96,4 +96,6 @@ export interface HubState {
   settings: HubSettings;
   /** Cost–benefit analysis for the client's project (optional; created on first use). */
   cba?: import('../utils/cba').CbaState;
+  /** EDGE (IFC) certification trackers. */
+  edge?: import('../utils/edge').EdgeProject[];
 }

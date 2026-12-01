@@ -10,6 +10,7 @@ One workspace for a sustainability consultant's core numbers: **GHG inventory, d
 |---|---|
 | **Clients** | Separate workspace per client (switcher in the header). **Client sharing** builds a read-only, single-file dashboard per client with only the sections, disclosure frameworks and certification projects you tick; activity data and factor libraries never leave your workspace. See [docs/HOSTING.md](docs/HOSTING.md). |
 | **Documentation** | Credit narrative templates: **IGBC** (from the IGBC Narrative Builder: 6 rating systems, 271 credits, filled from the calculation workbook's named ranges), **LEED BD+C New Construction v5, v4.1 and v4**, and **GRIHA Version 6 and v2019**, filled from a Project facts form. LEED and GRIHA credit names and maximum points are unit-tested against the official USGBC scorecards and GRIHA Council manuals (`src/data/narratives/official.ts` lists each source). Type project facts in place; per-credit status, owner and due date; Copy for Word. Sample IGBC workbooks for every rating are in `docs/samples/` (`python3 scripts/make_sample_workbooks.py` rebuilds them). |
+| **EDGE** | EDGE v3 tracker: enter the energy, water and materials savings from the IFC EDGE App and get the level (Certified ≥ 20% in all three, Advanced ≥ 40% energy, Zero Carbon readiness: 100% cover, 12 months of data, 75% occupancy for commercial) with the gap to the next level. All 63 EDGE v3 measures carry the evidence list for the preliminary and post-construction audits, read from the IFC user guides; track claimed measures, documents in hand, status, owner and auditor queries, and export the evidence tracker to Excel. |
 | **Live client portal** | A private claude.ai page per client that updates in real time when you import an update from Client sharing, with a two-way "documents we need from you" board. See [docs/HOSTING.md](docs/HOSTING.md). |
 | **Workspace** | First-run choice: carbon only, or add certifications and/or building LCA. Switch modules on or off any time; hidden modules disappear from the navigation, the dashboard and the Excel export. |
 | **Carbon Calculator** | Standalone Scope 1, 2 and 3 calculator: activity data by site with data-quality tags × emission factors from **bundled official packs**: CEA CO₂ Baseline Database v22.0 (India grid FY 2013-14 to 2025-26), UK DESNZ 2025 and 2026 (all kg CO₂e rows), GHG Protocol GWPs (AR5/AR6), plus import of any other official file (US EPA, IPCC…). Every factor keeps dataset, edition and row reference; editing a value removes its "official" tag. Totals go to the inventory with one click. |
@@ -32,7 +33,7 @@ Merge PR #1 into the default branch (`claude/lca-analysis-tool-CQfCB`), then set
 ```bash
 npm install
 npm run dev        # http://localhost:3000
-npm test           # 97 unit tests: pathway, strategy, factor packs, sharing, narratives vs official scorecards, workbook reader, sample workbooks, portal
+npm test           # 108 unit tests: pathway, strategy, factor packs, sharing, narratives vs official scorecards, workbook reader, sample workbooks, portal
 npm run build      # production build in dist/
 npm run smoke      # browser smoke test of every page (run after build with `npx vite preview --port 4173`)
 ```
