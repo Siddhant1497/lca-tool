@@ -32,7 +32,7 @@ for (const v of VIEWS) {
     const main = page.locator('main');
     const text = await main.innerText();
     const bad = [...new Set(text.match(/\bNaN\b|\bundefined\b|\[object Object\]/g) ?? [])];
-    const wide = await page.evaluate(() => { const m = document.querySelector('main'); return m.scrollWidth - m.clientWidth; });
+    const wide = await page.evaluate(() => { const m = document.querySelector('main'); return Math.max(m.scrollWidth - m.clientWidth, document.documentElement.scrollWidth - innerWidth); });
     if (bad.length) problems.push(`${v.name} · ${label}: shows ${bad.join(', ')}`);
     if (wide > 2) problems.push(`${v.name} · ${label}: scrolls sideways by ${wide}px`);
     if (text.trim().length < 40) problems.push(`${v.name} · ${label}: page looks empty`);

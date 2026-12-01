@@ -98,4 +98,5 @@ export interface HubState {
   cba?: import('../utils/cba').CbaState;
   /** EDGE (IFC) certification trackers. */
   edge?: import('../utils/edge').EdgeProject[];
+  daylight?: import('../utils/daylight').DaylightStudy[];
 }

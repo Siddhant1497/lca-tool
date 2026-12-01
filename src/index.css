@@ -331,7 +331,7 @@ tr:hover .row-actions, .row-actions:focus-within { opacity: 1; }
 /* ═════════ Responsive ═════════ */
 @media (max-width: 900px) {
   .main { padding: 18px 16px 40px; }
-  .crumbs .hide-sm, .chip { display: none; }
+  .crumbs .hide-sm, .chip, .hdr-right .hide-sm { display: none; }
   .header { gap: 8px; padding: 0 10px; }
   .ph-title { font-size: 1.35rem; }
   .steps { grid-template-columns: 1fr; }

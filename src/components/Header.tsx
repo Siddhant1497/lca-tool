@@ -34,8 +34,8 @@ const Header: React.FC = () => {
           <Icon name="search" size={15} /><span>Search or jump to…</span><kbd>Ctrl K</kbd>
         </button>
         {isHub ? <ClientSwitcher /> : <span className="chip" title="Active LCA project"><span className="dot" />{state.project?.name ?? 'LCA project'}</span>}
-        {installable && <button className="icon-btn" aria-label="Install SustainHub as an app" title="Install SustainHub as an app (works offline)" onClick={() => install()}><Icon name="download" /></button>}
-        <button className="icon-btn" aria-label={tip} title={tip} onClick={async () => { (await import('./pages/DataManager')).openDataTab('cloud'); dispatch({ type: 'SET_PAGE', page: 'data' }); }} style={{ position: 'relative' }}>
+        {installable && <button className="icon-btn hide-sm" aria-label="Install SustainHub as an app" title="Install SustainHub as an app (works offline)" onClick={() => install()}><Icon name="download" /></button>}
+        <button className="icon-btn hide-sm" aria-label={tip} title={tip} onClick={async () => { (await import('./pages/DataManager')).openDataTab('cloud'); dispatch({ type: 'SET_PAGE', page: 'data' }); }} style={{ position: 'relative' }}>
           <Icon name="database" />{dot && <span className={`cloud-dot ${dot}`} style={{ position: 'absolute', right: 6, top: 6 }} />}
         </button>
         <button className="icon-btn" onClick={toggleTheme} aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`} title="Toggle theme">

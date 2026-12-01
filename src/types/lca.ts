@@ -172,7 +172,7 @@ export interface ComplianceResult {
   recommendations: string[];
 }
 
-export type AppPage = 'hub'|'calculator'|'strategy'|'cba'|'edge'|'reportsDoc'|'docs'|'data'|'reports'|'share'|'dashboard'|'project'|'materials'|'results'|'compliance'|'resilience'|'export';
+export type AppPage = 'hub'|'calculator'|'strategy'|'cba'|'edge'|'daylight'|'reportsDoc'|'docs'|'data'|'reports'|'share'|'dashboard'|'project'|'materials'|'results'|'compliance'|'resilience'|'export';
 
 /** User inputs of the Resilience module (hazard ratings, chosen measures, checklist ticks, stress-test damage ratios). */
 export interface HazardInput { likelihood: number; consequence: number; measures: string[] }

@@ -14,7 +14,7 @@ const KINDS = [
   { id: 'ghg', label: 'GHG inventory and disclosures', what: 'Summary, inventory by year, Scope 3 categories, intensity, method, emission factors and the GHG Protocol, GRI 305, BRSR and IFRS S2 tables.' },
   { id: 'strategy', label: 'Decarbonisation strategy', what: 'Targets, gap to target by scope and the roadmap of open levers.' },
   { id: 'cba', label: 'Cost–benefit analysis', what: 'Summary, assumptions, measures with payback and NPV, scenarios, sensitivity and sources.' },
-  { id: 'cert', label: 'Certification status', what: 'Certification portfolio, documentation progress by credit and EDGE projects.' },
+  { id: 'cert', label: 'Certification status', what: 'Certification portfolio, documentation progress by credit, EDGE projects and daylight studies.' },
 ] as const;
 type Kind = typeof KINDS[number]['id'];
 
@@ -102,7 +102,7 @@ const Reports: React.FC = () => {
                   <input type="checkbox" style={{ marginTop: 3, flexShrink: 0 }} checked={!!r && pick[k.id]} disabled={!r} onChange={(e) => setPick({ ...pick, [k.id]: e.target.checked })} />
                   <span style={{ flex: 1 }}>
                     <span className="cell-main">{k.label}</span>
-                    <span className="cell-sub" style={{ display: 'block' }}>{r ? `${r.sections.length} section${r.sections.length === 1 ? '' : 's'} · ${k.what}` : k.id === 'cba' ? 'Set up the project on the Cost–Benefit page first (enter the project basis or tick a measure).' : k.id === 'cert' ? 'Add certification projects, documentation sets or EDGE projects first.' : 'Add at least one inventory year first.'}</span>
+                    <span className="cell-sub" style={{ display: 'block' }}>{r ? `${r.sections.length} section${r.sections.length === 1 ? '' : 's'} · ${k.what}` : k.id === 'cba' ? 'Set up the project on the Cost–Benefit page first (enter the project basis or tick a measure).' : k.id === 'cert' ? 'Add certification projects, documentation sets, EDGE projects or daylight studies first.' : 'Add at least one inventory year first.'}</span>
                   </span>
                 </label>
               );

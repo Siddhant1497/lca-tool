@@ -9,6 +9,7 @@ export const NAV: NavItem[] = [
   { page: 'cba',        icon: 'trendDown', label: 'Cost–Benefit' },
   { page: 'docs',       icon: 'file',      label: 'Documentation',  module: 'certs' },
   { page: 'edge',       icon: 'building',  label: 'EDGE',           module: 'certs' },
+  { page: 'daylight',   icon: 'sun',       label: 'Daylight',       module: 'certs' },
   { page: 'reports',    icon: 'clipboard', label: 'Disclosures' },
   { page: 'reportsDoc', icon: 'clipboard', label: 'Client reports' },
   { page: 'share',      icon: 'link',      label: 'Client sharing' },

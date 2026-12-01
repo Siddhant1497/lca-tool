@@ -1,0 +1,9 @@
+Block,Zone,Floor Area (m2),Area meeting criteria (m2),% Area meeting criteria,Average Illuminance (lux),Regularly occupied
+Block 1,L01 Open office east,420.0,302.4,72.0,612,Yes
+Block 1,L01 Open office west,410.0,262.4,64.0,540,Yes
+Block 1,L01 Meeting room 1,36.0,28.8,80.0,705,Yes
+Block 1,L01 Core store,48.0,0.0,0.0,12,No
+Block 1,L02 Open office north,515.0,231.8,45.0,380,Yes
+Block 1,L02 Cabins,120.0,102.0,85.0,820,Yes
+Block 1,L02 Training room,140.0,42.0,30.0,260,Yes
+Total,,1689.0,969.4,57.4,,

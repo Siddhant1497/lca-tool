@@ -10,6 +10,7 @@ import { scopeGaps, phaseOf } from '../strategy';
 import { evalPackage, sensitivity, presetScenarios, scenarioState, fmtYears, type CbaState } from '../cba';
 import { CBA_SOURCES, TARIFF_PRESETS, USE_LABEL } from '../../data/cba';
 import { edgeLevel, edgeProgress } from '../edge';
+import { scoreStudy } from '../daylight';
 import type { DocSummary } from '../docsProgress';
 
 export type Block =
@@ -138,8 +139,8 @@ export function cbaReport(cba: CbaState | undefined, client: string): ReportDoc 
 
 /* ───────────── certification status ───────────── */
 export function certReport(hub: HubState, client: string, docSummaries: DocSummary[] = []): ReportDoc | null {
-  const edge = hub.edge ?? [];
-  if (!hub.projects.length && !docSummaries.length && !edge.length) return null;
+  const edge = hub.edge ?? [], daylight = (hub.daylight ?? []).filter((d) => d.zones.length);
+  if (!hub.projects.length && !docSummaries.length && !edge.length && !daylight.length) return null;
   const sections: Section[] = [];
   if (hub.projects.length) {
     const risk = hub.projects.filter(atRisk), done = hub.projects.filter((p) => p.stage === 'Certified');
@@ -164,6 +165,19 @@ export function certReport(hub: HubState, client: string, docSummaries: DocSumma
       `${g.claimed} measures claimed; ${g.pct}% of the ${e.stage.toLowerCase()} evidence is in hand (${g.done} of ${g.docs} documents).`,
       g.byStatus['Auditor query'] > 0 && `${g.byStatus['Auditor query']} auditor ${g.byStatus['Auditor query'] === 1 ? 'query is' : 'queries are'} open.`,
     )));
+  }
+  for (const d of daylight) {
+    const r = scoreStudy(d), c = r.criterion, nf = (v: number) => (Math.round(v * 10) / 10).toLocaleString('en-IN');
+    sections.push(sec(`Daylight: ${d.name}`, 1, B(
+      `Criterion: ${c.system}, ${c.name}${d.category ? ` (${d.category})` : ''}. Band: ${c.band}.`,
+      `Area-weighted result: ${nf(r.pct)}% of ${Math.round(r.area).toLocaleString('en-IN')} m² of regularly occupied floor area.`,
+      r.exempt ? 'This building category is exempt from the daylight requirement.' : r.best ? `Level reached: ${r.best.label}.` : `No level reached yet; the first threshold is ${r.levels[0]?.min ?? '—'}%.`,
+      c.cap && r.capPct != null && `${c.cap.metric}: ${nf(r.capPct)}% against a limit of ${c.cap.max}%${r.capOk ? '' : '; above the limit, so this option earns no points'}.`,
+      r.next && `Next level, ${r.next.label}, needs about ${nf(r.gapArea)} m² more compliant area.`,
+      d.vlt && `Glazing VLT modelled: ${d.vlt}.`,
+      `Thresholds: ${c.source}${d.levels ? '; adjusted for this project' : ''}.`,
+    ), { kind: 'table', head: ['Zone', 'Area (m²)', 'Compliant (%)', ...(c.cap ? [`${c.cap.metric} (%)`] : []), 'Counted'], align: ['l', 'r', 'r', ...(c.cap ? ['r' as const] : []), 'l'],
+      rows: d.zones.map((z) => [z.name, nf(z.area), nf(z.pct), ...(c.cap ? [z.cap == null ? '—' : nf(z.cap)] : []), z.occupied ? 'Yes' : 'No']) }));
   }
   return { id: 'cert', title: 'Certification status', subtitle: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }), client, sections };
 }
