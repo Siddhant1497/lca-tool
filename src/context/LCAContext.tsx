@@ -1,10 +1,8 @@
 import React, { createContext, useContext, useReducer, useEffect, useMemo } from 'react';
 import { v4 as uuid } from 'uuid';
-import type { AppState, AppPage, Project, MaterialEntry, LCAResults, ComplianceResult, BuildingType, ResilienceState } from '../types/lca';
-import { defaultResilience } from '../types/lca';
+import type { AppState, AppPage, Project, MaterialEntry, LCAResults, ComplianceResult, BuildingType } from '../types/lca';
 import { calculateLCA } from '../utils/lcaCalculator';
 import { runAllCompliance } from '../utils/complianceChecker';
-import { computeResilience, type ResilienceSummary } from '../utils/resilience';
 
 type Action =
   | { type: 'SET_PAGE'; page: AppPage }
@@ -16,8 +14,7 @@ type Action =
   | { type: 'UPDATE_BASELINE'; entry: MaterialEntry }
   | { type: 'DELETE_BASELINE'; id: string }
   | { type: 'SET_HAS_BASELINE'; value: boolean }
-  | { type: 'SET_RESILIENCE'; resilience: ResilienceState }
-  | { type: 'LOAD'; project: Project; materialEntries: MaterialEntry[]; baselineEntries: MaterialEntry[]; resilience: ResilienceState }
+  | { type: 'LOAD'; project: Project; materialEntries: MaterialEntry[]; baselineEntries: MaterialEntry[] }
   | { type: 'RESET' };
 
 const defaultProject = (): Project => ({
@@ -43,8 +40,7 @@ const reducer = (state: AppState, action: Action): AppState => {
     case 'UPDATE_BASELINE': return { ...state, baselineEntries: state.baselineEntries.map((e) => e.id === action.entry.id ? action.entry : e) };
     case 'DELETE_BASELINE': return { ...state, baselineEntries: state.baselineEntries.filter((e) => e.id !== action.id) };
     case 'SET_HAS_BASELINE': return { ...state, hasBaseline: action.value };
-    case 'SET_RESILIENCE': return { ...state, resilience: action.resilience };
-    case 'LOAD':          return { ...state, project: action.project, materialEntries: action.materialEntries, baselineEntries: action.baselineEntries, hasBaseline: action.baselineEntries.length > 0, resilience: action.resilience };
+    case 'LOAD':          return { ...state, project: action.project, materialEntries: action.materialEntries, baselineEntries: action.baselineEntries, hasBaseline: action.baselineEntries.length > 0 };
     case 'RESET':         return { ...INITIAL, project: defaultProject() };
     default:              return state;
   }
@@ -56,7 +52,6 @@ interface LCACtx {
   results: LCAResults | null;
   baselineResults: LCAResults | null;
   complianceResults: ComplianceResult[];
-  resilience: ResilienceSummary;
 }
 
 const Ctx = createContext<LCACtx | null>(null);
@@ -90,11 +85,7 @@ export const LCAProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     return runAllCompliance(results, baselineResults, state.project, state.materialEntries, state.hasBaseline);
   }, [results, baselineResults, state.project, state.materialEntries, state.hasBaseline]);
 
-  const resilience = useMemo(
-    () => computeResilience(state.resilience ?? defaultResilience(), state.materialEntries, state.project, results),
-    [state.resilience, state.materialEntries, state.project, results]);
-
-  return <Ctx.Provider value={{ state, dispatch, results, baselineResults, complianceResults, resilience }}>{children}</Ctx.Provider>;
+  return <Ctx.Provider value={{ state, dispatch, results, baselineResults, complianceResults }}>{children}</Ctx.Provider>;
 };
 
 export const useLCA = (): LCACtx => {

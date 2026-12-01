@@ -1,0 +1,13 @@
+{
+  "name": "resilience-tool",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Climate risk & adaptation assessment: hazard risk register, adaptation plan, external studies (ThinkHazard etc.) and rating-system readiness",
+  "type": "module",
+  "scripts": { "dev": "vite", "build": "tsc && vite build", "preview": "vite preview --port 3001" },
+  "dependencies": { "react": "^18.3.1", "react-dom": "^18.3.1", "recharts": "^2.13.3" },
+  "devDependencies": {
+    "@types/react": "^18.3.12", "@types/react-dom": "^18.3.1", "@vitejs/plugin-react": "^4.3.3",
+    "typescript": "^5.6.3", "vite": "^5.4.10"
+  }
+}

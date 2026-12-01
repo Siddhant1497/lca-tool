@@ -4,12 +4,11 @@ import { useLCA } from '../../context/LCAContext';
 import { formatGWP, percentDiff } from '../../utils/lcaCalculator';
 import { IMPACT_META, PHASE_COLORS, BUILDING_TYPE_LABELS, PHASE_LABEL, type AppPage, type ImpactValues } from '../../types/lca';
 import { EMBODIED_CARBON_BENCHMARKS } from '../../data/standards';
-import { sampleProject, sampleEntries, sampleBaseline, sampleResilience } from '../../data/lcaSample';
+import { sampleProject, sampleEntries, sampleBaseline } from '../../data/lcaSample';
 import Kpi from '../ui/Kpi';
 import CountUp from '../ui/CountUp';
 import ChartTip from '../ui/ChartTip';
 import EmptyState from '../ui/EmptyState';
-import Ring from '../ui/Ring';
 import Icon from '../ui/Icon';
 
 const t = (kg: number) => kg / 1000;
@@ -17,11 +16,11 @@ type View = 'material' | 'component';
 interface Insight { tone: 'err' | 'warn' | 'info' | 'acc'; text: string; page?: AppPage; cta?: string }
 
 const Dashboard: React.FC = () => {
-  const { state, dispatch, results, baselineResults, complianceResults, resilience } = useLCA();
+  const { state, dispatch, results, baselineResults, complianceResults } = useLCA();
   const { project, materialEntries } = state;
   const [view, setView] = useState<View>('material');
   const go = (page: AppPage) => dispatch({ type: 'SET_PAGE', page });
-  const loadSample = () => dispatch({ type: 'LOAD', project: sampleProject(), materialEntries: sampleEntries(), baselineEntries: sampleBaseline(), resilience: sampleResilience() });
+  const loadSample = () => dispatch({ type: 'LOAD', project: sampleProject(), materialEntries: sampleEntries(), baselineEntries: sampleBaseline() });
 
   const bm = project ? (EMBODIED_CARBON_BENCHMARKS[project.buildingType] ?? EMBODIED_CARBON_BENCHMARKS.other) : null;
   const total = results?.total.GWP ?? 0;
@@ -75,13 +74,11 @@ const Dashboard: React.FC = () => {
     if (results.operationalCarbon === 0) out.push({ tone: 'warn', text: 'No operational energy (B6) in the total. Add energy intensity and a grid factor to report whole-life carbon.', page: 'project', cta: 'Project setup' });
     if (!results.byStage.A4 || !results.byStage.A5) out.push({ tone: 'warn', text: 'Transport (A4) or construction (A5) data is missing for some materials. LEED v4.1 and EN 15978 expect A1–A5.' });
     if (!baselineResults) out.push({ tone: 'info', text: 'Add a baseline building to test the LEED (10% in 3 of 6 categories) and BREEAM reduction thresholds.', page: 'materials', cta: 'Add baseline' });
-    if (resilience.overall == null) out.push({ tone: 'info', text: 'Resilience has not been assessed. Rate climate hazards to get a score and a repair-carbon stress test.', page: 'resilience', cta: 'Assess resilience' });
     return out.slice(0, 6);
-  }, [results, project, total, vsMedian, bm, baselineResults, resilience.overall]);
+  }, [results, project, total, vsMedian, bm, baselineResults]);
 
   const bmMax = bm ? bm.high * 1.3 : 1;
   const pos = (v: number) => `${Math.min(100, (v / bmMax) * 100)}%`;
-  const topHaz = [...resilience.hazards].filter((h) => h.rated).sort((a, b) => b.residual - a.residual).slice(0, 3);
 
   return (
     <div>
@@ -98,14 +95,13 @@ const Dashboard: React.FC = () => {
         <div className="ph-actions">
           <button className="btn btn-pri" onClick={() => go('materials')}><Icon name="plus" size={15} /> Add materials</button>
           {results && <button className="btn btn-out" onClick={() => go('results')}><Icon name="chart" size={15} /> Results</button>}
-          <button className="btn btn-out" onClick={() => go('resilience')}><Icon name="shield" size={15} /> Resilience</button>
         </div>
       </div>
 
       {!results ? (
         <div className="card">
           <EmptyState icon={<Icon name="layers" size={26} />} title="No materials added yet"
-            body="Add the building's materials to see whole-life carbon, hotspots, compliance and resilience. Or load a sample office to explore every page with data.">
+            body="Add the building's materials to see whole-life carbon, hotspots and compliance. Or load a sample office to explore every page with data.">
             <button className="btn btn-pri" onClick={() => go('materials')}><Icon name="plus" size={15} /> Add first material</button>
             <button className="btn btn-out" onClick={loadSample}>Load sample project</button>
           </EmptyState>
@@ -122,7 +118,7 @@ const Dashboard: React.FC = () => {
               foot={results.operationalCarbon > 0 ? `${100 - Math.round(opShare)}% embodied` : 'Add energy data in Project setup'} />
             <Kpi i={4} icon="check" tone={met === complianceResults.length && met > 0 ? 'acc' : met > 0 ? 'warn' : 'err'} label="Standards met" value={`${met}`} unit={`/ ${complianceResults.length}`}
               foot={(() => { const l = complianceResults.find((r) => r.standard === 'LEED_v4_MRc1'); return l ? `LEED v4 MRc1: ${l.creditPoints ?? 0}/3 pts` : 'No data'; })()} />
-            <Kpi i={5} icon="shield" tone={resilience.tone} label="Resilience score" value={resilience.overall == null ? '—' : <CountUp value={resilience.overall} />} unit={resilience.overall == null ? undefined : '/ 100'} foot={resilience.label} />
+            <Kpi i={5} icon="layers" tone="s3" label="Replacements (B4)" value={total > 0 ? <CountUp value={((results.byStage.B4?.GWP ?? 0) / total) * 100} decimals={1} /> : '—'} unit="% of GWP" foot="Carbon from replacing short-life products" />
           </div>
 
           <div className="dash-grid">
@@ -216,21 +212,6 @@ const Dashboard: React.FC = () => {
                 </div>
               ) : <EmptyState compact icon={<Icon name="trendDown" size={22} />} title="No baseline yet" body="Add a baseline building in Materials to see LEED and BREEAM reductions.">
                 <button className="btn btn-sm btn-out" onClick={() => go('materials')}>Add baseline</button></EmptyState>}
-            </div>
-
-            <div className="card dc-4">
-              <div className="card-hd" style={{ marginBottom: 6 }}>
-                <div><div className="t">Resilience</div><div className="s">{resilience.label}</div></div>
-                <div className="r"><button className="btn btn-sm btn-out" onClick={() => go('resilience')}>Open</button></div>
-              </div>
-              <div className="row" style={{ gap: 16, flexWrap: 'nowrap' }}>
-                <Ring value={resilience.overall} tone={resilience.tone} size={104} stroke={9} />
-                <div style={{ flex: 1, minWidth: 0 }}>
-                  {topHaz.length ? topHaz.map((h) => (
-                    <div className="haz-row" key={h.id}><span>{h.label}</span><span className={`badge ${h.residualBand === 'Low' ? 'b-pass' : h.residualBand === 'Moderate' ? 'b-warn' : 'b-fail'}`}>{h.residualBand}</span></div>
-                  )) : <div className="hint">No hazards rated yet. Rate them to see your highest residual risks here.</div>}
-                </div>
-              </div>
             </div>
 
             <div className="card dc-3">

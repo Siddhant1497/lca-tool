@@ -1,5 +1,4 @@
-import type { MaterialEntry, Project, ResilienceState } from '../types/lca';
-import { defaultResilience } from '../types/lca';
+import type { MaterialEntry, Project } from '../types/lca';
 import { getMaterialById } from './materials';
 
 /** A ready-made 10-storey office used by "Load sample project" so every page can be previewed with data. */
@@ -60,18 +59,3 @@ const BASELINE: Row[] = [
 
 export const sampleEntries = () => mk('s', PROPOSED);
 export const sampleBaseline = () => mk('b', BASELINE);
-
-/** A partly-filled resilience assessment for a Mumbai-type coastal site. */
-export const sampleResilience = (): ResilienceState => ({
-  ...defaultResilience(),
-  hazards: {
-    heat: { likelihood: 4, consequence: 3, measures: ['shade', 'mass'] },
-    flood: { likelihood: 4, consequence: 4, measures: ['elevate', 'drain'] },
-    wind: { likelihood: 3, consequence: 3, measures: ['anchor'] },
-    seismic: { likelihood: 2, consequence: 4, measures: ['ductile', 'regular'] },
-    fire: { likelihood: 2, consequence: 4, measures: ['passive', 'active'] },
-    slr: { likelihood: 3, consequence: 3, measures: [] },
-    power: { likelihood: 3, consequence: 3, measures: ['backup'] },
-  },
-  checklist: { assess: true, future: true, critical: true, elevate: true, structure: true, rsl: true, passive: false, backup: true },
-});

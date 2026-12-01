@@ -4,10 +4,9 @@ import { useLCA } from '../../context/LCAContext';
 import { IMPACT_META, LIFECYCLE_STAGES, STAGE_META, BUILDING_TYPE_LABELS } from '../../types/lca';
 import type { ImpactValues } from '../../types/lca';
 import { formatGWP } from '../../utils/lcaCalculator';
-import { CHECKLIST } from '../../data/resilience';
 
 const ExportReport: React.FC = () => {
-  const { state, results, baselineResults, complianceResults, resilience } = useLCA();
+  const { state, results, baselineResults, complianceResults } = useLCA();
   const { project, materialEntries } = state;
   const [done, setDone] = useState<string | null>(null);
 
@@ -42,13 +41,6 @@ const ExportReport: React.FC = () => {
         csv += `"${IMPACT_META[k].label}",${b},${p},${b!==0?((p-b)/Math.abs(b)*100).toFixed(2):0}\n`;
       }
     }
-    csv += `\n=== RESILIENCE ===\nOverall score,${resilience.overall ?? 'not assessed'},${resilience.label}\nHazard risk score,${resilience.riskScore ?? ''}\nMaterial resilience score,${resilience.materialScore ?? ''}\nPreparedness,${resilience.checklistScore}%,${resilience.checklistDone}/${resilience.checklistTotal} items\n`;
-    csv += 'Hazard,Likelihood (1-5),Consequence (1-5),Inherent risk (/25),Residual risk (/25),Measures selected\n';
-    for (const h of resilience.hazards) csv += `"${h.label}",${h.rated ? h.likelihood : ''},${h.rated ? h.consequence : ''},${h.rated ? h.inherent : ''},${h.rated ? h.residual.toFixed(1) : ''},${h.measureCount}\n`;
-    csv += 'Stress test,Damage share (%),Repair carbon (kg CO2e),Per m2 GFA\n';
-    for (const sc of resilience.scenarios) csv += `${sc.label},${sc.ratio},${sc.kg.toFixed(0)},${sc.perM2.toFixed(2)}\n`;
-    csv += 'Open preparedness items\n';
-    for (const c of CHECKLIST) if (!state.resilience?.checklist[c.id]) csv += `"${c.text}"\n`;
     csv += '\n=== COMPLIANCE ===\nStandard,Compliant,Score,Summary\n';
     for (const r of complianceResults) csv += `"${r.label}",${r.compliant},${r.score??''},"${r.summary}"\n`;
     dl(`LCA_${proj}_${now}_FullReport.csv`, csv);
