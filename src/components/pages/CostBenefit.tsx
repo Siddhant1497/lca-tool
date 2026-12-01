@@ -19,6 +19,7 @@ import { TaxCard, ScenarioCard, TornadoCard } from './cba/ScenarioCards';
 const TIER: Record<CbaTier, { label: string; cls: string; tip: string }> = {
   official: { label: 'Official', cls: 'b-pass', tip: 'Government / regulator document' },
   research: { label: 'Research', cls: 'b-info', tip: 'Peer-reviewed or national-lab study' },
+  reported: { label: 'Reported', cls: 'b-na', tip: 'Regulator figure quoted by a secondary source; check the commission order' },
   market: { label: 'Market', cls: 'b-pri', tip: 'Published Indian market prices; replace with quotes' },
   estimate: { label: 'Estimate', cls: 'b-warn', tip: 'Engineering assumption; replace with project data' },
 };
@@ -118,7 +119,7 @@ const CostBenefit: React.FC = () => {
         <Icon name="info" size={16} />
         <span className="grow">
           Badges show where each number comes from: <span className="badge b-pass">Official</span> tariff orders and BEE/CEA/MNRE documents,{' '}
-          <span className="badge b-info">Research</span> studies, <span className="badge b-pri">Market</span> published Indian prices (wide ranges) and{' '}
+          <span className="badge b-info">Research</span> studies, <span className="badge b-na">Reported</span> tariff figures quoted by secondary sources, <span className="badge b-pri">Market</span> published Indian prices (wide ranges) and{' '}
           <span className="badge b-warn">Estimate</span> engineering assumptions. For a client report, enter quotes and your DesignBuilder savings.{' '}
           <button className="btn-link" onClick={() => setShowSrc(true)}>See all {CBA_SOURCES.length} sources</button>
         </span>
@@ -171,7 +172,7 @@ const CostBenefit: React.FC = () => {
         </section>
 
         <section className="card rise">
-          <div className="card-hd"><div><div className="t">Tariff and finance</div><div className="s">MERC FY 2026-27 presets; choose Custom for other states.</div></div></div>
+          <div className="card-hd"><div><div className="t">Tariff and finance</div><div className="s">Commercial tariff presets for Maharashtra, Tamil Nadu, Uttar Pradesh, Karnataka, Telangana, Delhi, Haryana and Gujarat; choose Custom for others.</div></div></div>
           <div className="form-grid">
             <Field label={<>Electricity tariff<SrcBadge id={tariff?.source} /></>} hint={tariff?.note} className="span2">
               <select value={b.tariffPreset} onChange={(e) => { const t = TARIFF_PRESETS.find((x) => x.id === e.target.value)!; setB({ tariffPreset: t.id, ...(t.id !== 'custom' ? { energyRate: t.energy, demandRate: t.demand } : {}) }); }}>

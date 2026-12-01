@@ -34,6 +34,13 @@ describe('measure library', () => {
     const lt = TARIFF_PRESETS.find((t) => t.id === 'msedcl-lt2c-27')!;
     expect(lt.energy).toBeCloseTo(12.16 + 1.14, 6); expect(lt.demand).toBe(525);
   });
+  it('Tamil Nadu and Uttar Pradesh presets match their official orders; other states are marked reported', () => {
+    const t = (id: string) => TARIFF_PRESETS.find((x) => x.id === id)!;
+    expect([t('tn-ht3').energy, t('tn-ht3').demand]).toEqual([9.40, 608]);
+    expect([t('up-hv1-11').energy, t('up-hv1-11').demand]).toEqual([8.32, 430]);
+    expect([t('up-hv1-33').energy, t('up-hv1-33').demand]).toEqual([8.12, 400]);
+    for (const id of ['ka-ht2b', 'tg-ht2a', 'dl-nd', 'hr-ht', 'gj-htp1']) expect(CBA_SOURCES.find((s) => s.id === t(id).source)!.tier).toBe('reported');
+  });
 });
 
 describe('measure results', () => {

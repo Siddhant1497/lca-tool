@@ -4,12 +4,13 @@
  * Every number carries a source and a tier:
  *  - official: read from a government or regulator document (tariff order, BEE/CEA/MNRE publication).
  *  - market:   published Indian market prices (B2B listings, EPC price guides). Wide ranges; use project quotes.
+ *  - reported: regulator figures quoted by secondary sources because the order itself could not be retrieved; check the order.
  *  - estimate: engineering assumption with no single published source. Shown in amber; replace with your
  *              DesignBuilder results or contractor quotes before using the numbers in a report.
  * Collected 10 Nov 2026.
  */
 
-export type CbaTier = 'official' | 'market' | 'estimate' | 'research';
+export type CbaTier = 'official' | 'reported' | 'market' | 'estimate' | 'research';
 export interface CbaSource { id: string; title: string; publisher: string; date: string; url?: string; tier: CbaTier; note: string }
 
 export const CBA_SOURCES: CbaSource[] = [
@@ -73,6 +74,27 @@ export const CBA_SOURCES: CbaSource[] = [
   { id: 'udcpr', tier: 'official', publisher: 'Govt. of Maharashtra, UDCPR 2020 (regulation 7.10)', date: '2020, as amended',
     title: 'Incentive FSI for rated green buildings', url: 'https://www.mmrda.maharashtra.gov.in/sites/default/files/2023-10/UDCPR_compressed_2.pdf',
     note: 'Incentive FSI on basic FSI: GRIHA 3★ / IGBC Silver / LEED Silver 3%; 4★ / Gold 5%; 5★ / Platinum 7%. Granted after pre-certification; outside the normal FSI limits. Other states have their own schemes.' },
+  { id: 'tnerc', tier: 'official', publisher: 'Tamil Nadu Electricity Regulatory Commission (TNPDCL)', date: 'Order 6 of 2025, from 1 Jul 2025',
+    title: 'TNPDCL tariff order 2025: HT-III miscellaneous / commercial', url: 'https://www.tnpdcl.org/static/tnpdcl/assets/files/tariff/2025/TO062025/TO62025.pdf',
+    note: 'HT-III: energy ₹9.40/kWh, demand ₹608/kVA/month (billed on recorded demand or 90% of contract demand). Electricity tax extra.' },
+  { id: 'uperc', tier: 'official', publisher: 'Uttar Pradesh Electricity Regulatory Commission', date: 'FY 2026-27 order',
+    title: 'ARR and tariff of state DISCOMs FY 2026-27, rate schedule HV-1 (non-industrial bulk loads)', url: 'https://www.uperc.org/App_File/UPPCLTariffOrder-pdf72202630151PM.pdf',
+    note: 'HV-1(a) commercial ≥ 75 kW: at 11 kV ₹430/kVA/month + ₹8.32/kVAh; above 11 kV ₹400/kVA/month + ₹8.12/kVAh.' },
+  { id: 'kerc-r', tier: 'reported', publisher: 'KERC (as reported)', date: 'Review order, 3 Mar 2026',
+    title: 'BESCOM HT-2(b) commercial', url: 'https://www.newsdrum.in/national/kerc-increases-electricity-tariffs-for-commercial-industrial-consumers-11175588',
+    note: 'Reported after the KERC review order: ₹390/kVA/month demand and ₹6.90/kWh energy. An earlier multi-year order listed ₹5.75/kWh for FY 2026-27. Confirm on kerc.karnataka.gov.in.' },
+  { id: 'tgerc-r', tier: 'reported', publisher: 'TGERC (as reported)', date: 'FY 2026-27 order, 30 Mar 2026',
+    title: 'TGSPDCL HT-II(A) commercial', url: 'https://vyqon.in/tgerc-issues-tariff-order-for-fy-2026-27-retail-rates-retained-surcharges-and-tod-charges-revised/',
+    note: 'Retail rates retained for FY 2026-27: HT-II(A) ₹8.80/kWh at 11 kV (₹8.00 at 33 kV, ₹7.80 at 132 kV), fixed charge ₹500/kVA/month. Confirm in the TGERC order.' },
+  { id: 'derc-r', tier: 'reported', publisher: 'DERC (as reported)', date: 'Schedule in force since FY 2021-22',
+    title: 'Delhi non-domestic (BRPL, BYPL, TPDDL)', url: 'https://www.sunwavetech.com/blog/solar-epc-delhi-industrial',
+    note: 'Non-domestic above 3 kVA: ₹8.50/kVAh, fixed ₹250/kVA/month, plus about 7% pension trust surcharge and electricity tax. Confirm with the DISCOM bill.' },
+  { id: 'herc-r', tier: 'reported', publisher: 'HERC (as reported)', date: 'FY 2026-27 order (tariffs unchanged)',
+    title: 'DHBVN / UHBVN HT non-domestic', url: 'https://www.sunwavetech.com/blog/dhbvn-net-metering-industrial-haryana-guide',
+    note: 'HT energy reported as ₹6.85–6.95/kVAh at 11 kV with fixed ₹290/kVA/month; HERC kept FY 2026-27 tariffs unchanged. Confirm in the HERC order.' },
+  { id: 'gerc-r', tier: 'reported', publisher: 'GERC (as reported)', date: 'FY 2026-27 schedule, 25 Mar 2026',
+    title: 'DGVCL / MGVCL / PGVCL / UGVCL HTP-I', url: 'https://www.sunwavetech.com/blog/guvnl-net-metering-industrial-gujarat-guide',
+    note: 'HTP-I up to 500 kVA: energy ₹4.00/kWh + FPPAS about ₹2.45/kWh; demand ₹150/kVA/month for the first 500 kVA (₹260 next 500, ₹475 above 1,000). Peak surcharge and midday rebate not modelled. Torrent Power (Ahmedabad, Surat) differs.' },
   { id: 'est', tier: 'estimate', publisher: 'SustainHub engineering assumption', date: '2026',
     title: 'Engineering estimate', note: 'No single published Indian source. Replace with project quotes, DesignBuilder results or measured data.' },
 ];
@@ -103,6 +125,14 @@ export const TARIFF_PRESETS: TariffPreset[] = [
   { id: 'msedcl-ht2-27', label: 'MSEDCL HT-II Commercial, FY 2026-27', energy: 9.43, demand: 560, source: 'merc', note: 'Energy ₹8.83 + wheeling ₹0.60 per kVAh; demand ₹560/kVA/month.' },
   { id: 'msedcl-lt2c-27', label: 'MSEDCL LT-II(C) Non-residential >50 kW, FY 2026-27', energy: 13.30, demand: 525, source: 'merc', note: 'Energy ₹12.16 + wheeling ₹1.14 per kVAh; demand ₹525/kVA/month.' },
   { id: 'msedcl-ht2-abr', label: 'MSEDCL HT-II average billing rate, FY 2026-27 (all-in, no demand split)', energy: 11.24, demand: 0, source: 'merc', note: 'Average billing rate includes fixed charges; use when demand savings are not modelled separately.' },
+ { id: 'tn-ht3', label: 'Tamil Nadu TNPDCL HT-III Commercial (from 1 Jul 2025)', energy: 9.40, demand: 608, source: 'tnerc', note: '₹9.40/kWh + ₹608/kVA/month; add 5% electricity tax in the duty field.' },
+  { id: 'up-hv1-11', label: 'Uttar Pradesh HV-1 Commercial at 11 kV, FY 2026-27', energy: 8.32, demand: 430, source: 'uperc', note: '₹8.32/kVAh + ₹430/kVA/month (above 11 kV: ₹8.12 + ₹400).' },
+  { id: 'up-hv1-33', label: 'Uttar Pradesh HV-1 Commercial above 11 kV, FY 2026-27', energy: 8.12, demand: 400, source: 'uperc', note: '₹8.12/kVAh + ₹400/kVA/month.' },
+  { id: 'ka-ht2b', label: 'Karnataka BESCOM HT-2(b) Commercial (reported)', energy: 6.90, demand: 390, source: 'kerc-r', note: 'As reported after the March 2026 review order; confirm the effective rate.' },
+  { id: 'tg-ht2a', label: 'Telangana HT-II(A) Commercial at 11 kV, FY 2026-27 (reported)', energy: 8.80, demand: 500, source: 'tgerc-r', note: '₹8.80/kWh + ₹500/kVA/month as reported.' },
+  { id: 'dl-nd', label: 'Delhi Non-domestic >3 kVA (reported)', energy: 8.50, demand: 250, source: 'derc-r', note: '₹8.50/kVAh + ₹250/kVA/month; add about 7% pension surcharge plus electricity tax in the duty field.' },
+  { id: 'hr-ht', label: 'Haryana DHBVN/UHBVN HT Non-domestic at 11 kV, FY 2026-27 (reported)', energy: 6.95, demand: 290, source: 'herc-r', note: '₹6.85–6.95/kVAh + ₹290/kVA/month as reported.' },
+  { id: 'gj-htp1', label: 'Gujarat DGVCL/MGVCL/PGVCL/UGVCL HTP-I ≤500 kVA, FY 2026-27 (reported)', energy: 6.45, demand: 150, source: 'gerc-r', note: '₹4.00 energy + about ₹2.45 FPPAS per kWh; ₹150/kVA/month for the first 500 kVA.' },
   { id: 'custom', label: 'Custom (enter your DISCOM tariff)', energy: 10, demand: 500, source: 'est', note: 'Enter the energy, wheeling and demand charges from your tariff order.' },
 ];
 
