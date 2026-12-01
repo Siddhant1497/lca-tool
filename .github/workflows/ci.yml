@@ -30,7 +30,7 @@ jobs:
         run: npm run build
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
-      - name: Browser checks: every page, two-device cloud sync, offline mode
+      - name: "Browser checks: every page, two-device cloud sync, offline mode"
         run: |
           npx vite preview --port 4173 --strictPort &
           npx --yes wait-on@8 -t 60000 http://localhost:4173/
