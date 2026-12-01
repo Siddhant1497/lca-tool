@@ -3,7 +3,7 @@ import { ResponsiveContainer, ComposedChart, Bar, Line, XAxis, YAxis, Tooltip, C
 import { useHub } from '../../context/HubContext';
 import { evalPackage, defaultCba, fmtYears, inr, type CbaState, type CbaRow, type CbaCustom, type MeasureResult } from '../../utils/cba';
 import { CBA_MEASURES, CBA_SOURCES, CBA_CATEGORIES, COOLING_PRESETS, TARIFF_PRESETS, USE_LABEL, EFLH, LIGHT_HOURS, BASIS_SOURCES, sourceById,
-  type CbaBasis, type CbaCategory, type CbaTier, type BuildingUse } from '../../data/cba';
+  DEP_LABEL, type CbaBasis, type CbaCategory, type CbaTier, type BuildingUse, type DepClass } from '../../data/cba';
 import type { MaccBar } from '../../utils/hub';
 import { uid } from '../../utils/hub';
 import { canPrint } from '../../utils/platform';
@@ -14,6 +14,7 @@ import Modal from '../ui/Modal';
 import { useToast } from '../ui/Toast';
 import { Field } from './data/fields';
 import EnergyModelCard from './cba/EnergyModelCard';
+import { TaxCard, ScenarioCard, TornadoCard } from './cba/ScenarioCards';
 
 const TIER: Record<CbaTier, { label: string; cls: string; tip: string }> = {
   official: { label: 'Official', cls: 'b-pass', tip: 'Government / regulator document' },
@@ -130,7 +131,7 @@ const CostBenefit: React.FC = () => {
         <div className="kpi-grid">
           <Kpi i={0} icon="calc" label="Package capex" value={inr(pkg.capex)} foot={`${pkg.count} measures · ${b.capexCase} cost case`} />
           <Kpi i={1} icon="zap" tone="acc" label="Year-1 saving" value={inr(pkg.yr1)} foot={`${n0(pkg.kwh)} kWh · ${n0(pkg.kl)} kL`} />
-          <Kpi i={2} icon="trendDown" tone="s2" label="Simple payback" value={fmtYears(pkg.simple)} foot={`Discounted: ${fmtYears(pkg.discounted)}`} />
+          <Kpi i={2} icon="trendDown" tone="s2" label={b.afterTax ? 'Payback (after tax)' : 'Simple payback'} value={fmtYears(pkg.simple)} foot={`Discounted: ${fmtYears(pkg.discounted)}`} />
           <Kpi i={3} icon="pie" tone={pkg.npv >= 0 ? 'acc' : 'err'} label={`NPV @ ${b.discount}%`} value={inr(pkg.npv)} foot={`IRR ${pct(pkg.irr)} · SIR ${Number.isFinite(pkg.sir) ? pkg.sir.toFixed(2) : '—'}`} />
           <Kpi i={4} icon="leaf" tone="s1" label="CO₂e avoided" value={n0(pkg.co2Yr)} unit="t/yr" foot={`${n0(pkg.co2Life)} t over ${b.years} yr${pkg.embodiedT ? ` incl. ${n0(pkg.embodiedT)} t embodied` : ''}`} />
         </div>
@@ -194,6 +195,7 @@ const CostBenefit: React.FC = () => {
             </Field>
           </div>
         </section>
+        <TaxCard b={b} setB={setB} NumIn={NumIn} />
       </div>
 
       <EnergyModelCard cba={cba} save={save} />
@@ -225,6 +227,8 @@ const CostBenefit: React.FC = () => {
           </table>
         </div>
       </section>
+
+      <ScenarioCard cba={cba} save={save} />
 
       {pkg && (
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 440px), 1fr))', gap: 16, marginBottom: 16 }}>
@@ -262,6 +266,7 @@ const CostBenefit: React.FC = () => {
           </section>
         </div>
       )}
+      {pkg && <div style={{ marginBottom: 16 }}><TornadoCard cba={cba} /></div>}
       {macc.length > 0 && (
         <section className="card rise" style={{ marginBottom: 16 }}>
           <div className="card-hd"><div><div className="t">Marginal abatement cost curve</div><div className="s">Width: average tCO₂e/yr over {b.years} years (embodied savings spread over the period). Height: −NPV per tonne. Below zero saves money.</div></div></div>
@@ -297,6 +302,7 @@ const CostBenefit: React.FC = () => {
             <Field label="Water saved (kL/yr)"><NumIn label="kL" value={custom.kl} onChange={(v) => setCustom({ ...custom, kl: v })} /></Field>
             <Field label="Extra O&M (₹/yr)"><NumIn label="O&M" value={custom.om} onChange={(v) => setCustom({ ...custom, om: v })} /></Field>
             <Field label="Life (years)"><NumIn label="Life" value={custom.life} min={1} onChange={(v) => setCustom({ ...custom, life: v })} /></Field>
+            <Field label="Tax depreciation block"><select value={custom.dep ?? 'plant'} onChange={(e) => setCustom({ ...custom, dep: e.target.value as DepClass })}>{(Object.keys(DEP_LABEL) as DepClass[]).map((d) => <option key={d} value={d}>{DEP_LABEL[d]}</option>)}</select></Field>
             <Field label="Basis / note" className="span2"><input value={custom.note ?? ''} placeholder="e.g. Baseline 1,512 MWh vs proposed 1,452 MWh; quote from vendor X" onChange={(e) => setCustom({ ...custom, note: e.target.value })} /></Field>
           </div>
         </Modal>
@@ -367,7 +373,7 @@ const MeasureRow: React.FC<{ r: MeasureResult; on: boolean; open: boolean; cba: 
               <b>Calculation</b>
               <ol style={{ margin: '4px 0 0', paddingLeft: 18 }}>{r.steps.map((s, i) => <li key={i}>{s}</li>)}</ol>
               <div className="muted" style={{ marginTop: 6 }}>
-                Discounted payback {fmtYears(r.discounted)} · SIR {Number.isFinite(r.sir) ? r.sir.toFixed(2) : '—'} · {n0(r.kl)} kL/yr water · {n0(r.kva)} kVA ·{' '}
+                Tax block: {DEP_LABEL[m.dep]} · Discounted payback {fmtYears(r.discounted)} · SIR {Number.isFinite(r.sir) ? r.sir.toFixed(2) : '—'} · {n0(r.kl)} kL/yr water · {n0(r.kva)} kVA ·{' '}
                 Sources: {m.src.map((s) => sourceById(s)?.publisher).filter(Boolean).join('; ')}
               </div>
             </div>

@@ -108,3 +108,46 @@ describe('package', () => {
     expect(evalPackage(s).pkg).toBeNull();
   });
 });
+
+describe('tax, incentives, scenarios and sensitivity', async () => {
+  const { sensitivity, presetScenarios, scenarioState } = await import('../cba');
+  const { DEP_RATE } = await import('../../data/cba');
+  const pv = (b: CbaBasis) => evalMeasure(M('pv'), { on: true, v: { kwp: 100, yield: 1400, om: 0 } }, b);
+  it('after tax: savings taxed and 40% WDV depreciation shield on solar', () => {
+    const r = pv({ ...flat, afterTax: true, taxRate: 25.17 });
+    const T = 0.2517, cap = 4_500_000, save = 140000 * 9.43;
+    expect(DEP_RATE.renewable).toBe(40);
+    expect(r.flows[1]).toBeCloseTo(save * (1 - T) + T * cap * 0.4, 3);
+    expect(r.flows[2]).toBeCloseTo(save * 0.995 * (1 - T) + T * cap * 0.6 * 0.4, 3);
+    expect(r.simple).toBeCloseTo(cap / r.flows[1], 9);
+  });
+  it('building-class measures get 10% depreciation', () => {
+    const g = evalMeasure(M('glazing'), { on: true, v: {} }, { ...flat, afterTax: true, taxRate: 25 });
+    const pre = evalMeasure(M('glazing'), { on: true, v: {} }, flat);
+    expect(g.flows[1]).toBeCloseTo(pre.flows[1] * 0.75 + 0.25 * g.capex * 0.10, 3);
+  });
+  it('package incentives reduce net capex and add yearly cash', () => {
+    const s: CbaState = { ...defaultCba(), basis: { ...flat, incentiveUpfront: 1_000_000, incentiveAnnual: 50_000, incentiveYears: 3 } };
+    const s0: CbaState = { ...s, basis: flat };
+    const a = evalPackage(s).pkg!, z = evalPackage(s0).pkg!;
+    expect(a.flows[0] - z.flows[0]).toBeCloseTo(1_000_000, 6);
+    expect(a.flows[3] - z.flows[3]).toBeCloseTo(50_000, 6);
+    expect(a.flows[4] - z.flows[4]).toBeCloseTo(0, 6);
+    expect(a.simple).toBeLessThan(z.simple);
+  });
+  it('preset scenarios set the ECSBC+ / Super ECSBC targets', () => {
+    const p = presetScenarios(defaultCba());
+    const plus = p.find((x) => x.id === 'p-plus')!, sup = p.find((x) => x.id === 'p-super')!;
+    expect(plus.rows.led.v.lpd).toBe(7.6); expect(sup.rows.led.v.lpd).toBe(5.0); expect(plus.rows.roofins.v.u1).toBe(0.2);
+    expect(sup.rows.pv.on).toBe(true); expect(plus.rows.pv.on).toBe(false);
+    const a = evalPackage(scenarioState(defaultCba(), plus)).pkg!, b = evalPackage(scenarioState(defaultCba(), sup)).pkg!;
+    expect(b.kwh).toBeGreaterThan(a.kwh);
+  });
+  it('tornado: higher capex lowers NPV, higher savings raise it', () => {
+    const t = sensitivity({ ...defaultCba(), basis: flat })!;
+    const cap = t.bars.find((x) => x.label === 'Capex')!, sav = t.bars.find((x) => x.label === 'Energy and water savings')!;
+    expect(cap.low).toBeLessThan(t.base); expect(cap.high).toBeGreaterThan(t.base);
+    expect(sav.low).toBeLessThan(t.base); expect(sav.high).toBeGreaterThan(t.base);
+    for (let i = 1; i < t.bars.length; i++) expect(Math.abs(t.bars[i - 1].high - t.bars[i - 1].low)).toBeGreaterThanOrEqual(Math.abs(t.bars[i].high - t.bars[i].low));
+  });
+});

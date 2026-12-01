@@ -67,9 +67,20 @@ export const CBA_SOURCES: CbaSource[] = [
   { id: 'lbnl', tier: 'research', publisher: 'Lawrence Berkeley National Laboratory', date: '2010s',
     title: 'Advanced lighting controls testbed: occupancy and daylight controls', url: 'https://eta-publications.lbl.gov/publications/comparison-control-options-private',
     note: 'Commissioned occupancy + daylight controls: up to 46% lighting savings. Default here: 25%.' },
+  { id: 'itax', tier: 'official', publisher: 'Income-tax Act 2025 (s.34) and Income-tax Rules; Income Tax Department', date: 'effective 1 Apr 2026',
+    title: 'Tax depreciation blocks and corporate tax rate', url: 'https://www.incometaxindia.gov.in/w/special-regimes-for-taxation-of-individuals-huf-aop-boi-ajp-companies-and-co-operative-societies',
+    note: 'Written-down-value rates carried over from the 1961 Act: renewable energy devices (solar PV, solar water heaters) 40%, energy-saving devices (e.g. motor-speed controllers, energy monitoring, waste-heat recovery) 40%, air/water pollution control equipment 40%, general plant & machinery 15%, buildings 10%. Concessional domestic company rate 22% + 10% surcharge + 4% cess = 25.17%. 40% blocks may need supporting certification: confirm with the client\'s tax adviser.' },
+  { id: 'udcpr', tier: 'official', publisher: 'Govt. of Maharashtra, UDCPR 2020 (regulation 7.10)', date: '2020, as amended',
+    title: 'Incentive FSI for rated green buildings', url: 'https://www.mmrda.maharashtra.gov.in/sites/default/files/2023-10/UDCPR_compressed_2.pdf',
+    note: 'Incentive FSI on basic FSI: GRIHA 3★ / IGBC Silver / LEED Silver 3%; 4★ / Gold 5%; 5★ / Platinum 7%. Granted after pre-certification; outside the normal FSI limits. Other states have their own schemes.' },
   { id: 'est', tier: 'estimate', publisher: 'SustainHub engineering assumption', date: '2026',
     title: 'Engineering estimate', note: 'No single published Indian source. Replace with project quotes, DesignBuilder results or measured data.' },
 ];
+
+/** Income-tax depreciation blocks (written-down value, %/yr). */
+export type DepClass = 'renewable' | 'energy' | 'pollution' | 'plant' | 'building';
+export const DEP_RATE: Record<DepClass, number> = { renewable: 40, energy: 40, pollution: 40, plant: 15, building: 10 };
+export const DEP_LABEL: Record<DepClass, string> = { renewable: 'Renewable energy device 40%', energy: 'Energy-saving device 40%', pollution: 'Pollution control 40%', plant: 'Plant & machinery 15%', building: 'Building 10%' };
 
 export type CbaCategory = 'Design & process' | 'HVAC' | 'Lighting' | 'Envelope' | 'Renewables' | 'Water' | 'Materials';
 export const CBA_CATEGORIES: CbaCategory[] = ['Design & process', 'HVAC', 'Lighting', 'Envelope', 'Renewables', 'Water', 'Materials'];
@@ -106,6 +117,12 @@ export interface CbaBasis {
   discount: number; cpi: number; years: number;
   gridEF: number; gridDecline: number; carbonPrice: number;
   capexCase: 'low' | 'typical' | 'high';
+  /** After-tax view for a company: tax on savings and depreciation tax shield. */
+  afterTax: boolean; taxRate: number;
+  /** Package-level incentives: upfront (e.g. value of incentive FSI) and yearly (e.g. property-tax rebate). */
+  incentiveUpfront: number; incentiveAnnual: number; incentiveYears: number;
+  /** Sensitivity multipliers (not shown as inputs). */
+  capexMult?: number; saveMult?: number;
 }
 
 export const DEFAULT_BASIS: CbaBasis = {
@@ -117,11 +134,14 @@ export const DEFAULT_BASIS: CbaBasis = {
   discount: 10, cpi: 5.1, years: 20,
   gridEF: 0.675, gridDecline: 2, carbonPrice: 0,
   capexCase: 'typical',
+  afterTax: false, taxRate: 25.17,
+  incentiveUpfront: 0, incentiveAnnual: 0, incentiveYears: 5,
 };
 
 /** Which basis fields carry which source (for the source badges next to inputs). */
 export const BASIS_SOURCES: Partial<Record<keyof CbaBasis, string>> = {
   eflh: 'beecool', baseKwhTRh: 'beecool', energyRate: 'merc', demandRate: 'merc', gridEF: 'cea', cpi: 'rbi',
+  taxRate: 'itax', incentiveUpfront: 'udcpr',
   annualKwh: 'est', coolingTR: 'est', lightHours: 'est', waterRate: 'est', escalation: 'est', gridDecline: 'est', discount: 'est',
 };
 
@@ -145,6 +165,7 @@ export interface CbaMeasure {
   /** Cost per unit of `qty` (or lump sum when qty is absent). incremental = premium over the conventional option. */
   cost: { per: string; qty?: string; low: number; typical: number; high: number; basis: 'incremental' | 'full'; src: string[] };
   life: number;
+  dep: DepClass;         // tax depreciation block
   calc: (b: CbaBasis, v: Record<string, number>) => MeasureEffect;
   src: string[];         // sources for the savings method
   credits: string;
@@ -162,19 +183,19 @@ export const CBA_MEASURES: CbaMeasure[] = [
     what: 'Energy model (e.g. DesignBuilder/EnergyPlus) at concept and design stage to test envelope, glazing, shading, HVAC and controls options against an ECBC / ASHRAE 90.1 baseline.',
     inputs: [{ key: 'pct', label: 'Saving found by optimisation', unit: '% of building electricity', def: () => 5, step: 0.5, src: 'est' }],
     cost: { per: 'lump sum (modelling fee)', low: 150_000, typical: 300_000, high: 600_000, basis: 'full', src: ['est'] },
-    life: 20, src: ['undp', 'est'], credits: 'LEED EAp2/EAc2 · IGBC EE · GRIHA Cr 7', defaultOn: true,
+    life: 20, dep: 'building', src: ['undp', 'est'], credits: 'LEED EAp2/EAc2 · IGBC EE · GRIHA Cr 7', defaultOn: true,
     calc: (b, v) => ({ kwh: b.annualKwh * v.pct / 100, steps: [`${f0(b.annualKwh)} kWh/yr × ${v.pct}% = ${f0(b.annualKwh * v.pct / 100)} kWh/yr`, 'Replace the % with (baseline − proposed) / baseline from your model, or enter the simulated kWh directly.'] }) },
   { id: 'cx', cat: 'Design & process', name: 'Enhanced commissioning (design review to seasonal testing)',
     what: 'Third-party commissioning authority from design to 10 months after handover.',
     inputs: [{ key: 'pct', label: 'Energy saved by commissioning', unit: '% of building electricity', def: () => 5, step: 0.5, src: 'est' }],
     cost: { per: '₹/m² of GFA', qty: 'gfa', low: 40, typical: 80, high: 150, basis: 'full', src: ['est'] },
-    life: 8, src: ['est'], credits: 'LEED EAc1 · IGBC EE · GRIHA Cr 27',
+    life: 8, dep: 'plant', src: ['est'], credits: 'LEED EAc1 · IGBC EE · GRIHA Cr 27',
     calc: (b, v) => ({ kwh: b.annualKwh * v.pct / 100, steps: [`${f0(b.annualKwh)} kWh/yr × ${v.pct}% = ${f0(b.annualKwh * v.pct / 100)} kWh/yr`, 'Benefit assumed to last 8 years without recommissioning.'] }) },
   { id: 'bms', cat: 'Design & process', name: 'BMS with smart energy and water metering',
     what: 'Building management system with sub-metering of HVAC, lighting, plug loads and water, and monthly performance review.',
     inputs: [{ key: 'pct', label: 'Saving from monitoring and control', unit: '% of building electricity', def: () => 5, step: 0.5, src: 'est' }],
     cost: { per: '₹/m² of GFA', qty: 'gfa', low: 250, typical: 450, high: 800, basis: 'full', src: ['est'] },
-    life: 12, src: ['est'], credits: 'LEED EAc3 · IGBC EE · GRIHA Cr 28',
+    life: 12, dep: 'energy', src: ['est'], credits: 'LEED EAc3 · IGBC EE · GRIHA Cr 28',
     calc: (b, v) => ({ kwh: b.annualKwh * v.pct / 100, steps: [`${f0(b.annualKwh)} kWh/yr × ${v.pct}% = ${f0(b.annualKwh * v.pct / 100)} kWh/yr`] }) },
 
   /* HVAC */
@@ -186,7 +207,7 @@ export const CBA_MEASURES: CbaMeasure[] = [
       { key: 'dkw', label: 'Rated chiller power saved', unit: 'kW/TR', def: () => 0.10, step: 0.01, src: 'beecool' },
     ],
     cost: { per: '₹/TR (premium over 2-star screw)', qty: 'tr', low: 4000, typical: 8000, high: 14000, basis: 'incremental', src: ['chiller', 'est'] },
-    life: 20, src: ['beecool'], credits: 'LEED EAc2 · IGBC EE · GRIHA Cr 7',
+    life: 20, dep: 'plant', src: ['beecool'], credits: 'LEED EAc2 · IGBC EE · GRIHA Cr 7',
     calc: (b, v) => {
       const trh = v.tr * b.eflh;
       return { plant: v.newEff, kva: v.tr * v.dkw / 0.95,
@@ -198,25 +219,25 @@ export const CBA_MEASURES: CbaMeasure[] = [
     what: 'Replace packaged or ducted split units with an inverter VRF system for the same zones.',
     inputs: [{ key: 'tr', label: 'DX capacity replaced', unit: 'TR', def: () => 0 }, { key: 'base', label: 'DX efficiency', unit: 'kWh/TRh', def: () => 1.269, step: 0.01, src: 'beecool' }, { key: 'eff', label: 'VRF efficiency', unit: 'kWh/TRh', def: () => 0.658, step: 0.01, src: 'beecool' }],
     cost: { per: '₹/TR (premium over DX)', qty: 'tr', low: 10000, typical: 20000, high: 35000, basis: 'incremental', src: ['est'] },
-    life: 15, src: ['beecool'], credits: 'LEED EAc2 · IGBC EE · GRIHA Cr 7',
+    life: 15, dep: 'plant', src: ['beecool'], credits: 'LEED EAc2 · IGBC EE · GRIHA Cr 7',
     calc: (b, v) => ({ kwh: v.tr * b.eflh * (v.base - v.eff), steps: [`${f0(v.tr)} TR × ${f0(b.eflh)} h × (${v.base} − ${v.eff}) = ${f0(v.tr * b.eflh * (v.base - v.eff))} kWh/yr`, 'Enter the DX tonnage being replaced (0 = not used).'] }) },
   { id: 'rac', cat: 'HVAC', name: 'Split ACs: BEE 3-star → 5-star inverter',
     what: 'Higher-ISEER room and split air conditioners.',
     inputs: [{ key: 'tr', label: 'Split AC capacity', unit: 'TR', def: () => 0 }, { key: 'base', label: '3-star efficiency', unit: 'kWh/TRh', def: () => 0.886, step: 0.01, src: 'beecool' }, { key: 'eff', label: '5-star efficiency', unit: 'kWh/TRh', def: () => 0.709, step: 0.01, src: 'est' }],
     cost: { per: '₹/TR (premium over 3-star)', qty: 'tr', low: 3000, typical: 6000, high: 9000, basis: 'incremental', src: ['est'] },
-    life: 10, src: ['beecool', 'est'], credits: 'LEED EAc2 · IGBC EE · GRIHA Cr 7',
+    life: 10, dep: 'plant', src: ['beecool', 'est'], credits: 'LEED EAc2 · IGBC EE · GRIHA Cr 7',
     calc: (b, v) => ({ kwh: v.tr * b.eflh * (v.base - v.eff), steps: [`${f0(v.tr)} TR × ${f0(b.eflh)} h × (${v.base} − ${v.eff}) = ${f0(v.tr * b.eflh * (v.base - v.eff))} kWh/yr`, '5-star at ISEER 5.0 vs 3-star at 4.0: 0.886 × 4.0 / 5.0 = 0.709 kWh/TRh.'] }) },
   { id: 'vfd', cat: 'HVAC', name: 'VFDs on AHU fans and chilled/condenser water pumps',
     what: 'Variable-speed drives with static-pressure and ΔP reset; savings follow the fan and pump affinity laws.',
     inputs: [{ key: 'kw', label: 'Motor power controlled', unit: 'kW', def: (b) => Math.round(b.coolingTR * 0.37), src: 'beecool' }, { key: 'lf', label: 'Average load factor', unit: '%', def: () => 80, src: 'est' }, { key: 'pct', label: 'Energy saved', unit: '%', def: () => 30, src: 'est' }],
     cost: { per: '₹/kW installed with panel', qty: 'kw', low: 1500, typical: 4000, high: 6800, basis: 'full', src: ['vfd'] },
-    life: 12, src: ['beecool', 'est'], credits: 'LEED EAc2 · IGBC EE · GRIHA Cr 7',
+    life: 12, dep: 'energy', src: ['beecool', 'est'], credits: 'LEED EAc2 · IGBC EE · GRIHA Cr 7',
     calc: (b, v) => { const k = v.kw * v.lf / 100 * b.eflh * 1.2 * v.pct / 100; return { kwh: k, steps: [`Default motor kW = TR × 0.37 (AHU 0.25 + pumps 0.12 kW/TR, BEE/GIZ 2025)`, `${f0(v.kw)} kW × ${v.lf}% × ${f0(b.eflh * 1.2)} h × ${v.pct}% = ${f0(k)} kWh/yr`] }; } },
   { id: 'hrw', cat: 'HVAC', name: 'Heat recovery wheel on fresh air',
     what: 'Enthalpy wheel pre-cools and dehumidifies outdoor air with exhaust air.',
     inputs: [{ key: 'ls', label: 'Fresh air', unit: 'L/s', def: (b) => b.occupants * 8.5, src: 'est' }, { key: 'dh', label: 'Average enthalpy difference', unit: 'kJ/kg', def: () => 18, src: 'est' }, { key: 'eff', label: 'Wheel effectiveness', unit: '%', def: () => 70, src: 'est' }],
     cost: { per: '₹ per L/s', qty: 'ls', low: 150, typical: 300, high: 500, basis: 'full', src: ['est'] },
-    life: 15, src: ['est'], credits: 'LEED EAc2 / EQ · IGBC EE · GRIHA Cr 7/12',
+    life: 15, dep: 'energy', src: ['est'], credits: 'LEED EAc2 / EQ · IGBC EE · GRIHA Cr 7/12',
     calc: (b, v) => {
       const kwhTh = 1.2 * v.ls / 1000 * v.dh * v.eff / 100 * b.eflh;
       const fan = v.ls / 1000 * 200 / 0.6 * b.eflh / 1000;
@@ -228,13 +249,13 @@ export const CBA_MEASURES: CbaMeasure[] = [
     what: 'LED luminaires and layout to reach a lower lighting power density than the ECSBC 2024 limit (office 9.5 W/m²; ECSBC+ 7.6; Super ECSBC 5.0).',
     inputs: [{ key: 'area', label: 'Lit area', unit: 'm²', def: (b) => b.gfa }, { key: 'base', label: 'Baseline LPD', unit: 'W/m²', def: () => 9.5, step: 0.1, src: 'ecbc' }, { key: 'lpd', label: 'Proposed LPD', unit: 'W/m²', def: () => 6.0, step: 0.1 }],
     cost: { per: '₹/m² (premium)', qty: 'area', low: 100, typical: 250, high: 450, basis: 'incremental', src: ['eesl', 'est'] },
-    life: 15, src: ['ecbc'], credits: 'LEED EAc2 · IGBC EE · GRIHA Cr 7', defaultOn: true,
+    life: 15, dep: 'plant', src: ['ecbc'], credits: 'LEED EAc2 · IGBC EE · GRIHA Cr 7', defaultOn: true,
     calc: (b, v) => { const k = v.area * (v.base - v.lpd) * b.lightHours / 1000; return { kwh: k, trh: k * COOL_FRAC / kWhPerTRh, steps: [`${f0(v.area)} m² × (${v.base} − ${v.lpd}) W/m² × ${f0(b.lightHours)} h = ${f0(k)} kWh/yr`, `Less heat to cool: ${f0(k)} × ${COOL_FRAC} ÷ 3.517 = ${f0(k * COOL_FRAC / kWhPerTRh)} TRh/yr`] }; } },
   { id: 'ctrl', cat: 'Lighting', name: 'Occupancy and daylight-linked lighting controls',
     what: 'Occupancy/vacancy sensors in enclosed rooms and daylight dimming in perimeter zones, commissioned.',
     inputs: [{ key: 'area', label: 'Controlled area', unit: 'm²', def: (b) => b.gfa * 0.7 }, { key: 'lpd', label: 'LPD controlled', unit: 'W/m²', def: () => 6.0, step: 0.1 }, { key: 'pct', label: 'Lighting energy saved', unit: '%', def: () => 25, src: 'lbnl' }],
     cost: { per: '₹/m² controlled', qty: 'area', low: 120, typical: 250, high: 400, basis: 'full', src: ['est'] },
-    life: 12, src: ['lbnl'], credits: 'LEED EAc2 / EQ · IGBC EE · GRIHA Cr 7/10', defaultOn: true,
+    life: 12, dep: 'plant', src: ['lbnl'], credits: 'LEED EAc2 / EQ · IGBC EE · GRIHA Cr 7/10', defaultOn: true,
     calc: (b, v) => { const k = v.area * v.lpd * b.lightHours / 1000 * v.pct / 100; return { kwh: k, trh: k * COOL_FRAC / kWhPerTRh, steps: [`${f0(v.area)} m² × ${v.lpd} W/m² × ${f0(b.lightHours)} h × ${v.pct}% = ${f0(k)} kWh/yr`, `Less heat to cool: ${f0(k * COOL_FRAC / kWhPerTRh)} TRh/yr`] }; } },
 
   /* Envelope */
@@ -242,19 +263,19 @@ export const CBA_MEASURES: CbaMeasure[] = [
     what: 'Solar-reflective coating on exposed roof (ECSBC 2024 cool roof: solar reflectance ≥ 0.70, emittance ≥ 0.75); reduces heat gain to the top floor.',
     inputs: [{ key: 'area', label: 'Roof area', unit: 'm²', def: (b) => b.roofArea }, { key: 'q', label: 'Heat gain avoided', unit: 'kWh(th)/m²·yr', def: () => 25, src: 'est' }],
     cost: { per: '₹/m²', qty: 'area', low: 200, typical: 300, high: 400, basis: 'full', src: ['coolroof'] },
-    life: 10, src: ['est'], credits: 'LEED SSc5 · IGBC SS heat island · GRIHA Cr 3', defaultOn: true,
+    life: 10, dep: 'building', src: ['est'], credits: 'LEED SSc5 · IGBC SS heat island · GRIHA Cr 3', defaultOn: true,
     calc: (_b, v) => ({ trh: v.area * v.q / kWhPerTRh, steps: [`${f0(v.area)} m² × ${v.q} kWh(th)/m² = ${f0(v.area * v.q)} kWh(th) = ${f0(v.area * v.q / kWhPerTRh)} TRh/yr`, 'Take the heat-gain value from a DesignBuilder run with roof SRI changed.'] }) },
   { id: 'roofins', cat: 'Envelope', name: 'Roof insulation to ECSBC 2024 (U ≤ 0.26, about 100 mm XPS)',
     what: 'XPS insulation over an RCC roof slab to reach the ECSBC 2024 roof limit of U ≤ 0.26 W/m²K (0.20 for ECSBC+).',
     inputs: [{ key: 'area', label: 'Roof area', unit: 'm²', def: (b) => b.roofArea }, { key: 'u0', label: 'U uninsulated', unit: 'W/m²K', def: () => 2.0, step: 0.01, src: 'est' }, { key: 'u1', label: 'U insulated', unit: 'W/m²K', def: () => 0.26, step: 0.01, src: 'ecbc' }, { key: 'cdh', label: 'Sol-air cooling degree-hours', unit: 'K·h/yr', def: () => 35000, src: 'est' }],
     cost: { per: '₹/m² installed', qty: 'area', low: 650, typical: 850, high: 1100, basis: 'full', src: ['xps', 'est'] },
-    life: 30, src: ['ecbc', 'est'], credits: 'LEED EAc2 · IGBC EE · GRIHA Cr 7',
+    life: 30, dep: 'building', src: ['ecbc', 'est'], credits: 'LEED EAc2 · IGBC EE · GRIHA Cr 7',
     calc: (_b, v) => { const q = v.area * (v.u0 - v.u1) * v.cdh / 1000; return { trh: q / kWhPerTRh, steps: [`${f0(v.area)} m² × (${v.u0} − ${v.u1}) W/m²K × ${f0(v.cdh)} K·h ÷ 1000 = ${f0(q)} kWh(th) = ${f0(q / kWhPerTRh)} TRh/yr`, 'Use sol-air degree-hours from the project weather file.'] }; } },
   { id: 'glazing', cat: 'Envelope', name: 'Double-glazed low-e units instead of single clear glass',
     what: 'DGU with low-e coating (SHGC ≈ 0.25, U ≈ 1.8) replacing single clear glass (SHGC ≈ 0.80, U ≈ 5.8).',
     inputs: [{ key: 'area', label: 'Glazing area', unit: 'm²', def: (b) => Math.round(b.gfa * 0.15) }, { key: 'dshgc', label: 'SHGC reduction', unit: '', def: () => 0.55, step: 0.01, src: 'est' }, { key: 'irr', label: 'Solar on glazing, cooling hours', unit: 'kWh/m²·yr', def: () => 450, src: 'est' }, { key: 'du', label: 'U-value reduction', unit: 'W/m²K', def: () => 4.0, step: 0.1, src: 'est' }, { key: 'cdh', label: 'Cooling degree-hours', unit: 'K·h/yr', def: () => 20000, src: 'est' }],
     cost: { per: '₹/m² (premium over single glazing)', qty: 'area', low: 2500, typical: 6500, high: 9500, basis: 'incremental', src: ['glazing'] },
-    life: 25, src: ['est'], credits: 'LEED EAc2 · IGBC EE · GRIHA Cr 7/10',
+    life: 25, dep: 'building', src: ['est'], credits: 'LEED EAc2 · IGBC EE · GRIHA Cr 7/10',
     calc: (_b, v) => { const q = v.area * (v.dshgc * v.irr + v.du * v.cdh / 1000); return { trh: q / kWhPerTRh, steps: [`Solar: ${f0(v.area)} m² × ${v.dshgc} × ${v.irr} = ${f0(v.area * v.dshgc * v.irr)} kWh(th)`, `Conduction: ${f0(v.area)} × ${v.du} × ${f0(v.cdh)} ÷ 1000 = ${f0(v.area * v.du * v.cdh / 1000)} kWh(th)`, `Total ${f0(q)} kWh(th) = ${f0(q / kWhPerTRh)} TRh/yr`] }; } },
 
   /* Renewables */
@@ -262,14 +283,14 @@ export const CBA_MEASURES: CbaMeasure[] = [
     what: 'Grid-connected rooftop PV under net/gross metering, self-consumed on site.',
     inputs: [{ key: 'kwp', label: 'Capacity', unit: 'kWp', def: (b) => Math.round(b.roofArea * 0.6 / 6.5) }, { key: 'yield', label: 'Specific yield', unit: 'kWh/kWp·yr', def: () => 1400, src: 'est' }, { key: 'om', label: 'O&M', unit: '₹/kWp·yr', def: () => 500, src: 'est' }],
     cost: { per: '₹/kWp installed (C&I EPC)', qty: 'kwp', low: 38000, typical: 45000, high: 52000, basis: 'full', src: ['cisolar', 'mnre'] },
-    life: 25, src: ['est'], credits: 'LEED EAc5 · IGBC EE · GRIHA Cr 8', defaultOn: true,
+    life: 25, dep: 'renewable', src: ['est'], credits: 'LEED EAc5 · IGBC EE · GRIHA Cr 8', defaultOn: true,
     calc: (_b, v) => ({ kwh: v.kwp * v.yield, om: v.kwp * v.om, degrade: 0.5,
       steps: [`Default capacity: 60% of roof at 6.5 m²/kWp`, `${f0(v.kwp)} kWp × ${f0(v.yield)} kWh/kWp = ${f0(v.kwp * v.yield)} kWh/yr in year 1, falling 0.5%/yr`, 'Check the yield with PVsyst or PVWatts for the site.'] }) },
   { id: 'swh', cat: 'Renewables', name: 'Solar water heating (replacing electric heaters)',
     what: 'Evacuated-tube solar water heaters with electric backup.',
     inputs: [{ key: 'lpd', label: 'Hot water demand', unit: 'litres/day', def: (b) => (b.use === '24h' ? Math.round(b.gfa / 10) : 0) }, { key: 'sf', label: 'Solar fraction', unit: '%', def: () => 70, src: 'est' }, { key: 'dt', label: 'Temperature rise', unit: 'K', def: () => 35, src: 'est' }],
     cost: { per: '₹ per litre/day', qty: 'lpd', low: 125, typical: 200, high: 300, basis: 'full', src: ['est'] },
-    life: 15, src: ['est'], credits: 'LEED EAc5 · IGBC EE · GRIHA Cr 8',
+    life: 15, dep: 'renewable', src: ['est'], credits: 'LEED EAc5 · IGBC EE · GRIHA Cr 8',
     calc: (_b, v) => { const k = v.lpd * 365 * v.dt * 4.186 / 3600 * v.sf / 100 / 0.95; return { kwh: k, steps: [`${f0(v.lpd)} L/day × 365 × ${v.dt} K × 4.186 kJ/kg·K ÷ 3600 × ${v.sf}% ÷ 0.95 heater efficiency = ${f0(k)} kWh/yr`] }; } },
 
   /* Water */
@@ -277,19 +298,19 @@ export const CBA_MEASURES: CbaMeasure[] = [
     what: 'Flow fixtures below the IGBC/GRIHA baseline flow rates.',
     inputs: [{ key: 'occ', label: 'Occupants', unit: 'people', def: (b) => b.occupants }, { key: 'lpcd', label: 'Water saved per person', unit: 'litres/day', def: () => 10, src: 'est' }, { key: 'n', label: 'Fixtures fitted', unit: 'nos', def: (b) => Math.round(b.occupants / 8) }],
     cost: { per: '₹ per fixture (premium)', qty: 'n', low: 300, typical: 1500, high: 4000, basis: 'incremental', src: ['fixtures'] },
-    life: 10, src: ['est'], credits: 'LEED WEc2 · IGBC WE · GRIHA Cr 13', defaultOn: true,
+    life: 10, dep: 'building', src: ['est'], credits: 'LEED WEc2 · IGBC WE · GRIHA Cr 13', defaultOn: true,
     calc: (b, v) => { const kl = v.occ * v.lpcd * b.workDays / 1000; return { kl, kwh: kl * 0.4, steps: [`${f0(v.occ)} × ${v.lpcd} L × ${b.workDays} days = ${f0(kl)} kL/yr`, `Pumping saved ${f0(kl)} kL × 0.4 kWh/kL = ${f0(kl * 0.4)} kWh/yr (estimate)`] }; } },
   { id: 'stp', cat: 'Water', name: 'On-site STP with treated-water reuse',
     what: 'MBBR/SBR plant with tertiary treatment; treated water reused for flushing, landscape and cooling tower make-up. Often mandatory: then count only the reuse piping as incremental.',
     inputs: [{ key: 'kld', label: 'Capacity', unit: 'KLD', def: (b) => Math.round(b.occupants * 45 / 1000 * 0.85) }, { key: 'reuse', label: 'Share reused', unit: '%', def: () => 60, src: 'est' }, { key: 'opex', label: 'Running cost', unit: '₹/kL treated', def: () => 20, src: 'stp' }],
     cost: { per: '₹/KLD', qty: 'kld', low: 30000, typical: 45000, high: 60000, basis: 'full', src: ['stp'] },
-    life: 15, src: ['stp'], credits: 'LEED WEc2 · IGBC WE · GRIHA Cr 14',
+    life: 15, dep: 'pollution', src: ['stp'], credits: 'LEED WEc2 · IGBC WE · GRIHA Cr 14',
     calc: (b, v) => { const treated = v.kld * b.workDays; const kl = treated * v.reuse / 100; return { kl, om: treated * v.opex, kwh: -treated * 1.0, steps: [`${f0(v.kld)} KLD × ${b.workDays} days = ${f0(treated)} kL treated; ${v.reuse}% reused = ${f0(kl)} kL/yr`, `Running cost ${f0(treated)} × ₹${v.opex} = ₹${f0(treated * v.opex)}/yr; power 1.0 kWh/KLD = ${f0(treated)} kWh/yr`] }; } },
   { id: 'rwh', cat: 'Water', name: 'Rainwater harvesting storage for reuse',
     what: 'Roof run-off collected, filtered and stored for non-potable use.',
     inputs: [{ key: 'area', label: 'Catchment', unit: 'm²', def: (b) => b.roofArea }, { key: 'rain', label: 'Annual rainfall', unit: 'mm', def: () => 800, src: 'est' }, { key: 'cap', label: 'Share captured and used', unit: '%', def: () => 50, src: 'est' }, { key: 'vol', label: 'Storage', unit: 'm³', def: (b) => Math.round(b.roofArea * 0.02) }],
     cost: { per: '₹/m³ of storage', qty: 'vol', low: 6000, typical: 9000, high: 14000, basis: 'full', src: ['est'] },
-    life: 25, src: ['est'], credits: 'LEED SSc4 / WE · IGBC SS/WE · GRIHA Cr 15',
+    life: 25, dep: 'building', src: ['est'], credits: 'LEED SSc4 / WE · IGBC SS/WE · GRIHA Cr 15',
     calc: (_b, v) => { const kl = v.area * v.rain / 1000 * 0.85 * v.cap / 100; return { kl, steps: [`${f0(v.area)} m² × ${v.rain} mm × 0.85 run-off × ${v.cap}% = ${f0(kl)} kL/yr`, 'Use the IMD normal rainfall for the city.'] }; } },
 
   /* Materials (embodied carbon; one-time) */
@@ -297,19 +318,19 @@ export const CBA_MEASURES: CbaMeasure[] = [
     what: 'Autoclaved aerated concrete blocks for walls. Lighter walls can also reduce structure; thermal benefit not counted here.',
     inputs: [{ key: 'vol', label: 'Masonry volume', unit: 'm³', def: (b) => Math.round(b.gfa * 0.12) }, { key: 'dc', label: 'Embodied carbon saved', unit: 'kgCO₂e/m³', def: () => 250, src: 'est' }],
     cost: { per: '₹/m³ (difference vs clay brick)', qty: 'vol', low: -1500, typical: -500, high: 500, basis: 'incremental', src: ['est'] },
-    life: 60, src: ['est'], credits: 'LEED MRc1/MRc2 · IGBC MR · GRIHA Cr 19/21',
+    life: 60, dep: 'building', src: ['est'], credits: 'LEED MRc1/MRc2 · IGBC MR · GRIHA Cr 19/21',
     calc: (_b, v) => ({ embodiedT: v.vol * v.dc / 1000, steps: [`${f0(v.vol)} m³ × ${v.dc} kgCO₂e/m³ = ${f0(v.vol * v.dc / 1000)} tCO₂e saved once`, 'Clay brick ≈ 0.22 kgCO₂e/kg × 1,900 kg/m³ ≈ 420; AAC ≈ 170 kgCO₂e/m³ (ICE-based estimates; use EPDs).'] }) },
   { id: 'scm', cat: 'Materials', name: 'Fly ash / GGBS blended cement (PPC/PSC) instead of OPC',
     what: 'Replace part of the OPC in concrete with fly ash or GGBS.',
     inputs: [{ key: 'vol', label: 'Concrete volume', unit: 'm³', def: (b) => Math.round(b.gfa * 0.4) }, { key: 'cem', label: 'Cement content', unit: 'kg/m³', def: () => 350, src: 'est' }, { key: 'rep', label: 'Replacement', unit: '%', def: () => 30, src: 'est' }],
     cost: { per: '₹/m³ of concrete (difference)', qty: 'vol', low: -280, typical: -175, high: 0, basis: 'incremental', src: ['cement'] },
-    life: 60, src: ['est'], credits: 'LEED MRc1 · IGBC MR · GRIHA Cr 19',
+    life: 60, dep: 'building', src: ['est'], credits: 'LEED MRc1 · IGBC MR · GRIHA Cr 19',
     calc: (_b, v) => { const t = v.vol * v.cem * v.rep / 100 * 0.8 / 1000; return { embodiedT: t, steps: [`${f0(v.vol)} m³ × ${v.cem} kg × ${v.rep}% replaced × 0.8 kgCO₂e/kg avoided = ${f0(t)} tCO₂e saved once`, 'Cost: PPC/PSC ₹20–40 per bag below OPC → ₹140–280 per m³ at 350 kg/m³.'] }; } },
   { id: 'steel', cat: 'Materials', name: 'Recycled-content (EAF) reinforcement steel',
     what: 'Rebar from electric-arc-furnace mills with high scrap content.',
     inputs: [{ key: 't', label: 'Steel', unit: 'tonnes', def: (b) => Math.round(b.gfa * 0.04) }, { key: 'dc', label: 'Embodied carbon saved', unit: 'tCO₂e/t', def: () => 1.0, step: 0.1, src: 'est' }],
     cost: { per: '₹/t (premium)', qty: 't', low: 0, typical: 1000, high: 3000, basis: 'incremental', src: ['est'] },
-    life: 60, src: ['est'], credits: 'LEED MRc1/MRc3 · IGBC MR · GRIHA Cr 19/21',
+    life: 60, dep: 'building', src: ['est'], credits: 'LEED MRc1/MRc3 · IGBC MR · GRIHA Cr 19/21',
     calc: (_b, v) => ({ embodiedT: v.t * v.dc, steps: [`${f0(v.t)} t × ${v.dc} tCO₂e/t = ${f0(v.t * v.dc)} tCO₂e saved once`, 'Use the mill EPDs: BF-BOF rebar is typically 2–2.5 tCO₂e/t, EAF 0.5–1.5.'] }) },
 ];
 

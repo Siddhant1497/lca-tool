@@ -28,7 +28,10 @@ export async function exportCbaWorkbook(cba: CbaState, org: string) {
     [S('Water cost'), N(b.waterRate), S('₹/kL'), null], [S('Water escalation'), N(b.waterEsc, '0.0'), S('%/yr'), null],
     [S('Discount rate (nominal)'), N(b.discount, '0.0'), S('%'), null], [S('O&M inflation'), N(b.cpi, '0.0'), S('%/yr'), S('RBI FY 2026-27 CPI projection')],
     [S('Analysis period'), N(b.years, '0'), S('years'), null], [S('Grid emission factor'), N(b.gridEF, '0.000'), S('tCO₂/MWh'), S('CEA v22.0, FY 2025-26')],
-    [S('Grid decarbonisation'), N(b.gridDecline, '0.0'), S('%/yr'), null], [S('Internal carbon price'), N(b.carbonPrice), S('₹/tCO₂e'), null], [S('Capex case'), S(b.capexCase), null, null]];
+    [S('Grid decarbonisation'), N(b.gridDecline, '0.0'), S('%/yr'), null], [S('Internal carbon price'), N(b.carbonPrice), S('₹/tCO₂e'), null], [S('Capex case'), S(b.capexCase), null, null],
+    [S('Cash flows'), S(b.afterTax ? 'After tax (company)' : 'Before tax'), null, S(b.afterTax ? 'Savings taxed; WDV depreciation shield by block (Income-tax Act 2025 s.34)' : null)],
+    [S('Corporate tax rate'), N(b.afterTax ? b.taxRate : null, '0.00'), S('%'), null],
+    [S('Upfront incentive'), N(b.incentiveUpfront), S('₹'), S('e.g. incentive FSI value (UDCPR 7.10)')], [S('Yearly incentive'), N(b.incentiveAnnual), S('₹/yr'), S(`for ${b.incentiveYears} years`)]];
 
   const res: C[][] = [[H('Included'), H('Measure'), H('Category'), H('Capex ₹'), H('Basis'), H('Year-1 saving ₹'), H('kWh/yr'), H('kVA'), H('kL/yr'), H('Simple payback (yr)'), H('Discounted payback (yr)'), H('NPV ₹'), H('IRR'), H('SIR'), H('tCO₂e/yr'), H('Embodied tCO₂e (once)'), H('₹/tCO₂e'), H('Life (yr)'), H('Credits'), H('Calculation')],
     ...rows.map((r) => { const m = CBA_MEASURES.find((x) => x.id === r.id);
