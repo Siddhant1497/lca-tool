@@ -8,6 +8,7 @@ One workspace for a sustainability consultant's core numbers: **GHG inventory, d
 
 | Area | What it does |
 |---|---|
+| **Client reports** | Branded Word reports from the workspace: GHG inventory and disclosures, decarbonisation strategy, cost–benefit analysis and certification status (portfolio, documentation progress, EDGE), alone or combined behind one cover. House style: Times New Roman, numbered headings (1 / 1.1 / 1.1.1), bulleted text, tables with repeating header rows; firm name, logo, accent colour and footer saved once. Sample: `docs/samples/SAMPLE-client-report.docx`. |
 | **Clients** | Separate workspace per client (switcher in the header). **Client sharing** builds a read-only, single-file dashboard per client with only the sections, disclosure frameworks and certification projects you tick; activity data and factor libraries never leave your workspace. See [docs/HOSTING.md](docs/HOSTING.md). |
 | **Documentation** | Credit narrative templates: **IGBC** (from the IGBC Narrative Builder: 6 rating systems, 271 credits, filled from the calculation workbook's named ranges), **LEED BD+C New Construction v5, v4.1 and v4**, and **GRIHA Version 6 and v2019**, filled from a Project facts form. LEED and GRIHA credit names and maximum points are unit-tested against the official USGBC scorecards and GRIHA Council manuals (`src/data/narratives/official.ts` lists each source). Type project facts in place; per-credit status, owner and due date; Copy for Word. Sample IGBC workbooks for every rating are in `docs/samples/` (`python3 scripts/make_sample_workbooks.py` rebuilds them). |
 | **EDGE** | EDGE v3 tracker: enter the energy, water and materials savings from the IFC EDGE App and get the level (Certified ≥ 20% in all three, Advanced ≥ 40% energy, Zero Carbon readiness: 100% cover, 12 months of data, 75% occupancy for commercial) with the gap to the next level. All 63 EDGE v3 measures carry the evidence list for the preliminary and post-construction audits, read from the IFC user guides; track claimed measures, documents in hand, status, owner and auditor queries, and export the evidence tracker to Excel. |
@@ -33,7 +34,7 @@ Merge PR #1 into the default branch (`claude/lca-analysis-tool-CQfCB`), then set
 ```bash
 npm install
 npm run dev        # http://localhost:3000
-npm test           # 108 unit tests: pathway, strategy, factor packs, sharing, narratives vs official scorecards, workbook reader, sample workbooks, portal
+npm test           # 111 unit tests: pathway, strategy, factor packs, sharing, narratives vs official scorecards, workbook reader, sample workbooks, portal
 npm run build      # production build in dist/
 npm run smoke      # browser smoke test of every page (run after build with `npx vite preview --port 4173`)
 ```

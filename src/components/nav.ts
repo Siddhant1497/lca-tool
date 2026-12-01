@@ -10,6 +10,7 @@ export const NAV: NavItem[] = [
   { page: 'docs',       icon: 'file',      label: 'Documentation',  module: 'certs' },
   { page: 'edge',       icon: 'building',  label: 'EDGE',           module: 'certs' },
   { page: 'reports',    icon: 'clipboard', label: 'Disclosures' },
+  { page: 'reportsDoc', icon: 'clipboard', label: 'Client reports' },
   { page: 'share',      icon: 'link',      label: 'Client sharing' },
   { page: 'data',       icon: 'database',  label: 'Data Manager' },
   { page: 'dashboard',  icon: 'home',      label: 'LCA Overview',   sect: 'Building LCA', module: 'lca' },
