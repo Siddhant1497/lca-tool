@@ -42,3 +42,24 @@ describe('EDGE levels (Part 1 Certification Guidance)', () => {
     expect(g.claimed).toBe(2); expect(g.done).toBe(3); expect(g.docs).toBe(docs); expect(g.ready).toBe(1);
   });
 });
+
+describe('EDGE evidence requests for the client portal', async () => {
+  const { edgeRequests, buildPayload } = await import('../share');
+  const { buildPortalUpdate } = await import('../portal');
+  const { SAMPLE } = await import('../../data/hubSample');
+  const p = { ...newEdgeProject('e1', 'Tower A'), measures: { EEM01: { claimed: true, design: [true, false] }, WEM01: { claimed: true, design: [true, true] }, EEM02: { claimed: false } } };
+  const hub = { ...SAMPLE, loaded: true, isSample: false, edge: [p] };
+  it('asks only for documents not yet in hand on claimed measures', () => {
+    const r = edgeRequests(hub, ['e1']);
+    expect(r).toHaveLength(1);
+    expect(r[0].ref).toBe('EDGE EEM01');
+    expect(r[0].title).toContain(EDGE_MEASURES.find((m) => m.id === 'EEM01')!.design[1]);
+    expect(edgeRequests(hub, [])).toHaveLength(0);
+  });
+  it('reaches the portal update only when certifications or documentation are shared', () => {
+    const cfg = { sections: ['certs'] as never[], frameworks: [], projectIds: [], edgeIds: ['e1'], title: '', preparedBy: '', note: '', createdAt: '' };
+    expect(buildPortalUpdate(buildPayload(hub, 'Acme', cfg)).requests).toHaveLength(1);
+    expect(buildPortalUpdate(buildPayload(hub, 'Acme', { ...cfg, sections: ['kpis'] as never[] })).requests).toBeUndefined();
+    expect(JSON.stringify(buildPayload(hub, 'Acme', cfg).state)).not.toContain('Tower A');   // EDGE workspace data itself is not shared
+  });
+});

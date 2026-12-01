@@ -22,6 +22,7 @@ export interface ShareConfig {
   projectIds: string[];         // certification projects to include
   docIds?: string[];            // documentation sets to include
   portalUrl?: string;           // this client's live portal page
+  edgeIds?: string[];           // EDGE projects whose missing evidence becomes portal requests
   title: string; preparedBy: string; note: string; createdAt: string;
 }
 

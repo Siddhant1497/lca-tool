@@ -86,6 +86,11 @@ code { font-family: var(--mono); font-size: .76rem; color: var(--pri); white-spa
 .req .note { font-size: .82rem; margin-top: 6px; padding: 7px 10px; border-radius: 8px; background: var(--surf2); border: 1px solid var(--line) }
 .req .acts { display: flex; gap: 6px; flex-wrap: wrap; align-items: flex-start; justify-content: flex-end }
 .req .reply { grid-column: 1 / -1; display: flex; gap: 8px; flex-wrap: wrap }
+.req.late h4::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--bad); margin-right: 7px; vertical-align: middle }
+.req .files { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px }
+.req .file { font-size: .8rem; padding: 4px 9px; border: 1px solid var(--line); border-radius: 8px; text-decoration: none; color: inherit; max-width: 100%; overflow-wrap: anywhere }
+.req .file small { color: var(--muted) }
+#reqCount { display: flex; gap: 6px; flex-wrap: wrap; align-items: center }
 .req .reply textarea { flex: 1 1 260px; min-height: 38px; resize: vertical }
 .btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 8px; border: 1px solid var(--line); background: var(--surf); font-weight: 600; font-size: .82rem; cursor: pointer }
 .btn:hover:not(:disabled) { border-color: var(--line2); background: var(--surf2) }
@@ -120,7 +125,7 @@ input, select, textarea { border: 1px solid var(--line); border-radius: 8px; pad
     <div class="row">
       <label class="btn pri" for="file">Import update from SustainHub (.json)</label>
       <input id="file" type="file" accept=".json,application/json" class="sr">
-      <label style="display:flex;gap:6px;align-items:center;font-size:.82rem"><input type="checkbox" id="autoReq" checked> Add a document request for each credit marked "Awaiting client"</label>
+      <label style="display:flex;gap:6px;align-items:center;font-size:.82rem"><input type="checkbox" id="autoReq" checked> Add document requests for credits marked "Awaiting client" and missing EDGE evidence</label>
     </div>
     <div style="font-size:.78rem;color:var(--muted);margin-top:8px">In SustainHub: Client sharing → choose sections → Download portal update. Invite the client from this page's Share menu: Contributor lets them answer requests, Viewer is read-only.</div>
   </section>
@@ -182,7 +187,10 @@ input, select, textarea { border: 1px solid var(--line); border-radius: 8px; pad
   const SEG = { 'p-na': 'var(--line2)', 'p-warn': 'var(--warn)', 'p-info': 'var(--info)', 'p-bad': 'var(--bad)', 'p-pri': 'var(--pri)', 'p-ok': 'var(--ok)' };
   const RQ = { Open: 'p-warn', Sent: 'p-info', Accepted: 'p-ok', 'Needs changes': 'p-bad' };
 
-  let db = null, isEditor = false, canWrite = null, update = null, requests = [];
+  let db = null, assets = null, isEditor = false, canWrite = null, update = null, requests = [];
+  const today = () => new Date().toISOString().slice(0, 10);
+  const isOverdue = (r) => r.due && r.status !== 'Accepted' && r.due < today();
+  const size = (b) => (b >= 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB');
 
   /* ── rendering ── */
   function render() {
@@ -268,20 +276,52 @@ input, select, textarea { border: 1px solid var(--line); border-radius: 8px; pad
 
   function renderRequests() {
     const open = requests.filter((r) => r.status !== 'Accepted');
-    $('reqCount').innerHTML = requests.length ? `<span class="pill ${open.length ? 'p-warn' : 'p-ok'}">${open.length} open</span><span class="pill p-na">${requests.length - open.length} done</span>` : '';
+    const late = open.filter(isOverdue);
+    $('reqCount').innerHTML = requests.length ? `${late.length ? `<span class="pill p-bad">${late.length} overdue</span>` : ''}<span class="pill ${open.length ? 'p-warn' : 'p-ok'}">${open.length} open</span><span class="pill p-na">${requests.length - open.length} done</span>${isEditor && open.length ? '<button class="btn sm" id="remind" type="button">Copy reminder email</button>' : ''}` : '';
     $('reqForm').hidden = !isEditor;
-    if (!requests.length) { $('reqs').innerHTML = `<div class="empty"><b>No requests at the moment</b>${isEditor ? 'Add one above, or import an update with credits marked "Awaiting client".' : 'When your consultant needs drawings, invoices or reports, they will appear here.'}</div>`; return; }
+    if (!requests.length) { $('reqs').innerHTML = `<div class="empty"><b>No requests at the moment</b>${isEditor ? 'Add one above, or import an update with credits marked "Awaiting client" or missing EDGE evidence.' : 'When your consultant needs drawings, invoices or reports, they will appear here.'}</div>`; return; }
     const order = { Open: 0, 'Needs changes': 1, Sent: 2, Accepted: 3 };
     const can = db && canWrite !== false;
-    $('reqs').innerHTML = [...requests].sort((a, b) => (order[a.status] - order[b.status]) || String(a.due || '9').localeCompare(String(b.due || '9'))).map((r) => {
-      const overdue = r.due && r.status !== 'Accepted' && new Date(r.due + 'T23:59') < new Date();
-      return `<div class="req" data-id="${esc(r.id)}"><div><h4>${esc(r.title)}</h4><div class="meta">${r.ref ? `<code>${esc(r.ref)}</code> · ` : ''}${r.due ? `due ${date(r.due)}${overdue ? ' · <span class="pill p-bad">Overdue</span>' : ''} · ` : ''}updated ${ago(r.updatedAt || r.createdAt)}</div>
+    $('reqs').innerHTML = [...requests].sort((a, b) => (Number(isOverdue(b)) - Number(isOverdue(a))) || (order[a.status] - order[b.status]) || String(a.due || '9').localeCompare(String(b.due || '9'))).map((r) => {
+      const overdue = isOverdue(r);
+      const days = overdue ? Math.round((new Date(today()) - new Date(r.due)) / 864e5) : 0;
+      const files = (r.files || []).map((f) => `<a class="file" href="/_blob/${encodeURIComponent(f.id)}" target="_blank" rel="noopener">📎 ${esc(f.name)} <small>${esc(size(f.size || 0))} · ${esc(date(f.at))}</small></a>`).join('');
+      return `<div class="req${overdue ? ' late' : ''}" data-id="${esc(r.id)}"><div><h4>${esc(r.title)}</h4><div class="meta">${r.ref ? `<code>${esc(r.ref)}</code> · ` : ''}${r.due ? `due ${date(r.due)}${overdue ? ` · <span class="pill p-bad">Overdue ${days} day${days === 1 ? '' : 's'}</span>` : ''} · ` : ''}updated ${ago(r.updatedAt || r.createdAt)}</div>
+        ${files ? `<div class="files">${files}</div>` : ''}
         ${r.clientNote ? `<div class="note"><b>Client:</b> ${esc(r.clientNote)}</div>` : ''}${r.consultantNote ? `<div class="note"><b>Consultant:</b> ${esc(r.consultantNote)}</div>` : ''}</div>
         <div class="acts"><span class="pill ${RQ[r.status] || 'p-na'}">${esc(r.status)}</span>
           ${isEditor ? `<button class="btn sm" data-act="Accepted">Accept</button><button class="btn sm" data-act="Needs changes">Needs changes</button><button class="btn sm" data-act="delete" aria-label="Remove request">Remove</button>` : ''}</div>
-        ${can && r.status !== 'Accepted' ? `<div class="reply"><textarea id="n-${esc(r.id)}" placeholder="${isEditor ? 'Note to the client' : 'Add a note, e.g. sent by email on 4 Nov, or a shared-drive link'}" aria-label="Note"></textarea>${isEditor ? `<button class="btn sm" data-act="note">Save note</button>` : `<button class="btn sm pri" data-act="Sent">Mark as sent</button>`}</div>` : ''}</div>`;
+        ${can && r.status !== 'Accepted' ? `<div class="reply"><textarea id="n-${esc(r.id)}" placeholder="${isEditor ? 'Note to the client' : 'Add a note, e.g. sent by email on 4 Nov, or a shared-drive link'}" aria-label="Note"></textarea>${assets ? `<label class="btn sm">Attach file<input type="file" data-up="${esc(r.id)}" hidden></label>` : ''}${isEditor ? `<button class="btn sm" data-act="note">Save note</button>` : `<button class="btn sm pri" data-act="Sent">Mark as sent</button>`}</div>` : ''}</div>`;
     }).join('');
   }
+
+  /* ── uploads: files go to the page's asset store; the request keeps the asset id ── */
+  $('reqs').addEventListener('change', async (e) => {
+    const inp = e.target.closest('input[data-up]'); if (!inp || !assets || !db) return;
+    const f = inp.files[0]; inp.value = ''; if (!f) return;
+    if (f.size > 20 * 1048576) { toast('That file is over 20 MB. Share a drive link in the note instead.'); return; }
+    const id = inp.dataset.up, r = requests.find((x) => x.id === id);
+    toast('Uploading ' + f.name + '…');
+    try {
+      const a = await assets.upload(f);
+      const now = new Date().toISOString();
+      await db.collection('requests').doc(id).update({ files: [...(r?.files || []), { id: a.id, name: f.name.slice(0, 120), size: a.sizeBytes || f.size, at: now }], updatedAt: now, ...(isEditor ? {} : { status: 'Sent' }) });
+      toast(isEditor ? 'File attached' : 'File sent. Your consultant can see it now.');
+    } catch (err) { toast(err?.code === 'not_granted' ? 'Uploads are not enabled for your access. Share a drive link in the note instead.' : 'Upload failed: ' + (err?.message || 'try again')); }
+  });
+
+  /* ── reminder email: open requests, overdue first, ready to paste ── */
+  $('reqCount').addEventListener('click', async (e) => {
+    if (e.target.id !== 'remind') return;
+    const open = requests.filter((r) => r.status !== 'Accepted').sort((a, b) => (Number(isOverdue(b)) - Number(isOverdue(a))) || String(a.due || '9').localeCompare(String(b.due || '9')));
+    const line = (r) => `• ${r.title}${r.due ? ` (due ${date(r.due)}${isOverdue(r) ? ', overdue' : ''})` : ''}${r.status === 'Needs changes' ? ' – needs changes, see note on the portal' : r.status === 'Sent' ? ' – received, under review' : ''}`;
+    const late = open.filter(isOverdue), rest = open.filter((r) => !isOverdue(r));
+    const text = [`Subject: Documents pending for ${update?.client || 'your project'}`, '', 'Hello,', '',
+      `A quick update on the documents we still need${late.length ? `. ${late.length} item${late.length === 1 ? ' is' : 's are'} past the due date` : ''}:`, '',
+      ...(late.length ? ['Overdue', ...late.map(line), ''] : []), ...(rest.length ? ['Open', ...rest.map(line), ''] : []),
+      'You can upload files or add a note against each item on the project portal.', '', 'Thank you,'].join('\n');
+    try { await navigator.clipboard.writeText(text); toast('Reminder copied. Paste it into your email.'); } catch { toast('Copy was blocked by the browser.'); }
+  });
 
   /* ── actions ── */
   $('reqs').addEventListener('click', async (e) => {
@@ -323,6 +363,15 @@ input, select, textarea { border: 1px solid var(--line); border-radius: 8px; pad
           have.add(c.id); added++;
         }
       }
+      if ($('autoReq').checked && Array.isArray(u.requests)) {
+        const have = new Set(requests.map((r) => r.ref));
+        for (const q of u.requests) {
+          if (!q?.ref || have.has(q.ref)) continue;
+          const now = new Date().toISOString();
+          await db.collection('requests').add({ title: String(q.title).slice(0, 600), ref: String(q.ref), due: q.due || '', status: 'Open', createdAt: now, updatedAt: now });
+          have.add(q.ref); added++;
+        }
+      }
       toast(`Portal updated${added ? ` · ${added} new request${added > 1 ? 's' : ''}` : ''}. Open client views refresh now.`);
     } catch (err) { toast('Could not publish the update: ' + (err?.message || 'try again')); }
   });
@@ -331,8 +380,8 @@ input, select, textarea { border: 1px solid var(--line); border-radius: 8px; pad
   const setLive = (on, txt) => { $('live').classList.toggle('on', on); $('liveTxt').textContent = txt; };
   async function boot() {
     if (!window.claude?.use) { setLive(false, 'Offline preview'); $('waitTitle').textContent = 'Open this portal on claude.ai'; $('waitBody').textContent = 'Live data loads when the page is opened from its claude.ai link.'; return; }
-    const [d, u] = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
-    db = d;
+    const [d, u, a] = await Promise.all([window.claude.use('db'), window.claude.use('user'), window.claude.use('assets')]);
+    db = d; assets = a;
     isEditor = (await u?.canEdit()) ?? false;
     canWrite = u ? await u.can('data.write') : null;
     $('ownerBox').hidden = !isEditor;

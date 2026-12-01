@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { useHub } from '../../context/HubContext';
 import { useLCA } from '../../context/LCAContext';
 import { SHARE_SECTIONS, type SectionKey, type ShareConfig } from '../../context/ShareContext';
-import { buildPayload, fillTemplate } from '../../utils/share';
+import { buildPayload, fillTemplate, edgeRequests } from '../../utils/share';
 import { saveFile } from '../../utils/platform';
 import { disclosures } from '../../utils/hub';
 import Icon from '../ui/Icon';
@@ -180,6 +180,17 @@ const ClientShare: React.FC = () => {
               <li>Download the update below and use <b>Import update</b> in the portal. Every open client view refreshes live.</li>
               <li>Clients tick off requested documents and leave notes; you see it straight away.</li>
             </ol>
+            {certsOn && (hub.edge?.length ?? 0) > 0 && (
+              <div className="field" style={{ marginBottom: 10 }}><label>Ask for missing EDGE evidence</label>
+                {(hub.edge ?? []).map((e) => (
+                  <label key={e.id} className="row" style={{ gap: 8, fontSize: '.84rem' }}>
+                    <input type="checkbox" checked={(cfg.edgeIds ?? []).includes(e.id)} onChange={(ev) => setCfg({ ...cfg, edgeIds: ev.target.checked ? [...(cfg.edgeIds ?? []), e.id] : (cfg.edgeIds ?? []).filter((x) => x !== e.id) })} />
+                    {e.name} <span className="muted">({edgeRequests(hub, [e.id]).length} measures with documents outstanding)</span>
+                  </label>
+                ))}
+                <span className="hint">Each claimed measure with documents not yet in hand becomes a request on the portal. Needs the Certification or Documentation section ticked.</span>
+              </div>
+            )}
             <div className="field" style={{ marginBottom: 10 }}><label>This client's portal link</label>
               <input value={cfg.portalUrl ?? ''} onChange={(e) => setCfg({ ...cfg, portalUrl: e.target.value.trim() })} placeholder="https://claude.ai/artifact/…" /></div>
             <div className="row">

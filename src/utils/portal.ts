@@ -12,6 +12,8 @@ export interface PortalUpdate {
   roadmap?: { id: string; name: string; scope: number; abatement: number; year?: number; status: string; phase: string }[];
   certs?: { id: string; name: string; system: string; target: string; needed: number; secured: number; likely: number; max: number; unit: string; stage: string; next: string }[];
   docs?: SharePayload['docs'];
+  /** Document requests to add on import (de-duplicated by ref). */
+  requests?: SharePayload['requests'];
 }
 
 export function buildPortalUpdate(p: SharePayload): PortalUpdate {
@@ -29,5 +31,6 @@ export function buildPortalUpdate(p: SharePayload): PortalUpdate {
   if (st.levers.length && (has('strategy') || has('levers')) && m) out.roadmap = st.levers.map((l) => ({ id: l.id, name: l.name, scope: l.scope, abatement: l.abatement, year: l.year, status: l.status, phase: l.status === 'Implemented' ? 'Done' : phaseOf(l, m.latest.year) }));
   if (st.projects.length) out.certs = st.projects.map((x) => ({ id: x.id, name: x.name, system: `${x.system} ${x.version}`.trim(), target: x.targetLabel, needed: x.needed, secured: x.secured, likely: x.likely, max: x.max, unit: x.unit, stage: x.stage, next: x.next }));
   if (p.docs?.length) out.docs = p.docs;
+  if (p.requests?.length) out.requests = p.requests;
   return out;
 }
