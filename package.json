@@ -11,7 +11,8 @@
     "build:viewer": "vite build -c vite.viewer.config.ts && node scripts/copy-viewer.mjs",
     "predev": "npm run build:viewer",
     "smoke": "node scripts/smoke.mjs",
-    "e2e:cloud": "node scripts/cloud-e2e.mjs"
+    "e2e:cloud": "node scripts/cloud-e2e.mjs",
+    "e2e:offline": "node scripts/offline-check.mjs"
   },
   "dependencies": {
     "docx": "^9.16.2",
