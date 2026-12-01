@@ -1,0 +1,964 @@
+[
+ {
+  "title": "Project summary",
+  "credits": [
+   {
+    "id": "Project",
+    "name": "Project description",
+    "pts": "",
+    "tab": "Project Inputs",
+    "intent": "{{Proj_Name|@}} ({{Proj_Type|@}}, {{Proj_City|@}}; LEED project ID {{Proj_ID|@}}) is pursuing LEED v4.1 BD+C: New Construction.",
+    "approach": [
+     "Site area {{Site_Area|#,##0}} m2; gross floor area {{GFA|#,##0}} m2; {{FTE|#,##0}} regular occupants and {{Visitors|#,##0}} peak visitors a day.",
+     "The project targets {{Total_Points|0}} points ({{Cert_Level|@}}); prerequisites still open: {{Prereq_Open|0}}."
+    ],
+    "evidence": [
+     "Project information form, area calculations and occupancy [[document reference]]."
+    ],
+    "result": "Review stage: {{Proj_Stage|@}}.",
+    "preempt": []
+   }
+  ]
+ },
+ {
+  "title": "Integrative Process",
+  "credits": [
+   {
+    "id": "IP c1",
+    "name": "Integrative Process",
+    "pts": "1 point",
+    "tab": "IP",
+    "intent": "Find synergies between disciplines early, using energy and water analyses to shape the design.",
+    "approach": [
+     "Strategy: {{NOTE_IP_c1|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "Integrative process narrative: energy-related and water-related analyses done in schematic design and how they changed the design [[document title, number and date]].",
+     "Owner's Project Requirements reflecting the analyses; meeting notes or workshop records [[document title, number and date]]."
+    ],
+    "result": "Points targeted: {{PT_IP_c1|0}} of 1; status {{ST_IP_c1|@}}.",
+    "preempt": []
+   }
+  ]
+ },
+ {
+  "title": "Location and Transportation",
+  "credits": [
+   {
+    "id": "LT c1",
+    "name": "LEED for Neighborhood Development Location",
+    "pts": "16 points",
+    "tab": "LT",
+    "intent": "Avoid development on inappropriate sites and reward location within a certified sustainable neighbourhood.",
+    "approach": [
+     "Strategy: {{NOTE_LT_c1|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "LEED ND certificate or plan showing the project inside a certified LEED ND boundary [[document title, number and date]]."
+    ],
+    "result": "Points targeted: {{PT_LT_c1|0}} of 16; status {{ST_LT_c1|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "LT c2",
+    "name": "Sensitive Land Protection",
+    "pts": "1 point",
+    "tab": "LT",
+    "intent": "Avoid building on environmentally sensitive land and reduce the footprint's impact.",
+    "approach": [
+     "Strategy: {{NOTE_LT_c2|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "Site plan and survey showing the project footprint against sensitive land (prime farmland, flood zone, habitat, wetland, water bodies) [[document title, number and date]].",
+     "Statement on previously developed land, with aerial photographs [[document title, number and date]]."
+    ],
+    "result": "Points targeted: {{PT_LT_c2|0}} of 1; status {{ST_LT_c2|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "LT c3",
+    "name": "High Priority Site and Equitable Development",
+    "pts": "2 points",
+    "tab": "LT",
+    "intent": "Encourage building in places that need investment and support equitable development.",
+    "approach": [
+     "Strategy: {{NOTE_LT_c3|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "Map or certificate showing the high-priority site (historic district, priority designation, brownfield) or equitable development measures [[document title, number and date]]."
+    ],
+    "result": "Points targeted: {{PT_LT_c3|0}} of 2; status {{ST_LT_c3|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "LT c4",
+    "name": "Surrounding Density and Diverse Uses",
+    "pts": "5 points",
+    "tab": "LT",
+    "intent": "Locate in dense areas with everyday services in walking distance, reducing car travel.",
+    "approach": [
+     "Combined density (sq ft per acre of buildable land): {{LT4_Density|#,##0.##}} .",
+     "Diverse uses within walking distance: {{LT4_Uses|#,##0.##}} nos.",
+     "Strategy: {{NOTE_LT_c4|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "Density calculation (residential and non-residential within 400 m) [[document title, number and date]].",
+     "Vicinity map with diverse uses within 800 m walking distance and a list of uses by category [[document title, number and date]]."
+    ],
+    "result": "Points targeted: {{PT_LT_c4|0}} of 5; status {{ST_LT_c4|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "LT c5",
+    "name": "Access to Quality Transit",
+    "pts": "5 points",
+    "tab": "LT",
+    "intent": "Locate near frequent public transit to cut private vehicle use.",
+    "approach": [
+     "Weekday trips: {{LT5_Weekday|#,##0.##}} nos.",
+     "Weekend trips: {{LT5_Weekend|#,##0.##}} nos.",
+     "Strategy: {{NOTE_LT_c5|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "Map of transit stops within walking distance (400 m bus / 800 m rail) with walking routes [[document title, number and date]].",
+     "Transit schedules showing weekday and weekend trips [[document title, number and date]]."
+    ],
+    "result": "Points targeted: {{PT_LT_c5|0}} of 5; status {{ST_LT_c5|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "LT c6",
+    "name": "Bicycle Facilities",
+    "pts": "1 point",
+    "tab": "LT",
+    "intent": "Make cycling a practical way to reach the building with storage, showers and network access.",
+    "approach": [
+     "Short-term bicycle spaces: {{LT6_Short|#,##0.##}} nos.",
+     "Long-term bicycle spaces: {{LT6_Long|#,##0.##}} nos.",
+     "Showers with changing facilities: {{LT6_Showers|#,##0.##}} nos.",
+     "Strategy: {{NOTE_LT_c6|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "Site plan with short-term and long-term bicycle storage and showers [[document title, number and date]].",
+     "Map of the bicycle network and destinations within cycling distance [[document title, number and date]].",
+     "Calculation of storage and showers against occupants [[document title, number and date]]."
+    ],
+    "result": "Points targeted: {{PT_LT_c6|0}} of 1; status {{ST_LT_c6|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "LT c7",
+    "name": "Reduced Parking Footprint",
+    "pts": "1 point",
+    "tab": "LT",
+    "intent": "Limit parking to what is needed and favour shared and low-emission travel.",
+    "approach": [
+     "Parking spaces provided: {{LT7_Spaces|#,##0.##}} nos.",
+     "Strategy: {{NOTE_LT_c7|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "Parking calculation against the base ratio; site plan with preferred parking for carpools [[document title, number and date]]."
+    ],
+    "result": "Points targeted: {{PT_LT_c7|0}} of 1; status {{ST_LT_c7|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "LT c8",
+    "name": "Electric Vehicles",
+    "pts": "1 point",
+    "tab": "LT",
+    "intent": "Support electric vehicles with charging and EV-ready infrastructure.",
+    "approach": [
+     "EV charging spaces: {{LT8_EVSE|#,##0.##}} nos.",
+     "EV-ready spaces: {{LT8_Ready|#,##0.##}} nos.",
+     "Strategy: {{NOTE_LT_c8|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "Parking plan with EV charging spaces and EV-ready spaces; charger cut-sheets [[document title, number and date]].",
+     "Calculation of EV spaces as a share of total parking [[document title, number and date]]."
+    ],
+    "result": "Points targeted: {{PT_LT_c8|0}} of 1; status {{ST_LT_c8|@}}.",
+    "preempt": []
+   }
+  ]
+ },
+ {
+  "title": "Sustainable Sites",
+  "credits": [
+   {
+    "id": "SS p1",
+    "name": "Construction Activity Pollution Prevention",
+    "pts": "Prerequisite",
+    "tab": "SS",
+    "intent": "Control soil erosion, sedimentation and airborne dust during construction.",
+    "approach": [
+     "Strategy: {{NOTE_SS_p1|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "Erosion and sedimentation control plan and drawings (local code or EPA CGP) [[document title, number and date]].",
+     "Inspection log with dated photographs during construction [[document title, number and date]]."
+    ],
+    "result": "Status: {{ST_SS_p1|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "SS c1",
+    "name": "Site Assessment",
+    "pts": "1 point",
+    "tab": "SS",
+    "intent": "Understand site conditions before design to inform sustainable decisions.",
+    "approach": [
+     "Strategy: {{NOTE_SS_c1|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "Site survey or assessment: topography, hydrology, climate, vegetation, soils, human use and health effects [[document title, number and date]]."
+    ],
+    "result": "Points targeted: {{PT_SS_c1|0}} of 1; status {{ST_SS_c1|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "SS c2",
+    "name": "Protect or Restore Habitat",
+    "pts": "2 points",
+    "tab": "SS",
+    "intent": "Conserve existing natural areas and restore damaged ones to support biodiversity.",
+    "approach": [
+     "Area protected or restored: {{SS2_Area|#,##0.##}} m2.",
+     "Strategy: {{NOTE_SS_c2|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "Site plan showing greenfield area protected or restored with native / adapted vegetation [[document title, number and date]].",
+     "Plant list and calculation of restored area, or financial support letter [[document title, number and date]]."
+    ],
+    "result": "Points targeted: {{PT_SS_c2|0}} of 2; status {{ST_SS_c2|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "SS c3",
+    "name": "Open Space",
+    "pts": "1 point",
+    "tab": "SS",
+    "intent": "Provide outdoor space that encourages interaction with the environment and physical activity.",
+    "approach": [
+     "Outdoor space is {{SS3_Pct|0.0%}} of the site area, of which {{SS3_VegPct|0.0%}} is vegetated.",
+     "Strategy: {{NOTE_SS_c3|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "Site plan with outdoor space and the vegetated share; calculation against site area [[document title, number and date]]."
+    ],
+    "result": "Points targeted: {{PT_SS_c3|0}} of 1; status {{ST_SS_c3|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "SS c4",
+    "name": "Rainwater Management",
+    "pts": "3 points",
+    "tab": "SS",
+    "intent": "Reduce runoff volume and improve water quality by replicating natural site hydrology.",
+    "approach": [
+     "Percentile rainfall event managed on site: {{SS4_Pct|0.0%}} .",
+     "Strategy: {{NOTE_SS_c4|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "Rainwater management calculation for the chosen percentile storm (or natural land cover hydrology) [[document title, number and date]].",
+     "Drawings of green infrastructure / LID measures with capacities [[document title, number and date]]."
+    ],
+    "result": "Points targeted: {{PT_SS_c4|0}} of 3; status {{ST_SS_c4|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "SS c5",
+    "name": "Heat Island Reduction",
+    "pts": "2 points",
+    "tab": "SS",
+    "intent": "Reduce heat islands from hardscape and roofs to lessen effects on microclimate and people.",
+    "approach": [
+     "Nonroof measures area: {{SS5_NonRoof|#,##0.##}} m2.",
+     "High-reflectance roof area: {{SS5_Roof|#,##0.##}} m2.",
+     "Vegetated roof area: {{SS5_VegRoof|#,##0.##}} m2.",
+     "Strategy: {{NOTE_SS_c5|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "Site and roof plans marking each strategy (vegetation, shade, high-SRI paving, high-SRI roof, vegetated roof, covered parking) [[document title, number and date]].",
+     "SRI / SR values from manufacturers; area calculation [[document title, number and date]]."
+    ],
+    "result": "Points targeted: {{PT_SS_c5|0}} of 2; status {{ST_SS_c5|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "SS c6",
+    "name": "Light Pollution Reduction",
+    "pts": "1 point",
+    "tab": "SS",
+    "intent": "Improve night-sky access and reduce glare and light trespass from exterior lighting.",
+    "approach": [
+     "Strategy: {{NOTE_SS_c6|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "Exterior lighting plan and luminaire schedule with BUG ratings (or calculation method) [[document title, number and date]].",
+     "Cut-sheets of exterior luminaires [[document title, number and date]]."
+    ],
+    "result": "Points targeted: {{PT_SS_c6|0}} of 1; status {{ST_SS_c6|@}}.",
+    "preempt": []
+   }
+  ]
+ },
+ {
+  "title": "Water Efficiency",
+  "credits": [
+   {
+    "id": "WE p1",
+    "name": "Outdoor Water Use Reduction",
+    "pts": "Prerequisite",
+    "tab": "WE",
+    "intent": "Reduce outdoor water consumption, mainly for irrigation.",
+    "approach": [
+     "Outdoor water use reduction: {{WE_OutPct|0.0%}} .",
+     "Strategy: {{NOTE_WE_p1|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "Landscape plan and plant list; irrigation design or no-irrigation statement [[document title, number and date]].",
+     "Outdoor water use calculation against the baseline (EPA WaterSense Water Budget Tool) [[document title, number and date]]."
+    ],
+    "result": "Status: {{ST_WE_p1|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "WE p2",
+    "name": "Indoor Water Use Reduction",
+    "pts": "Prerequisite",
+    "tab": "WE",
+    "intent": "Reduce indoor water use through efficient fixtures, fittings and appliances.",
+    "approach": [
+     "Indoor water use is {{WE_InPct|0.0%}} below the baseline ({{WE_InDesign|#,##0}} against {{WE_InBase|#,##0}} kL a year, from the LEED Indoor Water Use calculator).",
+     "Strategy: {{NOTE_WE_p2|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "Indoor water use calculator with baseline and design fixture flow and flush rates; occupancy (FTE, visitors, residents) [[document title, number and date]].",
+     "Fixture cut-sheets showing flow / flush rates; WaterSense labels where required [[document title, number and date]].",
+     "Appliance and process water compliance (ENERGY STAR, cooling towers) [[document title, number and date]]."
+    ],
+    "result": "Status: {{ST_WE_p2|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "WE p3",
+    "name": "Building-Level Water Metering",
+    "pts": "Prerequisite",
+    "tab": "WE",
+    "intent": "Track building water use to find opportunities for further savings.",
+    "approach": [
+     "Strategy: {{NOTE_WE_p3|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "Plumbing drawings or meter schedule showing the whole-building potable water meter [[document title, number and date]].",
+     "Commitment to share five years of water data [[document title, number and date]]."
+    ],
+    "result": "Status: {{ST_WE_p3|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "WE c1",
+    "name": "Outdoor Water Use Reduction",
+    "pts": "2 points",
+    "tab": "WE",
+    "intent": "Reduce outdoor water consumption, mainly for irrigation.",
+    "approach": [
+     "Strategy: {{NOTE_WE_c1|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "As for the prerequisite, showing the further reduction (or no irrigation) [[document title, number and date]]."
+    ],
+    "result": "Points targeted: {{PT_WE_c1|0}} of 2; status {{ST_WE_c1|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "WE c2",
+    "name": "Indoor Water Use Reduction",
+    "pts": "6 points",
+    "tab": "WE",
+    "intent": "Reduce indoor water use through efficient fixtures, fittings and appliances.",
+    "approach": [
+     "Strategy: {{NOTE_WE_c2|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "As for the prerequisite, showing the further reduction [[document title, number and date]]."
+    ],
+    "result": "Points targeted: {{PT_WE_c2|0}} of 6; status {{ST_WE_c2|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "WE c3",
+    "name": "Optimize Process Water Use",
+    "pts": "2 points",
+    "tab": "WE",
+    "intent": "Conserve water used for cooling towers and other process loads.",
+    "approach": [
+     "Strategy: {{NOTE_WE_c3|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "Cooling tower water analysis (cycles of concentration) and make-up water [[document title, number and date]].",
+     "Process water reuse or recycled-water sources; meter schedule [[document title, number and date]]."
+    ],
+    "result": "Points targeted: {{PT_WE_c3|0}} of 2; status {{ST_WE_c3|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "WE c4",
+    "name": "Water Metering",
+    "pts": "1 point",
+    "tab": "WE",
+    "intent": "Track subsystem water use to manage consumption and find savings.",
+    "approach": [
+     "Water subsystems metered: {{WE4_Meters|#,##0.##}} nos.",
+     "Strategy: {{NOTE_WE_c4|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "Meter schedule for two or more subsystems (irrigation, indoor fixtures, hot water, reclaimed water, process water) [[document title, number and date]]."
+    ],
+    "result": "Points targeted: {{PT_WE_c4|0}} of 1; status {{ST_WE_c4|@}}.",
+    "preempt": []
+   }
+  ]
+ },
+ {
+  "title": "Energy and Atmosphere",
+  "credits": [
+   {
+    "id": "EA p1",
+    "name": "Fundamental Commissioning and Verification",
+    "pts": "Prerequisite",
+    "tab": "EA",
+    "intent": "Make sure the project's energy and water systems are designed, installed and verified to meet the owner's requirements.",
+    "approach": [
+     "Strategy: {{NOTE_EA_p1|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "Owner's Project Requirements and Basis of Design [[document title, number and date]].",
+     "Commissioning plan, Cx requirements in construction documents, Cx report [[document title, number and date]].",
+     "Current facilities requirements and O&M plan [[document title, number and date]]."
+    ],
+    "result": "Status: {{ST_EA_p1|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "EA p2",
+    "name": "Minimum Energy Performance",
+    "pts": "Prerequisite",
+    "tab": "EA",
+    "intent": "Reach a minimum level of energy efficiency to reduce cost and GHG emissions.",
+    "approach": [
+     "Energy cost is {{EA_CostPct|0.0%}} and GHG emissions {{EA_GHGPct|0.0%}} below the ASHRAE 90.1-2016 Appendix G baseline.",
+     "Strategy: {{NOTE_EA_p2|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "Energy model reports (ASHRAE 90.1-2016 Appendix G or the prescriptive path): baseline and proposed inputs and outputs, energy cost and GHG [[document title, number and date]].",
+     "Mandatory provisions checklist; unmet load hours; utility rates and emission factors used [[document title, number and date]]."
+    ],
+    "result": "Status: {{ST_EA_p2|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "EA p3",
+    "name": "Building-Level Energy Metering",
+    "pts": "Prerequisite",
+    "tab": "EA",
+    "intent": "Track whole-building energy use to support energy management.",
+    "approach": [
+     "Strategy: {{NOTE_EA_p3|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "Meter schedule / single-line diagram showing whole-building energy meters [[document title, number and date]].",
+     "Commitment to share five years of energy data [[document title, number and date]]."
+    ],
+    "result": "Status: {{ST_EA_p3|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "EA p4",
+    "name": "Fundamental Refrigerant Management",
+    "pts": "Prerequisite",
+    "tab": "EA",
+    "intent": "Reduce stratospheric ozone depletion from refrigerants.",
+    "approach": [
+     "Strategy: {{NOTE_EA_p4|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "HVAC&R equipment schedule with refrigerant types (no CFCs); CFC phase-out plan for existing equipment [[document title, number and date]]."
+    ],
+    "result": "Status: {{ST_EA_p4|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "EA c1",
+    "name": "Enhanced Commissioning",
+    "pts": "6 points",
+    "tab": "EA",
+    "intent": "Extend commissioning to further verify design, construction and eventual operation.",
+    "approach": [
+     "Strategy: {{NOTE_EA_c1|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "Enhanced Cx: design review, submittal review, systems manual, training verification, seasonal testing, 10-month review [[document title, number and date]].",
+     "Monitoring-based Cx plan and/or envelope Cx documents [[document title, number and date]]."
+    ],
+    "result": "Points targeted: {{PT_EA_c1|0}} of 6; status {{ST_EA_c1|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "EA c2",
+    "name": "Optimize Energy Performance",
+    "pts": "18 points",
+    "tab": "EA",
+    "intent": "Achieve energy and GHG performance beyond the prerequisite.",
+    "approach": [
+     "Strategy: {{NOTE_EA_c2|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "Energy model reports with cost and GHG savings over the Appendix G baseline (or prescriptive path compliance) [[document title, number and date]].",
+     "Narrative of energy efficiency measures [[document title, number and date]]."
+    ],
+    "result": "Points targeted: {{PT_EA_c2|0}} of 18; status {{ST_EA_c2|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "EA c3",
+    "name": "Advanced Energy Metering",
+    "pts": "1 point",
+    "tab": "EA",
+    "intent": "Meter end uses and support energy management through data.",
+    "approach": [
+     "Strategy: {{NOTE_EA_c3|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "Advanced meter schedule for whole-building sources and end uses of 10% or more; data storage and remote access description [[document title, number and date]]."
+    ],
+    "result": "Points targeted: {{PT_EA_c3|0}} of 1; status {{ST_EA_c3|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "EA c4",
+    "name": "Grid Harmonization",
+    "pts": "2 points",
+    "tab": "EA",
+    "intent": "Make the building responsive to grid needs through demand response.",
+    "approach": [
+     "Strategy: {{NOTE_EA_c4|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "Demand response programme participation or DR-capable system description; load shedding strategy [[document title, number and date]]."
+    ],
+    "result": "Points targeted: {{PT_EA_c4|0}} of 2; status {{ST_EA_c4|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "EA c5",
+    "name": "Renewable Energy",
+    "pts": "5 points",
+    "tab": "EA",
+    "intent": "Reduce the environmental and economic harm of fossil-fuel energy through renewable energy.",
+    "approach": [
+     "Renewable energy share of total energy use: {{EA5_Pct|0.0%}} .",
+     "Strategy: {{NOTE_EA_c5|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "On-site renewable system drawings, capacity and estimated generation [[document title, number and date]].",
+     "Off-site renewable contracts / RECs / green power with tier and term [[document title, number and date]]."
+    ],
+    "result": "Points targeted: {{PT_EA_c5|0}} of 5; status {{ST_EA_c5|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "EA c6",
+    "name": "Enhanced Refrigerant Management",
+    "pts": "1 point",
+    "tab": "EA",
+    "intent": "Reduce ozone depletion and climate impact from refrigerants.",
+    "approach": [
+     "Strategy: {{NOTE_EA_c6|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "Refrigerant impact calculation (LCGWP + LCODP) for all HVAC&R equipment, or no-refrigerant statement [[document title, number and date]]."
+    ],
+    "result": "Points targeted: {{PT_EA_c6|0}} of 1; status {{ST_EA_c6|@}}.",
+    "preempt": []
+   }
+  ]
+ },
+ {
+  "title": "Materials and Resources",
+  "credits": [
+   {
+    "id": "MR p1",
+    "name": "Storage and Collection of Recyclables",
+    "pts": "Prerequisite",
+    "tab": "MR",
+    "intent": "Reduce waste sent to landfill through recycling collection and storage.",
+    "approach": [
+     "Strategy: {{NOTE_MR_p1|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "Floor plans with recycling collection and storage areas; plan for batteries, mercury lamps and e-waste [[document title, number and date]]."
+    ],
+    "result": "Status: {{ST_MR_p1|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "MR c1",
+    "name": "Building Life-Cycle Impact Reduction",
+    "pts": "5 points",
+    "tab": "MR",
+    "intent": "Encourage adaptive reuse and optimise the environmental performance of materials across the life cycle.",
+    "approach": [
+     "GWP reduction against the baseline building: {{MR1_GWP|0.0%}} .",
+     "Strategy: {{NOTE_MR_c1|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "Whole-building LCA report with baseline and proposed (A1-A4, B, C) and percent reductions in GWP and other impacts [[document title, number and date]].",
+     "Or: historic / abandoned building reuse documentation [[document title, number and date]]."
+    ],
+    "result": "Points targeted: {{PT_MR_c1|0}} of 5; status {{ST_MR_c1|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "MR c2",
+    "name": "Environmental Product Declarations",
+    "pts": "2 points",
+    "tab": "MR",
+    "intent": "Reward choosing products with life-cycle information and lower embodied impacts.",
+    "approach": [
+     "Products with EPDs: {{MR2_EPDs|#,##0.##}} nos.",
+     "Strategy: {{NOTE_MR_c2|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "List of permanently installed products with EPDs (product-specific, industry-wide) and their types [[document title, number and date]].",
+     "EPD copies; embodied carbon / LCA optimisation where claimed [[document title, number and date]]."
+    ],
+    "result": "Points targeted: {{PT_MR_c2|0}} of 2; status {{ST_MR_c2|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "MR c3",
+    "name": "Sourcing of Raw Materials",
+    "pts": "2 points",
+    "tab": "MR",
+    "intent": "Reward products sourced and extracted responsibly.",
+    "approach": [
+     "Strategy: {{NOTE_MR_c3|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "List of products meeting responsible sourcing criteria (extended producer responsibility, FSC, recycled content, bio-based) with cost [[document title, number and date]].",
+     "Material cost calculation and supporting certificates [[document title, number and date]]."
+    ],
+    "result": "Points targeted: {{PT_MR_c3|0}} of 2; status {{ST_MR_c3|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "MR c4",
+    "name": "Material Ingredients",
+    "pts": "2 points",
+    "tab": "MR",
+    "intent": "Reward products with disclosed and optimised chemical ingredients.",
+    "approach": [
+     "Products with ingredient reporting: {{MR4_Products|#,##0.##}} nos.",
+     "Strategy: {{NOTE_MR_c4|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "List of products with ingredient reporting (HPD, Declare, C2C) and their tier [[document title, number and date]].",
+     "Copies of HPDs / Declare labels / certificates [[document title, number and date]]."
+    ],
+    "result": "Points targeted: {{PT_MR_c4|0}} of 2; status {{ST_MR_c4|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "MR c5",
+    "name": "Construction and Demolition Waste Management",
+    "pts": "2 points",
+    "tab": "MR",
+    "intent": "Reduce construction and demolition waste going to landfill and incineration.",
+    "approach": [
+     "{{MR5_Diverted|#,##0.0}} t of {{MR5_Total|#,##0.0}} t of construction and demolition waste was diverted ({{MR5_Pct|0.0%}}) across {{MR5_Streams|0}} material streams.",
+     "Strategy: {{NOTE_MR_c5|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "C&D waste management plan [[document title, number and date]].",
+     "Waste tracking log by stream with haulers' receipts; diversion calculation (or total waste per floor area) [[document title, number and date]]."
+    ],
+    "result": "Points targeted: {{PT_MR_c5|0}} of 2; status {{ST_MR_c5|@}}.",
+    "preempt": []
+   }
+  ]
+ },
+ {
+  "title": "Indoor Environmental Quality",
+  "credits": [
+   {
+    "id": "EQ p1",
+    "name": "Minimum Indoor Air Quality Performance",
+    "pts": "Prerequisite",
+    "tab": "EQ",
+    "intent": "Provide ventilation and air quality that support occupant comfort and health.",
+    "approach": [
+     "Strategy: {{NOTE_EQ_p1|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "Ventilation rate procedure calculation (ASHRAE 62.1-2016) for each zone; outdoor air monitoring [[document title, number and date]].",
+     "Mechanical drawings and schedules; for natural ventilation, opening calculation [[document title, number and date]]."
+    ],
+    "result": "Status: {{ST_EQ_p1|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "EQ p2",
+    "name": "Environmental Tobacco Smoke Control",
+    "pts": "Prerequisite",
+    "tab": "EQ",
+    "intent": "Prevent or minimise occupant exposure to tobacco smoke.",
+    "approach": [
+     "Strategy: {{NOTE_EQ_p2|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "No-smoking policy and signage locations; for residential, compartmentalisation test [[document title, number and date]]."
+    ],
+    "result": "Status: {{ST_EQ_p2|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "EQ c1",
+    "name": "Enhanced Indoor Air Quality Strategies",
+    "pts": "2 points",
+    "tab": "EQ",
+    "intent": "Improve indoor air quality beyond the prerequisite.",
+    "approach": [
+     "Strategy: {{NOTE_EQ_c1|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "Entryway systems, interior cross-contamination prevention, filtration (MERV 13) drawings and specs [[document title, number and date]].",
+     "Additional strategy evidence (CO2 / contaminant monitoring, increased ventilation...) [[document title, number and date]]."
+    ],
+    "result": "Points targeted: {{PT_EQ_c1|0}} of 2; status {{ST_EQ_c1|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "EQ c2",
+    "name": "Low-Emitting Materials",
+    "pts": "3 points",
+    "tab": "EQ",
+    "intent": "Reduce chemical contaminants from products that affect air quality and health.",
+    "approach": [
+     "Strategy: {{NOTE_EQ_c2|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "Product list by category (paints and coatings, adhesives and sealants, flooring, composite wood, ceiling / wall / thermal insulation, furniture) with VOC content and emissions testing [[document title, number and date]].",
+     "Manufacturer data / test certificates [[document title, number and date]]."
+    ],
+    "result": "Points targeted: {{PT_EQ_c2|0}} of 3; status {{ST_EQ_c2|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "EQ c3",
+    "name": "Construction Indoor Air Quality Management Plan",
+    "pts": "1 point",
+    "tab": "EQ",
+    "intent": "Protect workers and future occupants from air quality problems caused by construction.",
+    "approach": [
+     "Strategy: {{NOTE_EQ_c3|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "Construction IAQ management plan (SMACNA control measures) [[document title, number and date]].",
+     "Dated photographs of each control measure; filter replacement records; no-smoking during construction [[document title, number and date]]."
+    ],
+    "result": "Points targeted: {{PT_EQ_c3|0}} of 1; status {{ST_EQ_c3|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "EQ c4",
+    "name": "Indoor Air Quality Assessment",
+    "pts": "2 points",
+    "tab": "EQ",
+    "intent": "Establish better indoor air quality after construction and during occupancy.",
+    "approach": [
+     "Strategy: {{NOTE_EQ_c4|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "Flush-out records (volume and dates) or IAQ test report from an accredited lab with sampling locations [[document title, number and date]]."
+    ],
+    "result": "Points targeted: {{PT_EQ_c4|0}} of 2; status {{ST_EQ_c4|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "EQ c5",
+    "name": "Thermal Comfort",
+    "pts": "1 point",
+    "tab": "EQ",
+    "intent": "Promote occupant comfort and productivity through thermal comfort and control.",
+    "approach": [
+     "Strategy: {{NOTE_EQ_c5|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "Thermal comfort design calculation (ASHRAE 55) and thermal comfort controls for occupant spaces [[document title, number and date]]."
+    ],
+    "result": "Points targeted: {{PT_EQ_c5|0}} of 1; status {{ST_EQ_c5|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "EQ c6",
+    "name": "Interior Lighting",
+    "pts": "2 points",
+    "tab": "EQ",
+    "intent": "Promote comfort and wellbeing with high-quality lighting and controls.",
+    "approach": [
+     "Strategy: {{NOTE_EQ_c6|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "Lighting controls layout (multi-level / individual controls) and lighting quality strategies [[document title, number and date]]."
+    ],
+    "result": "Points targeted: {{PT_EQ_c6|0}} of 2; status {{ST_EQ_c6|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "EQ c7",
+    "name": "Daylight",
+    "pts": "3 points",
+    "tab": "EQ",
+    "intent": "Connect occupants with the outdoors and reduce electric lighting through daylight.",
+    "approach": [
+     "sDA – regularly occupied floor area: {{EQ7_sDA|0.0%}} .",
+     "Strategy: {{NOTE_EQ_c7|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "Daylight simulation (sDA300/50% and ASE1000,250) or illuminance calculations / measurements, with floor plans [[document title, number and date]].",
+     "Glare control devices for regularly occupied spaces [[document title, number and date]]."
+    ],
+    "result": "Points targeted: {{PT_EQ_c7|0}} of 3; status {{ST_EQ_c7|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "EQ c8",
+    "name": "Quality Views",
+    "pts": "1 point",
+    "tab": "EQ",
+    "intent": "Give occupants a connection to the outdoors through quality views.",
+    "approach": [
+     "Regularly occupied area with quality views: {{EQ8_Pct|0.0%}} .",
+     "Strategy: {{NOTE_EQ_c8|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "Floor plans with view lines and qualifying views; calculation of regularly occupied area with views [[document title, number and date]]."
+    ],
+    "result": "Points targeted: {{PT_EQ_c8|0}} of 1; status {{ST_EQ_c8|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "EQ c9",
+    "name": "Acoustic Performance",
+    "pts": "1 point",
+    "tab": "EQ",
+    "intent": "Provide spaces that support communication and wellbeing through good acoustic design.",
+    "approach": [
+     "Strategy: {{NOTE_EQ_c9|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "Acoustic report: HVAC background noise, sound isolation, reverberation time; drawings and specifications [[document title, number and date]]."
+    ],
+    "result": "Points targeted: {{PT_EQ_c9|0}} of 1; status {{ST_EQ_c9|@}}.",
+    "preempt": []
+   }
+  ]
+ },
+ {
+  "title": "Innovation and Regional Priority",
+  "credits": [
+   {
+    "id": "IN c1",
+    "name": "Innovation",
+    "pts": "5 points",
+    "tab": "IN",
+    "intent": "Reward exceptional or innovative performance.",
+    "approach": [
+     "Strategy: {{NOTE_IN_c1|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "Innovation / pilot / exemplary performance narratives with calculations and evidence [[document title, number and date]]."
+    ],
+    "result": "Points targeted: {{PT_IN_c1|0}} of 5; status {{ST_IN_c1|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "IN c2",
+    "name": "LEED Accredited Professional",
+    "pts": "1 point",
+    "tab": "IN",
+    "intent": "Support the team integration that LEED projects need.",
+    "approach": [
+     "Strategy: {{NOTE_IN_c2|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "LEED AP with specialty credential of a principal participant [[document title, number and date]]."
+    ],
+    "result": "Points targeted: {{PT_IN_c2|0}} of 1; status {{ST_IN_c2|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "RP c1",
+    "name": "Regional Priority: Specific Credit",
+    "pts": "1 point",
+    "tab": "IN",
+    "intent": "Address environmental priorities specific to the project's region.",
+    "approach": [
+     "Strategy: {{NOTE_RP_c1|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "Regional priority credit achieved (from the USGBC regional priority lookup for the project location) [[document title, number and date]]."
+    ],
+    "result": "Points targeted: {{PT_RP_c1|0}} of 1; status {{ST_RP_c1|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "RP c2",
+    "name": "Regional Priority: Specific Credit",
+    "pts": "1 point",
+    "tab": "IN",
+    "intent": "Address environmental priorities specific to the project's region.",
+    "approach": [
+     "Strategy: {{NOTE_RP_c2|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "As above [[document title, number and date]]."
+    ],
+    "result": "Points targeted: {{PT_RP_c2|0}} of 1; status {{ST_RP_c2|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "RP c3",
+    "name": "Regional Priority: Specific Credit",
+    "pts": "1 point",
+    "tab": "IN",
+    "intent": "Address environmental priorities specific to the project's region.",
+    "approach": [
+     "Strategy: {{NOTE_RP_c3|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "As above [[document title, number and date]]."
+    ],
+    "result": "Points targeted: {{PT_RP_c3|0}} of 1; status {{ST_RP_c3|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "RP c4",
+    "name": "Regional Priority: Specific Credit",
+    "pts": "1 point",
+    "tab": "IN",
+    "intent": "Address environmental priorities specific to the project's region.",
+    "approach": [
+     "Strategy: {{NOTE_RP_c4|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "As above [[document title, number and date]]."
+    ],
+    "result": "Points targeted: {{PT_RP_c4|0}} of 1; status {{ST_RP_c4|@}}.",
+    "preempt": []
+   }
+  ]
+ }
+]

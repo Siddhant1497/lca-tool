@@ -1,0 +1,547 @@
+[
+ {
+  "title": "Project summary",
+  "credits": [
+   {
+    "id": "Project",
+    "name": "Project description",
+    "pts": "",
+    "tab": "Project Inputs",
+    "intent": "{{Proj_Name|@}} ({{Proj_Type|@}}, {{Proj_City|@}}; EDGE project {{Proj_ID|@}}) is pursuing EDGE certification.",
+    "approach": [
+     "Gross internal area {{GFA|#,##0}} m2. The EDGE App shows savings of {{EDGE_Energy|0%}} in energy, {{EDGE_Water|0%}} in water and {{EDGE_Materials|0%}} in embodied energy in materials."
+    ],
+    "evidence": [
+     "EDGE App project report for the {{Proj_Stage|@}} [[report date and version]]."
+    ],
+    "result": "Certification level on these savings: {{Cert_Level|@}}.",
+    "preempt": []
+   }
+  ]
+ },
+ {
+  "title": "Energy",
+  "credits": [
+   {
+    "id": "EN m01",
+    "name": "Reduced window-to-wall ratio",
+    "pts": "EDGE measure {{CODE_EN_m01|@}}",
+    "tab": "EN",
+    "intent": "Claim reduced window-to-wall ratio in the EDGE App with the value supported by project documents.",
+    "approach": [
+     "Value entered in the EDGE App: {{VAL_EN_m01|@}} %.",
+     "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
+    ],
+    "evidence": [
+     "Design stage: Elevations and window schedule with WWR calculation per facade [[document reference]].",
+     "Post-construction: As-built elevations / photographs of each facade [[document reference]]."
+    ],
+    "result": "Status: {{ST_EN_m01|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "EN m02",
+    "name": "Reflective roof (solar reflectivity)",
+    "pts": "EDGE measure {{CODE_EN_m02|@}}",
+    "tab": "EN",
+    "intent": "Claim reflective roof (solar reflectivity) in the EDGE App with the value supported by project documents.",
+    "approach": [
+     "Value entered in the EDGE App: {{VAL_EN_m02|@}} SRI or reflectivity.",
+     "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
+    ],
+    "evidence": [
+     "Design stage: Roof specification and manufacturer data showing reflectivity [[document reference]].",
+     "Post-construction: Purchase invoice and photographs of the installed roof finish [[document reference]]."
+    ],
+    "result": "Status: {{ST_EN_m02|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "EN m03",
+    "name": "Reflective exterior walls",
+    "pts": "EDGE measure {{CODE_EN_m03|@}}",
+    "tab": "EN",
+    "intent": "Claim reflective exterior walls in the EDGE App with the value supported by project documents.",
+    "approach": [
+     "Value entered in the EDGE App: {{VAL_EN_m03|@}} reflectivity.",
+     "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
+    ],
+    "evidence": [
+     "Design stage: Wall finish specification with reflectivity / colour data [[document reference]].",
+     "Post-construction: Photographs of the finished facade; paint invoice [[document reference]]."
+    ],
+    "result": "Status: {{ST_EN_m03|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "EN m04",
+    "name": "External shading devices",
+    "pts": "EDGE measure {{CODE_EN_m04|@}}",
+    "tab": "EN",
+    "intent": "Claim external shading devices in the EDGE App with the value supported by project documents.",
+    "approach": [
+     "Value entered in the EDGE App: {{VAL_EN_m04|@}} shading factor.",
+     "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
+    ],
+    "evidence": [
+     "Design stage: Facade sections and shading calculation (AASF) [[document reference]].",
+     "Post-construction: Photographs of installed shading [[document reference]]."
+    ],
+    "result": "Status: {{ST_EN_m04|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "EN m05",
+    "name": "Insulation of roof",
+    "pts": "EDGE measure {{CODE_EN_m05|@}}",
+    "tab": "EN",
+    "intent": "Claim insulation of roof in the EDGE App with the value supported by project documents.",
+    "approach": [
+     "Value entered in the EDGE App: {{VAL_EN_m05|@}} U-value W/m2K.",
+     "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
+    ],
+    "evidence": [
+     "Design stage: Roof section and U-value calculation; insulation datasheet [[document reference]].",
+     "Post-construction: Insulation invoice, delivery note and site photographs [[document reference]]."
+    ],
+    "result": "Status: {{ST_EN_m05|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "EN m06",
+    "name": "Insulation of exterior walls",
+    "pts": "EDGE measure {{CODE_EN_m06|@}}",
+    "tab": "EN",
+    "intent": "Claim insulation of exterior walls in the EDGE App with the value supported by project documents.",
+    "approach": [
+     "Value entered in the EDGE App: {{VAL_EN_m06|@}} U-value W/m2K.",
+     "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
+    ],
+    "evidence": [
+     "Design stage: Wall sections and U-value calculation; insulation datasheet [[document reference]].",
+     "Post-construction: Insulation invoice and site photographs [[document reference]]."
+    ],
+    "result": "Status: {{ST_EN_m06|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "EN m07",
+    "name": "High-performance glass",
+    "pts": "EDGE measure {{CODE_EN_m07|@}}",
+    "tab": "EN",
+    "intent": "Claim high-performance glass in the EDGE App with the value supported by project documents.",
+    "approach": [
+     "Value entered in the EDGE App: {{VAL_EN_m07|@}} U-value / SHGC.",
+     "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
+    ],
+    "evidence": [
+     "Design stage: Glass specification with U-value, SHGC and VLT [[document reference]].",
+     "Post-construction: Glass invoice and supplier certificate; photographs of labels [[document reference]]."
+    ],
+    "result": "Status: {{ST_EN_m07|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "EN m08",
+    "name": "Natural ventilation / ceiling fans",
+    "pts": "EDGE measure {{CODE_EN_m08|@}}",
+    "tab": "EN",
+    "intent": "Claim natural ventilation / ceiling fans in the EDGE App with the value supported by project documents.",
+    "approach": [
+     "Value entered in the EDGE App: {{VAL_EN_m08|@}} .",
+     "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
+    ],
+    "evidence": [
+     "Design stage: Plans showing openable areas or ceiling fan layout [[document reference]].",
+     "Post-construction: Photographs; fan invoices [[document reference]]."
+    ],
+    "result": "Status: {{ST_EN_m08|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "EN m09",
+    "name": "Efficient air conditioning (cooling system)",
+    "pts": "EDGE measure {{CODE_EN_m09|@}}",
+    "tab": "EN",
+    "intent": "Claim efficient air conditioning (cooling system) in the EDGE App with the value supported by project documents.",
+    "approach": [
+     "Value entered in the EDGE App: {{VAL_EN_m09|@}} COP / EER.",
+     "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
+    ],
+    "evidence": [
+     "Design stage: HVAC schedule with efficiency at rated conditions [[document reference]].",
+     "Post-construction: Equipment nameplates, invoices and commissioning report [[document reference]]."
+    ],
+    "result": "Status: {{ST_EN_m09|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "EN m10",
+    "name": "Efficient water heating (solar / heat pump)",
+    "pts": "EDGE measure {{CODE_EN_m10|@}}",
+    "tab": "EN",
+    "intent": "Claim efficient water heating (solar / heat pump) in the EDGE App with the value supported by project documents.",
+    "approach": [
+     "Value entered in the EDGE App: {{VAL_EN_m10|@}} .",
+     "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
+    ],
+    "evidence": [
+     "Design stage: Hot water system design and equipment data [[document reference]].",
+     "Post-construction: Installed equipment photographs and invoices [[document reference]]."
+    ],
+    "result": "Status: {{ST_EN_m10|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "EN m11",
+    "name": "Efficient lighting (internal and common areas)",
+    "pts": "EDGE measure {{CODE_EN_m11|@}}",
+    "tab": "EN",
+    "intent": "Claim efficient lighting (internal and common areas) in the EDGE App with the value supported by project documents.",
+    "approach": [
+     "Value entered in the EDGE App: {{VAL_EN_m11|@}} W/m2 or lm/W.",
+     "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
+    ],
+    "evidence": [
+     "Design stage: Lighting layout and fixture schedule with wattage / efficacy [[document reference]].",
+     "Post-construction: Fixture invoices and photographs [[document reference]]."
+    ],
+    "result": "Status: {{ST_EN_m11|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "EN m12",
+    "name": "Lighting controls / occupancy sensors",
+    "pts": "EDGE measure {{CODE_EN_m12|@}}",
+    "tab": "EN",
+    "intent": "Claim lighting controls / occupancy sensors in the EDGE App with the value supported by project documents.",
+    "approach": [
+     "Value entered in the EDGE App: {{VAL_EN_m12|@}} .",
+     "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
+    ],
+    "evidence": [
+     "Design stage: Controls layout and sensor specifications [[document reference]].",
+     "Post-construction: Photographs of installed sensors; invoices [[document reference]]."
+    ],
+    "result": "Status: {{ST_EN_m12|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "EN m13",
+    "name": "Smart meters / energy monitoring",
+    "pts": "EDGE measure {{CODE_EN_m13|@}}",
+    "tab": "EN",
+    "intent": "Claim smart meters / energy monitoring in the EDGE App with the value supported by project documents.",
+    "approach": [
+     "Value entered in the EDGE App: {{VAL_EN_m13|@}} .",
+     "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
+    ],
+    "evidence": [
+     "Design stage: Metering single-line diagram [[document reference]].",
+     "Post-construction: Meter photographs and invoices [[document reference]]."
+    ],
+    "result": "Status: {{ST_EN_m13|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "EN m14",
+    "name": "On-site renewable energy (solar PV)",
+    "pts": "EDGE measure {{CODE_EN_m14|@}}",
+    "tab": "EN",
+    "intent": "Claim on-site renewable energy (solar pv) in the EDGE App with the value supported by project documents.",
+    "approach": [
+     "Value entered in the EDGE App: {{VAL_EN_m14|@}} kWp.",
+     "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
+    ],
+    "evidence": [
+     "Design stage: PV layout, capacity and yield estimate [[document reference]].",
+     "Post-construction: PV invoices, commissioning report and photographs [[document reference]]."
+    ],
+    "result": "Status: {{ST_EN_m14|@}}.",
+    "preempt": []
+   }
+  ]
+ },
+ {
+  "title": "Water",
+  "credits": [
+   {
+    "id": "WA m01",
+    "name": "Low-flow showerheads",
+    "pts": "EDGE measure {{CODE_WA_m01|@}}",
+    "tab": "WA",
+    "intent": "Claim low-flow showerheads in the EDGE App with the value supported by project documents.",
+    "approach": [
+     "Value entered in the EDGE App: {{VAL_WA_m01|@}} L/min.",
+     "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
+    ],
+    "evidence": [
+     "Design stage: Plumbing fixture schedule and cut-sheets with flow rate [[document reference]].",
+     "Post-construction: Invoices and photographs of installed showerheads [[document reference]]."
+    ],
+    "result": "Status: {{ST_WA_m01|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "WA m02",
+    "name": "Low-flow wash basin faucets",
+    "pts": "EDGE measure {{CODE_WA_m02|@}}",
+    "tab": "WA",
+    "intent": "Claim low-flow wash basin faucets in the EDGE App with the value supported by project documents.",
+    "approach": [
+     "Value entered in the EDGE App: {{VAL_WA_m02|@}} L/min.",
+     "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
+    ],
+    "evidence": [
+     "Design stage: Fixture schedule and cut-sheets [[document reference]].",
+     "Post-construction: Invoices and photographs [[document reference]]."
+    ],
+    "result": "Status: {{ST_WA_m02|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "WA m03",
+    "name": "Low-flow kitchen faucets",
+    "pts": "EDGE measure {{CODE_WA_m03|@}}",
+    "tab": "WA",
+    "intent": "Claim low-flow kitchen faucets in the EDGE App with the value supported by project documents.",
+    "approach": [
+     "Value entered in the EDGE App: {{VAL_WA_m03|@}} L/min.",
+     "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
+    ],
+    "evidence": [
+     "Design stage: Fixture schedule and cut-sheets [[document reference]].",
+     "Post-construction: Invoices and photographs [[document reference]]."
+    ],
+    "result": "Status: {{ST_WA_m03|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "WA m04",
+    "name": "Efficient water closets (dual / single flush)",
+    "pts": "EDGE measure {{CODE_WA_m04|@}}",
+    "tab": "WA",
+    "intent": "Claim efficient water closets (dual / single flush) in the EDGE App with the value supported by project documents.",
+    "approach": [
+     "Value entered in the EDGE App: {{VAL_WA_m04|@}} L/flush.",
+     "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
+    ],
+    "evidence": [
+     "Design stage: Fixture schedule and cut-sheets [[document reference]].",
+     "Post-construction: Invoices and photographs [[document reference]]."
+    ],
+    "result": "Status: {{ST_WA_m04|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "WA m05",
+    "name": "Water-efficient urinals",
+    "pts": "EDGE measure {{CODE_WA_m05|@}}",
+    "tab": "WA",
+    "intent": "Claim water-efficient urinals in the EDGE App with the value supported by project documents.",
+    "approach": [
+     "Value entered in the EDGE App: {{VAL_WA_m05|@}} L/flush.",
+     "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
+    ],
+    "evidence": [
+     "Design stage: Fixture schedule and cut-sheets [[document reference]].",
+     "Post-construction: Invoices and photographs [[document reference]]."
+    ],
+    "result": "Status: {{ST_WA_m05|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "WA m06",
+    "name": "Rainwater harvesting",
+    "pts": "EDGE measure {{CODE_WA_m06|@}}",
+    "tab": "WA",
+    "intent": "Claim rainwater harvesting in the EDGE App with the value supported by project documents.",
+    "approach": [
+     "Value entered in the EDGE App: {{VAL_WA_m06|@}} m3.",
+     "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
+    ],
+    "evidence": [
+     "Design stage: RWH design: catchment, storage and use [[document reference]].",
+     "Post-construction: Photographs of tanks; commissioning [[document reference]]."
+    ],
+    "result": "Status: {{ST_WA_m06|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "WA m07",
+    "name": "Grey / black water treatment and reuse",
+    "pts": "EDGE measure {{CODE_WA_m07|@}}",
+    "tab": "WA",
+    "intent": "Claim grey / black water treatment and reuse in the EDGE App with the value supported by project documents.",
+    "approach": [
+     "Value entered in the EDGE App: {{VAL_WA_m07|@}} m3/day.",
+     "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
+    ],
+    "evidence": [
+     "Design stage: STP design and reuse plumbing [[document reference]].",
+     "Post-construction: STP commissioning and photographs [[document reference]]."
+    ],
+    "result": "Status: {{ST_WA_m07|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "WA m08",
+    "name": "Water-efficient landscaping / irrigation",
+    "pts": "EDGE measure {{CODE_WA_m08|@}}",
+    "tab": "WA",
+    "intent": "Claim water-efficient landscaping / irrigation in the EDGE App with the value supported by project documents.",
+    "approach": [
+     "Value entered in the EDGE App: {{VAL_WA_m08|@}} .",
+     "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
+    ],
+    "evidence": [
+     "Design stage: Landscape plan, species and irrigation design [[document reference]].",
+     "Post-construction: Photographs of landscape and irrigation [[document reference]]."
+    ],
+    "result": "Status: {{ST_WA_m08|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "WA m09",
+    "name": "Condensate water recovery",
+    "pts": "EDGE measure {{CODE_WA_m09|@}}",
+    "tab": "WA",
+    "intent": "Claim condensate water recovery in the EDGE App with the value supported by project documents.",
+    "approach": [
+     "Value entered in the EDGE App: {{VAL_WA_m09|@}} .",
+     "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
+    ],
+    "evidence": [
+     "Design stage: HVAC condensate recovery design [[document reference]].",
+     "Post-construction: Photographs [[document reference]]."
+    ],
+    "result": "Status: {{ST_WA_m09|@}}.",
+    "preempt": []
+   }
+  ]
+ },
+ {
+  "title": "Materials",
+  "credits": [
+   {
+    "id": "MA m01",
+    "name": "Floor slabs",
+    "pts": "EDGE measure {{CODE_MA_m01|@}}",
+    "tab": "MA",
+    "intent": "Claim floor slabs in the EDGE App with the value supported by project documents.",
+    "approach": [
+     "Value entered in the EDGE App: {{VAL_MA_m01|@}} specification.",
+     "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
+    ],
+    "evidence": [
+     "Design stage: Structural drawings / BOQ with slab specification and thickness [[document reference]].",
+     "Post-construction: Concrete delivery records and photographs [[document reference]]."
+    ],
+    "result": "Status: {{ST_MA_m01|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "MA m02",
+    "name": "Roof construction",
+    "pts": "EDGE measure {{CODE_MA_m02|@}}",
+    "tab": "MA",
+    "intent": "Claim roof construction in the EDGE App with the value supported by project documents.",
+    "approach": [
+     "Value entered in the EDGE App: {{VAL_MA_m02|@}} specification.",
+     "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
+    ],
+    "evidence": [
+     "Design stage: Roof sections and specification [[document reference]].",
+     "Post-construction: Invoices and photographs [[document reference]]."
+    ],
+    "result": "Status: {{ST_MA_m02|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "MA m03",
+    "name": "External walls",
+    "pts": "EDGE measure {{CODE_MA_m03|@}}",
+    "tab": "MA",
+    "intent": "Claim external walls in the EDGE App with the value supported by project documents.",
+    "approach": [
+     "Value entered in the EDGE App: {{VAL_MA_m03|@}} specification.",
+     "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
+    ],
+    "evidence": [
+     "Design stage: Wall sections and block / brick specification [[document reference]].",
+     "Post-construction: Block invoices and photographs [[document reference]]."
+    ],
+    "result": "Status: {{ST_MA_m03|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "MA m04",
+    "name": "Internal walls",
+    "pts": "EDGE measure {{CODE_MA_m04|@}}",
+    "tab": "MA",
+    "intent": "Claim internal walls in the EDGE App with the value supported by project documents.",
+    "approach": [
+     "Value entered in the EDGE App: {{VAL_MA_m04|@}} specification.",
+     "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
+    ],
+    "evidence": [
+     "Design stage: Wall specification [[document reference]].",
+     "Post-construction: Invoices and photographs [[document reference]]."
+    ],
+    "result": "Status: {{ST_MA_m04|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "MA m05",
+    "name": "Flooring",
+    "pts": "EDGE measure {{CODE_MA_m05|@}}",
+    "tab": "MA",
+    "intent": "Claim flooring in the EDGE App with the value supported by project documents.",
+    "approach": [
+     "Value entered in the EDGE App: {{VAL_MA_m05|@}} specification.",
+     "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
+    ],
+    "evidence": [
+     "Design stage: Finishes schedule [[document reference]].",
+     "Post-construction: Invoices and photographs [[document reference]]."
+    ],
+    "result": "Status: {{ST_MA_m05|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "MA m06",
+    "name": "Window frames",
+    "pts": "EDGE measure {{CODE_MA_m06|@}}",
+    "tab": "MA",
+    "intent": "Claim window frames in the EDGE App with the value supported by project documents.",
+    "approach": [
+     "Value entered in the EDGE App: {{VAL_MA_m06|@}} specification.",
+     "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
+    ],
+    "evidence": [
+     "Design stage: Window schedule with frame material [[document reference]].",
+     "Post-construction: Invoices and photographs [[document reference]]."
+    ],
+    "result": "Status: {{ST_MA_m06|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "MA m07",
+    "name": "Roof and wall insulation material",
+    "pts": "EDGE measure {{CODE_MA_m07|@}}",
+    "tab": "MA",
+    "intent": "Claim roof and wall insulation material in the EDGE App with the value supported by project documents.",
+    "approach": [
+     "Value entered in the EDGE App: {{VAL_MA_m07|@}} specification.",
+     "Specification: {{NOTE_%s|@}} [[product, make and model, quantity, drawing numbers]]."
+    ],
+    "evidence": [
+     "Design stage: Insulation specification [[document reference]].",
+     "Post-construction: Invoices and photographs [[document reference]]."
+    ],
+    "result": "Status: {{ST_MA_m07|@}}.",
+    "preempt": []
+   }
+  ]
+ }
+]

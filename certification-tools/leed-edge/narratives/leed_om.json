@@ -1,0 +1,400 @@
+[
+ {
+  "title": "Project summary",
+  "credits": [
+   {
+    "id": "Project",
+    "name": "Project description",
+    "pts": "",
+    "tab": "Project Inputs",
+    "intent": "{{Proj_Name|@}} ({{Proj_Type|@}}, {{Proj_City|@}}; LEED project ID {{Proj_ID|@}}) is pursuing LEED v4.1 O+M: Existing Buildings.",
+    "approach": [
+     "Site area {{Site_Area|#,##0}} m2; gross floor area {{GFA|#,##0}} m2; {{FTE|#,##0}} regular occupants and {{Visitors|#,##0}} peak visitors a day.",
+     "The project targets {{Total_Points|0}} points ({{Cert_Level|@}}); prerequisites still open: {{Prereq_Open|0}}."
+    ],
+    "evidence": [
+     "Project information form, area calculations and occupancy [[document reference]]."
+    ],
+    "result": "Review stage: {{Proj_Stage|@}}.",
+    "preempt": []
+   }
+  ]
+ },
+ {
+  "title": "Location and Transportation",
+  "credits": [
+   {
+    "id": "LT p1",
+    "name": "Transportation Performance",
+    "pts": "14 points",
+    "tab": "LT",
+    "intent": "Reduce the environmental harm of occupant commuting, measured through the occupant survey in Arc.",
+    "approach": [
+     "Transportation performance score (Arc): {{LT_Score|#,##0.##}} score.",
+     "Strategy: {{NOTE_LT_p1|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "Occupant transportation survey (Arc) with response rate; commuting modes and distances [[document title, number and date]].",
+     "Transportation performance score from Arc [[document title, number and date]]."
+    ],
+    "result": "Points targeted: {{PT_LT_p1|0}} of 14; status {{ST_LT_p1|@}}.",
+    "preempt": []
+   }
+  ]
+ },
+ {
+  "title": "Sustainable Sites",
+  "credits": [
+   {
+    "id": "SS c1",
+    "name": "Rainwater Management",
+    "pts": "1 point",
+    "tab": "SS",
+    "intent": "Reduce runoff volume and improve water quality by replicating natural site hydrology.",
+    "approach": [
+     "Strategy: {{NOTE_SS_c1|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "Rainwater management assessment or calculation; site plan with green infrastructure [[document title, number and date]]."
+    ],
+    "result": "Points targeted: {{PT_SS_c1|0}} of 1; status {{ST_SS_c1|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "SS c2",
+    "name": "Heat Island Reduction",
+    "pts": "1 point",
+    "tab": "SS",
+    "intent": "Reduce heat islands from hardscape and roofs to lessen effects on microclimate and people.",
+    "approach": [
+     "Strategy: {{NOTE_SS_c2|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "Site and roof plans with heat island strategies; SRI values; area calculation [[document title, number and date]]."
+    ],
+    "result": "Points targeted: {{PT_SS_c2|0}} of 1; status {{ST_SS_c2|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "SS c3",
+    "name": "Light Pollution Reduction",
+    "pts": "1 point",
+    "tab": "SS",
+    "intent": "Improve night-sky access and reduce glare and light trespass from exterior lighting.",
+    "approach": [
+     "Strategy: {{NOTE_SS_c3|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "Exterior lighting inventory with shielding / BUG ratings; controls and schedules [[document title, number and date]]."
+    ],
+    "result": "Points targeted: {{PT_SS_c3|0}} of 1; status {{ST_SS_c3|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "SS c4",
+    "name": "Site Management",
+    "pts": "1 point",
+    "tab": "SS",
+    "intent": "Preserve ecological integrity and use environmentally sensitive site management practices.",
+    "approach": [
+     "Strategy: {{NOTE_SS_c4|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "Site management policy and records (snow / ice, landscape waste, chemicals, irrigation) [[document title, number and date]]."
+    ],
+    "result": "Points targeted: {{PT_SS_c4|0}} of 1; status {{ST_SS_c4|@}}.",
+    "preempt": []
+   }
+  ]
+ },
+ {
+  "title": "Water Efficiency",
+  "credits": [
+   {
+    "id": "WE p1",
+    "name": "Water Performance",
+    "pts": "15 points",
+    "tab": "WE",
+    "intent": "Reduce potable water consumption, measured over the performance period in Arc.",
+    "approach": [
+     "Water performance score (Arc): {{WE_Score|#,##0.##}} score.",
+     "Strategy: {{NOTE_WE_p1|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "Water meter readings / utility bills for the performance period entered in Arc [[document title, number and date]].",
+     "Water performance score from Arc [[document title, number and date]]."
+    ],
+    "result": "Points targeted: {{PT_WE_p1|0}} of 15; status {{ST_WE_p1|@}}.",
+    "preempt": []
+   }
+  ]
+ },
+ {
+  "title": "Energy and Atmosphere",
+  "credits": [
+   {
+    "id": "EA p1",
+    "name": "Energy Efficiency Best Management Practices",
+    "pts": "Prerequisite",
+    "tab": "EA",
+    "intent": "Build operating knowledge of the building's energy systems as the basis for efficiency.",
+    "approach": [
+     "Strategy: {{NOTE_EA_p1|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "Energy audit (ASHRAE Level 1 or equivalent); current facilities requirements and O&M plan [[document title, number and date]].",
+     "Building systems inventory [[document title, number and date]]."
+    ],
+    "result": "Status: {{ST_EA_p1|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "EA p2",
+    "name": "Fundamental Refrigerant Management",
+    "pts": "Prerequisite",
+    "tab": "EA",
+    "intent": "Reduce stratospheric ozone depletion from refrigerants.",
+    "approach": [
+     "Strategy: {{NOTE_EA_p2|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "Refrigerant inventory of HVAC&R equipment; CFC phase-out plan where applicable [[document title, number and date]]."
+    ],
+    "result": "Status: {{ST_EA_p2|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "EA p3",
+    "name": "Energy Performance",
+    "pts": "33 points",
+    "tab": "EA",
+    "intent": "Reduce energy use and GHG emissions, measured over the performance period in Arc.",
+    "approach": [
+     "Energy performance score (Arc): {{EA_Score|#,##0.##}} score.",
+     "Strategy: {{NOTE_EA_p3|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "Energy meter readings / utility bills for the performance period entered in Arc [[document title, number and date]].",
+     "Energy performance score from Arc [[document title, number and date]]."
+    ],
+    "result": "Points targeted: {{PT_EA_p3|0}} of 33; status {{ST_EA_p3|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "EA c1",
+    "name": "Enhanced Refrigerant Management",
+    "pts": "1 point",
+    "tab": "EA",
+    "intent": "Reduce ozone depletion and climate impact from refrigerants.",
+    "approach": [
+     "Strategy: {{NOTE_EA_c1|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "Refrigerant impact calculation or low-GWP refrigerant inventory [[document title, number and date]]."
+    ],
+    "result": "Points targeted: {{PT_EA_c1|0}} of 1; status {{ST_EA_c1|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "EA c2",
+    "name": "Grid Harmonization",
+    "pts": "1 point",
+    "tab": "EA",
+    "intent": "Make the building responsive to grid needs through demand response.",
+    "approach": [
+     "Strategy: {{NOTE_EA_c2|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "Demand response programme participation or capability documentation [[document title, number and date]]."
+    ],
+    "result": "Points targeted: {{PT_EA_c2|0}} of 1; status {{ST_EA_c2|@}}.",
+    "preempt": []
+   }
+  ]
+ },
+ {
+  "title": "Materials and Resources",
+  "credits": [
+   {
+    "id": "MR p1",
+    "name": "Purchasing Policy",
+    "pts": "Prerequisite",
+    "tab": "MR",
+    "intent": "Reduce the impact of purchased materials with an environmentally preferable purchasing policy.",
+    "approach": [
+     "Strategy: {{NOTE_MR_p1|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "Environmentally preferable purchasing policy covering ongoing consumables [[document title, number and date]]."
+    ],
+    "result": "Status: {{ST_MR_p1|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "MR p2",
+    "name": "Facility Maintenance and Renovations Policy",
+    "pts": "Prerequisite",
+    "tab": "MR",
+    "intent": "Reduce the impact of maintenance and renovation on the environment and occupants.",
+    "approach": [
+     "Strategy: {{NOTE_MR_p2|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "Facility maintenance and renovation policy (waste, materials, IAQ during renovation) [[document title, number and date]]."
+    ],
+    "result": "Status: {{ST_MR_p2|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "MR p3",
+    "name": "Waste Performance",
+    "pts": "8 points",
+    "tab": "MR",
+    "intent": "Reduce waste sent to landfill, measured over the performance period in Arc.",
+    "approach": [
+     "Waste performance score (Arc): {{MR_Score|#,##0.##}} score.",
+     "Strategy: {{NOTE_MR_p3|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "Waste audit / hauler data for the performance period entered in Arc [[document title, number and date]].",
+     "Waste performance score from Arc [[document title, number and date]]."
+    ],
+    "result": "Points targeted: {{PT_MR_p3|0}} of 8; status {{ST_MR_p3|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "MR c1",
+    "name": "Purchasing",
+    "pts": "1 point",
+    "tab": "MR",
+    "intent": "Reward purchasing of products with lower environmental impact.",
+    "approach": [
+     "Strategy: {{NOTE_MR_c1|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "Purchasing records for lamps (or other qualifying products) against the purchasing criteria [[document title, number and date]]."
+    ],
+    "result": "Points targeted: {{PT_MR_c1|0}} of 1; status {{ST_MR_c1|@}}.",
+    "preempt": []
+   }
+  ]
+ },
+ {
+  "title": "Indoor Environmental Quality",
+  "credits": [
+   {
+    "id": "EQ p1",
+    "name": "Minimum Indoor Air Quality",
+    "pts": "Prerequisite",
+    "tab": "EQ",
+    "intent": "Maintain ventilation and air quality that support occupant health.",
+    "approach": [
+     "Strategy: {{NOTE_EQ_p1|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "Outdoor air measurements against ASHRAE 62.1 (or natural ventilation assessment); HVAC inspection and maintenance records [[document title, number and date]]."
+    ],
+    "result": "Status: {{ST_EQ_p1|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "EQ p2",
+    "name": "Environmental Tobacco Smoke Control",
+    "pts": "Prerequisite",
+    "tab": "EQ",
+    "intent": "Prevent or minimise occupant exposure to tobacco smoke.",
+    "approach": [
+     "Strategy: {{NOTE_EQ_p2|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "No-smoking policy and signage; communication to occupants [[document title, number and date]]."
+    ],
+    "result": "Status: {{ST_EQ_p2|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "EQ p3",
+    "name": "Green Cleaning Policy",
+    "pts": "Prerequisite",
+    "tab": "EQ",
+    "intent": "Reduce harmful chemical, biological and particulate exposure from cleaning.",
+    "approach": [
+     "Strategy: {{NOTE_EQ_p3|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "Green cleaning policy covering products, equipment, procedures and staff training [[document title, number and date]]."
+    ],
+    "result": "Status: {{ST_EQ_p3|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "EQ p4",
+    "name": "Indoor Environmental Quality Performance",
+    "pts": "20 points",
+    "tab": "EQ",
+    "intent": "Measure and improve occupant experience and indoor air quality in Arc.",
+    "approach": [
+     "Human experience score (Arc): {{EQ_Score|#,##0.##}} score.",
+     "Strategy: {{NOTE_EQ_p4|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "Occupant satisfaction survey (Arc) with response rate [[document title, number and date]].",
+     "Indoor air quality measurements (CO2, TVOC; PM2.5 / ozone where required) entered in Arc [[document title, number and date]].",
+     "Human experience score from Arc [[document title, number and date]]."
+    ],
+    "result": "Points targeted: {{PT_EQ_p4|0}} of 20; status {{ST_EQ_p4|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "EQ c1",
+    "name": "Green Cleaning",
+    "pts": "1 point",
+    "tab": "EQ",
+    "intent": "Reduce exposure to harmful contaminants through green cleaning products and practices.",
+    "approach": [
+     "Strategy: {{NOTE_EQ_c1|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "Green cleaning products purchasing records, equipment inventory or cleaning effectiveness assessment [[document title, number and date]]."
+    ],
+    "result": "Points targeted: {{PT_EQ_c1|0}} of 1; status {{ST_EQ_c1|@}}.",
+    "preempt": []
+   },
+   {
+    "id": "EQ c2",
+    "name": "Integrated Pest Management",
+    "pts": "1 point",
+    "tab": "EQ",
+    "intent": "Reduce pesticide use and exposure through integrated pest management.",
+    "approach": [
+     "Strategy: {{NOTE_EQ_c2|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "Integrated pest management plan and records [[document title, number and date]]."
+    ],
+    "result": "Points targeted: {{PT_EQ_c2|0}} of 1; status {{ST_EQ_c2|@}}.",
+    "preempt": []
+   }
+  ]
+ },
+ {
+  "title": "Innovation",
+  "credits": [
+   {
+    "id": "IN c1",
+    "name": "Innovation",
+    "pts": "1 point",
+    "tab": "IN",
+    "intent": "Reward exceptional or innovative performance.",
+    "approach": [
+     "Strategy: {{NOTE_IN_c1|@}} [[confirm the strategy and add specifics: systems, products, quantities, drawing numbers]]."
+    ],
+    "evidence": [
+     "Innovation / pilot credit narrative with evidence [[document title, number and date]]."
+    ],
+    "result": "Points targeted: {{PT_IN_c1|0}} of 1; status {{ST_IN_c1|@}}.",
+    "preempt": []
+   }
+  ]
+ }
+]
