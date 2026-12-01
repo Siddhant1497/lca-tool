@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "build:viewer": "vite build -c vite.viewer.config.ts && node scripts/copy-viewer.mjs",
-    "predev": "npm run build:viewer"
+    "predev": "npm run build:viewer",
+    "smoke": "node scripts/smoke.mjs"
   },
   "dependencies": {
     "fflate": "^0.8.3",

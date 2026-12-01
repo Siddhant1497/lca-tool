@@ -171,7 +171,7 @@ const Resilience: React.FC = () => {
                   {h.measures.map((m) => {
                     const on = inp.measures.includes(m.id); const [cls, txt] = CARBON_BADGE[m.carbon];
                     return (
-                      <label key={m.id} className={`measure${on ? ' on' : ''}`}>
+                      <label key={m.id} className={`rmeasure${on ? ' on' : ''}`}>
                         <input type="checkbox" checked={on} onChange={() => toggleMeasure(h.id, m.id)} />
                         <span className="m-t">{m.label}</span>
                         <span className="m-b"><span className="badge b-info">−{Math.round(m.effect * 100)}% risk</span><span className={`badge ${cls}`}>{txt}</span></span>
