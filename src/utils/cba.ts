@@ -1,9 +1,11 @@
 import { CBA_MEASURES, DEFAULT_BASIS, type CbaBasis, type CbaMeasure, type MeasureEffect, type CbaCategory } from '../data/cba';
 
 /** Saved per client workspace. */
-export interface CbaRow { on: boolean; v: Record<string, number>; capex?: number; kwh?: number; life?: number }
-export interface CbaCustom { id: string; name: string; cat: CbaCategory; capex: number; kwh: number; kl: number; om: number; life: number; on: boolean; note?: string }
-export interface CbaState { basis: CbaBasis; rows: Record<string, CbaRow>; custom: CbaCustom[] }
+export interface CbaRow { on: boolean; v: Record<string, number>; capex?: number; kwh?: number; kva?: number; life?: number }
+export interface CbaCustom { id: string; name: string; cat: CbaCategory; capex: number; kwh: number; kl: number; om: number; life: number; on: boolean; note?: string; kva?: number }
+/** Energy-model runs imported from DesignBuilder / EnergyPlus; each run feeds one measure ('custom' = its own measure). */
+export interface CbaModel { baseline?: import('./energyModel').ModelRun; runs: (import('./energyModel').ModelRun & { target: string })[] }
+export interface CbaState { basis: CbaBasis; rows: Record<string, CbaRow>; custom: CbaCustom[]; model?: CbaModel }
 
 export const defaultCba = (): CbaState => ({
   basis: { ...DEFAULT_BASIS },
@@ -119,7 +121,7 @@ export function evalMeasure(m: CbaMeasure, row: CbaRow | undefined, b: CbaBasis)
   const overridden = row?.kwh != null;
   return finish(b, {
     id: m.id, name: m.name, cat: m.cat, qty, qtyUnit: m.cost.per, capex, life: row?.life ?? m.life,
-    kwh: overridden ? row!.kwh! : calcKwh, kva: e.kva ?? 0, kl: e.kl ?? 0, om: e.om ?? 0, embodiedT: e.embodiedT ?? 0,
+    kwh: overridden ? row!.kwh! : calcKwh, kva: row?.kva ?? e.kva ?? 0, kl: e.kl ?? 0, om: e.om ?? 0, embodiedT: e.embodiedT ?? 0,
     steps: [...e.steps, ...(e.trh ? [`Cooling: ${Math.round(e.trh).toLocaleString('en-IN')} TRh × ${b.baseKwhTRh} kWh/TRh = ${Math.round(e.trh * b.baseKwhTRh).toLocaleString('en-IN')} kWh/yr at the baseline plant`] : []),
       ...(overridden ? [`Overridden with the simulated / measured saving: ${Math.round(row!.kwh!).toLocaleString('en-IN')} kWh/yr`] : [])],
     effect: e, overridden,
@@ -128,7 +130,7 @@ export function evalMeasure(m: CbaMeasure, row: CbaRow | undefined, b: CbaBasis)
 
 export function evalCustom(c: CbaCustom, b: CbaBasis): MeasureResult {
   return finish(b, { id: c.id, name: c.name, cat: c.cat, custom: true, qty: null, qtyUnit: 'lump sum', capex: c.capex, life: c.life,
-    kwh: c.kwh, kva: 0, kl: c.kl, om: c.om, embodiedT: 0, steps: [c.note || 'Custom measure: values entered by the team (e.g. from the energy model).'], effect: { steps: [] }, overridden: false });
+    kwh: c.kwh, kva: c.kva ?? 0, kl: c.kl, om: c.om, embodiedT: 0, steps: [c.note || 'Custom measure: values entered by the team (e.g. from the energy model).'], effect: { steps: [] }, overridden: false });
 }
 
 export interface PackageResult extends MeasureResult { sumKwh: number; interactionKwh: number; count: number }

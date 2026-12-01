@@ -13,6 +13,7 @@ import Icon from '../ui/Icon';
 import Modal from '../ui/Modal';
 import { useToast } from '../ui/Toast';
 import { Field } from './data/fields';
+import EnergyModelCard from './cba/EnergyModelCard';
 
 const TIER: Record<CbaTier, { label: string; cls: string; tip: string }> = {
   official: { label: 'Official', cls: 'b-pass', tip: 'Government / regulator document' },
@@ -122,6 +123,9 @@ const CostBenefit: React.FC = () => {
         </span>
       </div>
 
+      {pkg && cba.custom.some((c) => c.on && c.capex === 0 && (c.kwh || c.kl)) && (
+        <div className="notice"><Icon name="alert" size={16} /><span className="grow">{cba.custom.filter((c) => c.on && c.capex === 0 && (c.kwh || c.kl)).length} included measure(s) have savings but no capex yet (imported energy-model runs). Open them and enter the incremental cost, or the payback is understated.</span></div>
+      )}
       {pkg && (
         <div className="kpi-grid">
           <Kpi i={0} icon="calc" label="Package capex" value={inr(pkg.capex)} foot={`${pkg.count} measures · ${b.capexCase} cost case`} />
@@ -191,6 +195,8 @@ const CostBenefit: React.FC = () => {
           </div>
         </section>
       </div>
+
+      <EnergyModelCard cba={cba} save={save} />
 
       <section className="card rise" style={{ marginBottom: 16 }}>
         <div className="card-hd">
@@ -318,18 +324,19 @@ const MeasureRow: React.FC<{ r: MeasureResult; on: boolean; open: boolean; cba: 
   const row = cba.rows[r.id];
   const b = cba.basis;
   const empty = r.capex === 0 && r.kwh === 0 && r.kl === 0 && !r.embodiedT;
+  const noCapex = !!r.custom && r.capex === 0 && !empty;
   const num = (v: React.ReactNode) => <td className="mono" style={{ textAlign: 'right', opacity: on ? 1 : 0.55 }}>{v}</td>;
   return (
     <>
       <tr style={{ cursor: 'pointer' }} onClick={() => (r.custom ? onEditCustom() : onOpen())}>
         <td onClick={(e) => e.stopPropagation()}><input type="checkbox" checked={on} aria-label={`Include ${r.name}`} onChange={(e) => onToggle(e.target.checked)} /></td>
         <td style={{ opacity: on ? 1 : 0.65 }}>
-          <div className="cell-main">{r.name}{r.overridden && <span className="badge b-info" style={{ marginLeft: 6 }}>Model kWh</span>}{r.custom && <span className="badge b-na" style={{ marginLeft: 6 }}>Custom</span>}</div>
+          <div className="cell-main">{r.name}{r.overridden && <span className="badge b-info" style={{ marginLeft: 6 }}>Model kWh</span>}{r.custom && <span className="badge b-na" style={{ marginLeft: 6 }}>Custom</span>}{noCapex && <span className="badge b-warn" style={{ marginLeft: 6 }}>Enter capex</span>}</div>
           <div className="cell-sub">{r.cat}{m ? ` · ${m.credits}` : ''}</div>
         </td>
         {empty ? <td colSpan={8} className="muted" style={{ fontSize: '.8rem' }}>Enter a quantity (open the row) to price this measure</td> : <>
         {num(inr(r.capex))}{num(inr(r.yr1))}{num(n0(r.kwh))}
-        {num(fmtYears(r.simple))}
+        {num(noCapex ? '—' : fmtYears(r.simple))}
         <td className="mono" style={{ textAlign: 'right', color: r.npv >= 0 ? 'var(--acc)' : 'var(--err)', opacity: on ? 1 : 0.55 }}>{inr(r.npv)}</td>
         {num(pct(r.irr))}{num(((r.co2Yr || 0).toFixed(1) + (r.embodiedT ? ` + ${n0(r.embodiedT)} once` : '')))}
         {num((r.costPerT == null ? '—' : n0(r.costPerT)))}</>}
