@@ -32,7 +32,14 @@ fills a reviewed copy of the workbook, writes narratives, pending lists, correct
 - `kickoff.py` – day-one kick-off pack: meeting document, responsibility matrix, per-stakeholder requests, declaration drafts,
   workbook copy with Responsible / Due filled, optional credit folder structure.
 - `roles.py` – who issues each tracker document, used when the Responsible column is blank.
+- `markup.py` – consultant markups of DWG / DXF / PDF drawings and the Drawing Update Schedule (present and labelled /
+  drawn but not labelled, marked by us / missing, requested once on the right drawing).
+- `briefs.py` – morning summary, weekly client status report, draft IGBC query replies, narrative-vs-credit check.
 - `python evidence_desk.py --selftest` runs the self-test (sample project plus every workbook in `Rating_Workbooks/`).
+
+## claude-skill/
+
+`certification-toolkit.skill` (templates and tools) and `certification-drawing-review.skill` (drawing review method) for claude.ai.
 
 ## igbc-workbooks/, igbc-build-scripts/
 

@@ -73,6 +73,14 @@ python /tmp/evidence_desk/evidence_desk.py --loop <project folder> <workbook.xls
 Outputs go to `<project>/_evidence_desk/outputs/<date>/`. Matches made automatically are marked pending senior review;
 tell Siddhant they need his sign-off before anything is submitted.
 
+**Drawing markups and update schedule.** Every `--loop` / export also writes `Drawing_Markups/` (a marked-up PDF per
+drawing, `Drawing_Update_Schedule.xlsx`, `Drawing_Update_Request.docx`): items drawn but not labelled are marked by us, and only
+real gaps go to the design team, once, on the drawing where they belong. Follow the certification-drawing-review skill for the method.
+
+**Weekly and daily outputs.** Each export also writes `Morning_Summary.html` (what changed since the last run),
+`Client_Status_Report.docx` (one page for the client) and `Query_Responses_DRAFT.docx` (draft replies to open queries in the
+workbook's IGBC Queries sheet; facts stay as placeholders until Siddhant confirms them).
+
 **Self-test** after any change to the scripts: `python /tmp/evidence_desk/evidence_desk.py --selftest` (needs `ezdxf`;
 LibreOffice or Excel for recalculation).
 

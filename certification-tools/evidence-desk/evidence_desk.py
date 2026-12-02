@@ -13,7 +13,7 @@ from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import rules, extract, workbook, cad, narrative, reports, versions, materials, checks, learn, pack, doc_review, letters, kickoff  # noqa: E402
+import rules, extract, workbook, cad, narrative, reports, versions, materials, checks, learn, pack, doc_review, letters, kickoff, markup, briefs  # noqa: E402
 
 PORT = 8765
 WORKDIR = "_evidence_desk"
@@ -581,6 +581,7 @@ def short(t, n=90):
 def evidence_by_tab():
     rows = {r["row"]: r for r in STATE["map"]["rows"]}
     lab = {"approved": "Approved", "auto": "Auto – pending review", "needs_fix": "Needs fix"}
+    mism = narrative_issues()
     ev = {}
     for d in STATE["docs"]:
         dec = d.get("decision") or {}
@@ -594,6 +595,7 @@ def evidence_by_tab():
             if (dec.get("type") or d.get("type")) == "narrative":
                 item["narrative_text"] = doc_text(d)[:8000]
                 item["credits"] = d.get("folder_credit", [])
+                item["mismatch"] = next((n[3] for n in mism if n[0] == d["rel"]), "")
             ev.setdefault(tab, []).append(item)
     return ev
 
@@ -634,7 +636,17 @@ def gaps():
             out.append(["Conflicting values", "", tgt, "; ".join("%s from %s" % v for v in vs)])
     for c, f, det in cross_checks():
         out.append([c, "", f, det])
+    for rel, placed, best, det in narrative_issues():
+        out.append(["Narrative may be for another credit", placed, rel, det])
     return out
+
+
+def narrative_issues():
+    try:
+        return briefs.narrative_fit(STATE["docs"], doc_text, STATE["map"])
+    except Exception:
+        traceback.print_exc()
+        return []
 
 
 def doc_text(d):
@@ -709,6 +721,23 @@ def export(interim=False):
             nlet = letters.build(out_wb, STATE["map"], os.path.join(out, "Declarations_and_Letters"), STATE)[0]
         except Exception:
             traceback.print_exc()
+    dr_author = dr_mine = 0
+    if not interim:
+        PROG["current"] = "Marking up drawings"
+        try:
+            _, _, _, dr_author, dr_mine = markup.build(STATE, STATE["folder"], os.path.join(out, "Drawing_Markups"), cross_checks())
+        except Exception:
+            traceback.print_exc()
+        PROG["current"] = "Writing the client report, query replies and morning summary"
+        try:
+            prow = reports.pending(out_wb, STATE)[0]
+            briefs.client_report(out_wb, STATE, prow, (dr_author, dr_mine), os.path.join(out, "Client_Status_Report.docx"))
+            nq = briefs.query_replies(out_wb, STATE, os.path.join(out, "Query_Responses_DRAFT.docx"))
+            briefs.morning_summary(out_wb, STATE, os.path.join(STATE["folder"], WORKDIR), out,
+                                   {"pending": npend, "letters": nlet, "drawing_author": dr_author, "drawing_mine": dr_mine,
+                                    "narrative_issues": narrative_issues(), "gaps": gaps()})
+        except Exception:
+            traceback.print_exc()
     pk = None
     if not interim and any((d.get("decision") or {}).get("status") == "approved" for d in STATE["docs"]):
         if not interim:
@@ -720,7 +749,7 @@ def export(interim=False):
             pk = {"error": "%s: %s" % (type(e).__name__, e)}
     res = {"folder": out, "workbook": out_wb, "narratives": narr, "register": reg, "recalc": method or "not recalculated (Excel not found)",
            "written": sum(1 for l in log if l[0] == "Written"), "grid_rows": sum(1 for l in log if l[0] == "Grid"), "pack": pk, "tracker": sum(1 for l in log if l[0] == "Tracker"),
-           "skipped": [l for l in log if l[0] == "Skipped"], "pending_docs": npend, "letters": nlet, "pending_data": ndata, "credits": nres["credits"],
+           "skipped": [l for l in log if l[0] == "Skipped"], "pending_docs": npend, "letters": nlet, "drawing_changes": dr_author, "drawing_marked": dr_mine, "pending_data": ndata, "credits": nres["credits"],
            "draft": nres["draft"] or interim, "interim": interim, "auto_pending": sum(1 for d in STATE["docs"] if (d.get("decision") or {}).get("status") == "auto"), "at": now()}
     with open(os.path.join(STATE["folder"], WORKDIR, "outputs", "LATEST_INTERIM.json" if interim else "LATEST.json"), "w", encoding="utf-8") as f:
         json.dump(res, f, indent=1, default=str)
@@ -802,6 +831,12 @@ class H(BaseHTTPRequestHandler):
             if u.path == "/":
                 with open(os.path.join(HERE, "ui.html"), "rb") as f:
                     return self.send(200, f.read(), "text/html; charset=utf-8")
+            if u.path == "/summary":
+                p = os.path.join(STATE["folder"], WORKDIR, "MORNING_SUMMARY.html") if STATE["folder"] else ""
+                if p and os.path.exists(p):
+                    with open(p, "rb") as f:
+                        return self.send(200, f.read(), "text/html; charset=utf-8")
+                return self.send(200, b"<p style='font-family:serif'>No summary yet: run the full loop (or Export) once.</p>", "text/html; charset=utf-8")
             if u.path == "/api/state":
                 with LOCK:
                     m = STATE["map"]

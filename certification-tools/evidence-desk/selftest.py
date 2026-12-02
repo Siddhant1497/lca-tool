@@ -78,6 +78,14 @@ def run(ed):
         ld = os.path.join(last.get("folder", ""), "Declarations_and_Letters")
         nl = len([f for f in os.listdir(ld) if f.endswith(".docx")]) if os.path.isdir(ld) else 0
         check("Declaration and letter drafts written", nl >= 5 and os.path.exists(os.path.join(ld, "Declarations_and_Letters_Index.xlsx")), "%d drafts" % nl)
+        mk = os.path.join(last.get("folder", ""), "Drawing_Markups")
+        nmk = len([f for f in os.listdir(mk) if f.endswith("_MARKUP.pdf")]) if os.path.isdir(mk) else 0
+        check("Drawing markups made (DXF coloured, PDF highlighted)", nmk >= 5, "%d markups" % nmk)
+        check("Drawing update schedule: items drawn but not labelled are marked by us, not sent to the client",
+              (last.get("drawing_marked") or 0) >= 3 and 0 < (last.get("drawing_changes") or 0) < 60,
+              "%s change(s) for the client, %s marked by us" % (last.get("drawing_changes"), last.get("drawing_marked")))
+        check("Morning summary and client report written", all(os.path.exists(os.path.join(last.get("folder", ""), f)) for f in ("Morning_Summary.html", "Client_Status_Report.docx")))
+        check("Narrative placed under the wrong credit is flagged (EV text in SSP CR5)", any(n[1] == "SSP CR5" for n in ed.narrative_issues()))
         check("Product rows written to workbook grids", (last.get("grid_rows") or 0) >= 5, str(last.get("grid_rows")))
         method = last.get("recalc", "")
         info("Workbook recalculation", method)

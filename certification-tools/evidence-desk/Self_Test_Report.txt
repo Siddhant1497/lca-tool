@@ -1,4 +1,4 @@
-IGBC Evidence Desk self-test – 2026-12-02 06:02 – ALL PASSED
+IGBC Evidence Desk self-test – 2026-12-02 06:25 – ALL PASSED
 
 INFO  Python  –  3.13.18 on Linux-6.18.44-fc-v1098-x86_64-with-glibc2.39
 INFO  Tesseract OCR  –  not found (scanned PDFs and photos will not be read)
@@ -24,6 +24,10 @@ PASS  Site area disagreement flagged
 PASS  Product bought after certificate expired flagged
 PASS  Outputs built (workbook, narratives, register, pending list)
 PASS  Declaration and letter drafts written  –  30 drafts
+PASS  Drawing markups made (DXF coloured, PDF highlighted)  –  8 markups
+PASS  Drawing update schedule: items drawn but not labelled are marked by us, not sent to the client  –  34 change(s) for the client, 8 marked by us
+PASS  Morning summary and client report written
+PASS  Narrative placed under the wrong credit is flagged (EV text in SSP CR5)
 PASS  Product rows written to workbook grids  –  9
 INFO  Workbook recalculation  –  LibreOffice
 PASS  Reviewed workbook recalculated by Excel or LibreOffice  –  open it in Excel and save once if this fails

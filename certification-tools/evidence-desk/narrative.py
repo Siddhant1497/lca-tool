@@ -251,6 +251,11 @@ def build(values_wb, out_docx, title, evidence, provisional_tabs, recalc_method,
                 q = doc.add_paragraph()
                 rr = q.add_run("From %s (%s). Kept as written; check it against the workbook figures below." % (e["file"], e["status"]))
                 rr.italic = True
+                if e.get("mismatch"):
+                    from docx.enum.text import WD_COLOR_INDEX
+                    w_ = doc.add_paragraph().add_run("Check: this narrative may belong to another credit. " + e["mismatch"])
+                    w_.bold = True
+                    w_.font.highlight_color = WD_COLOR_INDEX.YELLOW
                 for para in [p_.strip() for p_ in e["narrative_text"].split("\n") if p_.strip()][:80]:
                     _bullet(doc, text=para)
             if mine:
