@@ -2,6 +2,7 @@
 import datetime
 from openpyxl import load_workbook, Workbook
 from workbook import _sheet, TNR
+import roles
 
 DONE = ("Ready", "Submitted", "Not applicable")
 
@@ -40,7 +41,7 @@ def pending(values_wb, state):
         else:
             reason = "No file found in the project folder"
         due = ws.cell(r, 8).value
-        out.append([str(ws.cell(r, 7).value or "Not assigned"), str(ws.cell(r, 2).value or ""), "\n".join(state["map"]["credits"].get(str(ws.cell(r, 2).value), [])),
+        out.append([roles.lead(doc, ws.cell(r, 7).value), str(ws.cell(r, 2).value or ""), "\n".join(state["map"]["credits"].get(str(ws.cell(r, 2).value), [])),
                     str(doc), str(ws.cell(r, 4).value or ""), status, due.strftime("%d %b %Y") if hasattr(due, "strftime") else str(due or ""), reason,
                     "; ".join(d["rel"] for d, _ in got)])
     data = []

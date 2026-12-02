@@ -21,9 +21,23 @@ Points are calculated from the official tables where a credit has a numeric thre
 entered from the EDGE App for the project's version and typology, and the EDGE certification thresholds are editable cells
 to be checked against the current EDGE protocol.
 
-## evidence-desk/ (to be added)
+## evidence-desk/
 
-The IGBC Evidence Desk (local Windows tool) will be added here from the latest release zip.
+The Evidence Desk (local Windows tool): reads a project folder, matches every file to the Document Tracker of the loaded
+rating workbook (six IGBC ratings, LEED v4.1 BD+C / O+M, EDGE), reviews each document against what the rating needs from it,
+fills a reviewed copy of the workbook, writes narratives, pending lists, corrections letters and the submission pack.
+
+- `letters.py` – drafts of declarations, commitment / manufacturer letters, lease clauses and policies for every tracker line that
+  asks for one (written on every export into `Declarations_and_Letters/`).
+- `kickoff.py` – day-one kick-off pack: meeting document, responsibility matrix, per-stakeholder requests, declaration drafts,
+  workbook copy with Responsible / Due filled, optional credit folder structure.
+- `roles.py` – who issues each tracker document, used when the Responsible column is blank.
+- `python evidence_desk.py --selftest` runs the self-test (sample project plus every workbook in `Rating_Workbooks/`).
+
+## igbc-workbooks/, igbc-build-scripts/
+
+The IGBC calculation workbooks, narrative templates, worked samples, portfolio trackers and consultant input templates, and the
+scripts that build them.
 
 ## Sources added
 - LEED points tables: LEED v4.1 BD+C Rating System (USGBC, February 2025) and LEED v4.1 O+M Guide (USGBC, February 2024),

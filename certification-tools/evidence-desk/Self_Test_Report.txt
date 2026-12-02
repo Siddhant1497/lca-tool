@@ -1,4 +1,4 @@
-IGBC Evidence Desk self-test – 2026-12-02 03:40 – ALL PASSED
+IGBC Evidence Desk self-test – 2026-12-02 04:04 – ALL PASSED
 
 INFO  Python  –  3.13.18 on Linux-6.18.44-fc-v1098-x86_64-with-glibc2.39
 INFO  Tesseract OCR  –  not found (scanned PDFs and photos will not be read)
@@ -23,17 +23,26 @@ PASS  Document for another project flagged
 PASS  Site area disagreement flagged
 PASS  Product bought after certificate expired flagged
 PASS  Outputs built (workbook, narratives, register, pending list)
+PASS  Declaration and letter drafts written  –  30 drafts
 PASS  Product rows written to workbook grids  –  9
 INFO  Workbook recalculation  –  LibreOffice
 PASS  Reviewed workbook recalculated by Excel or LibreOffice  –  open it in Excel and save once if this fails
 PASS  No formula errors in the reviewed workbook  –  0 error cells
 PASS  After sign-off: narratives issued as REVIEWED
+PASS  Kick-off pack: EDGE  –  425 documents, 9 stakeholders, 3 drafts, 65 folders
 PASS  Rating workbook works: EDGE  –  425 tracker lines, 64 credits in the narrative
+PASS  Kick-off pack: IGBC Green Factory Building V2.0  –  57 documents, 9 stakeholders, 11 drafts, 49 folders
 PASS  Rating workbook works: IGBC Green Factory Building V2.0  –  57 tracker lines, 48 credits in the narrative
+PASS  Kick-off pack: IGBC Green Homes V3.0  –  161 documents, 10 stakeholders, 9 drafts, 49 folders
 PASS  Rating workbook works: IGBC Green Homes V3.0  –  161 tracker lines, 39 credits in the narrative
+PASS  Kick-off pack: IGBC Green Logistics Parks and Warehouses V1.0  –  59 documents, 9 stakeholders, 12 drafts, 50 folders
 PASS  Rating workbook works: IGBC Green Logistics Parks and Warehouses V1.0  –  59 tracker lines, 49 credits in the narrative
+PASS  Kick-off pack: IGBC Green New Buildings V4.0  –  108 documents, 9 stakeholders, 30 drafts, 47 folders
 PASS  Rating workbook works: IGBC Green New Buildings V4.0  –  108 tracker lines, 46 credits in the narrative
+PASS  Kick-off pack: IGBC Green Service Buildings (Pilot)  –  43 documents, 9 stakeholders, 4 drafts, 37 folders
 PASS  Rating workbook works: IGBC Green Service Buildings (Pilot)  –  43 tracker lines, 36 credits in the narrative
+PASS  Kick-off pack: LEED v4.1 BD+C: New Construction  –  90 documents, 9 stakeholders, 6 drafts, 58 folders
 PASS  Rating workbook works: LEED v4.1 BD+C: New Construction  –  90 tracker lines, 57 credits in the narrative
+PASS  Kick-off pack: LEED v4.1 O+M: Existing Buildings  –  29 documents, 7 stakeholders, 7 drafts, 24 folders
 PASS  Rating workbook works: LEED v4.1 O+M: Existing Buildings  –  29 tracker lines, 23 credits in the narrative
 PASS  Submission pack built and zipped

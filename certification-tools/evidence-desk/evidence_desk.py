@@ -2,6 +2,7 @@
 
 Run:   python evidence_desk.py            (opens http://127.0.0.1:8765 in your browser)
        python evidence_desk.py --scan FOLDER WORKBOOK   (scan only, no browser; for testing)
+       python evidence_desk.py --kickoff FOLDER WORKBOOK [design-date] [final-date] [--folders]   (kick-off pack only)
 
 Flow: scan folder -> read text (OCR for scans) -> propose document type, Document Tracker lines and values
 -> you approve / correct / reject each file -> export: reviewed copy of the workbook + Evidence Register.
@@ -12,7 +13,7 @@ from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import rules, extract, workbook, cad, narrative, reports, versions, materials, checks, learn, pack, doc_review  # noqa: E402
+import rules, extract, workbook, cad, narrative, reports, versions, materials, checks, learn, pack, doc_review, letters, kickoff  # noqa: E402
 
 PORT = 8765
 WORKDIR = "_evidence_desk"
@@ -701,6 +702,13 @@ def export(interim=False):
               [32, 14, 18, 50, 30, 10, 7, 8, 30, 18])]
     workbook.write_register(reg, STATE, gaps(), log, extra)
     npend, ndata = reports.write(out_wb, STATE, os.path.join(out, "Pending_Documents.xlsx"), os.path.join(out, "Pending_Documents_Request.docx"))
+    nlet = 0
+    if not interim:
+        PROG["current"] = "Drafting declarations and letters"
+        try:
+            nlet = letters.build(out_wb, STATE["map"], os.path.join(out, "Declarations_and_Letters"), STATE)[0]
+        except Exception:
+            traceback.print_exc()
     pk = None
     if not interim and any((d.get("decision") or {}).get("status") == "approved" for d in STATE["docs"]):
         if not interim:
@@ -712,7 +720,7 @@ def export(interim=False):
             pk = {"error": "%s: %s" % (type(e).__name__, e)}
     res = {"folder": out, "workbook": out_wb, "narratives": narr, "register": reg, "recalc": method or "not recalculated (Excel not found)",
            "written": sum(1 for l in log if l[0] == "Written"), "grid_rows": sum(1 for l in log if l[0] == "Grid"), "pack": pk, "tracker": sum(1 for l in log if l[0] == "Tracker"),
-           "skipped": [l for l in log if l[0] == "Skipped"], "pending_docs": npend, "pending_data": ndata, "credits": nres["credits"],
+           "skipped": [l for l in log if l[0] == "Skipped"], "pending_docs": npend, "letters": nlet, "pending_data": ndata, "credits": nres["credits"],
            "draft": nres["draft"] or interim, "interim": interim, "auto_pending": sum(1 for d in STATE["docs"] if (d.get("decision") or {}).get("status") == "auto"), "at": now()}
     with open(os.path.join(STATE["folder"], WORKDIR, "outputs", "LATEST_INTERIM.json" if interim else "LATEST.json"), "w", encoding="utf-8") as f:
         json.dump(res, f, indent=1, default=str)
@@ -839,7 +847,7 @@ class H(BaseHTTPRequestHandler):
         u = urllib.parse.urlparse(self.path)
         try:
             b = self.body()
-            if u.path in ("/api/gaps", "/api/export", "/api/scan", "/api/run-loop", "/api/decide", "/api/signoff") and not STATE["map"]:
+            if u.path in ("/api/kickoff", "/api/gaps", "/api/export", "/api/scan", "/api/run-loop", "/api/decide", "/api/signoff") and not STATE["map"]:
                 return self.send(400, {"error": "Open a project first: paste the project folder and workbook paths at the top and click Open project."})
             if u.path == "/api/open-project":
                 folder, wbp = b.get("folder", "").strip().strip('"'), b.get("workbook", "").strip().strip('"')
@@ -953,6 +961,15 @@ class H(BaseHTTPRequestHandler):
                 return self.send(200, {"totals": t, "lines": l, "families": fams, "index": PROG.get("index")})
             if u.path == "/api/gaps":
                 return self.send(200, {"gaps": gaps()})
+            if u.path == "/api/kickoff":
+                def _d(v):
+                    try:
+                        return datetime.datetime.strptime(v, "%Y-%m-%d") if v else None
+                    except ValueError:
+                        return None
+                with LOCK:
+                    return self.send(200, kickoff.build(STATE["workbook"], STATE["folder"], {"design": _d(b.get("design")), "final": _d(b.get("final"))},
+                                                        make_folders=bool(b.get("folders"))))
             if u.path == "/api/export":
                 if PROG.get("exporting"):
                     return self.send(409, {"error": "An export is already being built, please wait"})
@@ -991,6 +1008,12 @@ def main():
         scan()
         release_lock()
         print(json.dumps({"files": len(STATE["docs"]), "error": PROG["error"]}))
+        return
+    if len(sys.argv) >= 4 and sys.argv[1] == "--kickoff":
+        # --kickoff FOLDER WORKBOOK [design yyyy-mm-dd] [final yyyy-mm-dd] [--folders]
+        ds = [datetime.datetime.strptime(a, "%Y-%m-%d") for a in sys.argv[4:6] if re.match(r"\d{4}-\d\d-\d\d$", a)]
+        print(json.dumps(kickoff.build(sys.argv[3], sys.argv[2], {"design": ds[0] if ds else None, "final": ds[1] if len(ds) > 1 else None},
+                                       make_folders="--folders" in sys.argv), indent=1, default=str))
         return
     if len(sys.argv) >= 2 and sys.argv[1] == "--selftest":
         import selftest

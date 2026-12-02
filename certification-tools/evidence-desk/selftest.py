@@ -75,6 +75,9 @@ def run(ed):
             check("OCR reads the test label (SRI 104)", any(f["key"] == "sri" and f["value"] == "104" for f in ocr.get("fields", [])))
         last = ed.PROG.get("last") or {}
         check("Outputs built (workbook, narratives, register, pending list)", all(os.path.exists(last.get(k, "")) for k in ("workbook", "narratives", "register")))
+        ld = os.path.join(last.get("folder", ""), "Declarations_and_Letters")
+        nl = len([f for f in os.listdir(ld) if f.endswith(".docx")]) if os.path.isdir(ld) else 0
+        check("Declaration and letter drafts written", nl >= 5 and os.path.exists(os.path.join(ld, "Declarations_and_Letters_Index.xlsx")), "%d drafts" % nl)
         check("Product rows written to workbook grids", (last.get("grid_rows") or 0) >= 5, str(last.get("grid_rows")))
         method = last.get("recalc", "")
         info("Workbook recalculation", method)
@@ -97,6 +100,15 @@ def run(ed):
                 key = ed.narrative.rating_key(m["title"])
                 out_doc = os.path.join(tmp, "narr_%s.docx" % key)
                 res_n = ed.narrative.build(os.path.join(rw, f), out_doc, m["title"], {}, set(), "")
+                kproj = os.path.join(tmp, "kick_" + key)
+                os.makedirs(kproj)
+                k = ed.kickoff.build(os.path.join(rw, f), kproj, {"design": datetime.datetime(2027, 3, 31), "final": datetime.datetime(2028, 1, 31)}, make_folders=True)
+                miss = [fo for fo, c in ed.kickoff.folders(m, {}) if c and ed.kickoff._cid(c).upper() not in
+                        [x.upper() for x in ed.rules.folder_credits(fo.replace(os.sep, "/") + "/x.pdf", m)[0]]]
+                check("Kick-off pack: %s" % m["title"][:50], k["requests"] >= 5 and k["responsible_filled"] > 20 and k["folders_created"] > 20 and not miss
+                      and os.path.exists(os.path.join(k["folder"], "Kickoff_Meeting_Pack.docx")),
+                      "%d documents, %d stakeholders, %d drafts, %d folders%s" % (k["documents"], k["stakeholders"], k["letters"], k["folders_created"],
+                                                                             ("; folders not recognised: %s" % miss[:3]) if miss else ""))
                 check("Rating workbook works: %s" % m["title"][:50], len(m["rows"]) > 20 and res_n["credits"] > 10 and "?" not in m["credits"],
                       "%d tracker lines, %d credits in the narrative" % (len(m["rows"]), res_n["credits"]))
             except Exception as e:
