@@ -1,4 +1,4 @@
-IGBC Evidence Desk self-test – 2026-12-02 05:10 – ALL PASSED
+IGBC Evidence Desk self-test – 2026-12-02 06:02 – ALL PASSED
 
 INFO  Python  –  3.13.18 on Linux-6.18.44-fc-v1098-x86_64-with-glibc2.39
 INFO  Tesseract OCR  –  not found (scanned PDFs and photos will not be read)
@@ -37,6 +37,8 @@ PASS  Kick-off pack: IGBC Green Homes V3.0  –  161 documents, 10 stakeholders,
 PASS  Rating workbook works: IGBC Green Homes V3.0  –  161 tracker lines, 39 credits in the narrative
 PASS  Kick-off pack: IGBC Green Logistics Parks and Warehouses V1.0  –  59 documents, 9 stakeholders, 12 drafts, 50 folders
 PASS  Rating workbook works: IGBC Green Logistics Parks and Warehouses V1.0  –  59 tracker lines, 49 credits in the narrative
+PASS  Kick-off pack: IGBC Green New Buildings V3.0  –  70 documents, 9 stakeholders, 11 drafts, 54 folders
+PASS  Rating workbook works: IGBC Green New Buildings V3.0  –  70 tracker lines, 53 credits in the narrative
 PASS  Kick-off pack: IGBC Green New Buildings V4.0  –  108 documents, 9 stakeholders, 30 drafts, 47 folders
 PASS  Rating workbook works: IGBC Green New Buildings V4.0  –  108 tracker lines, 46 credits in the narrative
 PASS  Kick-off pack: IGBC Green Service Buildings (Pilot)  –  43 documents, 9 stakeholders, 4 drafts, 37 folders

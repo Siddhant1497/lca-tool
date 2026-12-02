@@ -1,8 +1,8 @@
 ---
 name: certification-toolkit
 description: >
-  Siddhant's own certification templates and tools: IGBC calculation workbooks (NB V4, Homes V3, Factory V2, Warehouses V1,
-  Service Pilot), narrative templates for those ratings plus NB V3, consultant input templates and portfolio tracker, LEED v4.1 BD+C / O+M and EDGE
+  Siddhant's own certification templates and tools: IGBC calculation workbooks (NB V4, NB V3, Homes V3, Factory V2, Warehouses V1,
+  Service Pilot), narrative templates for all six, consultant input templates and portfolio tracker, LEED v4.1 BD+C / O+M and EDGE
   documentation workbooks, and the Evidence Desk scripts (project folder review, per-document review, kick-off pack,
   declaration / letter / policy drafts, pending lists, narratives, submission pack). Use this skill whenever a project needs
   any of these: starting a new IGBC/LEED/EDGE project, kick-off pack, responsibility matrix, document requests to
@@ -21,13 +21,13 @@ folder `certification-tools/` (branch `ccr-2199f694-ol9leo` until it is merged).
 
 | Path | What it is |
 |---|---|
-| `assets/igbc/*_Calculation_Workbook.xlsx` | IGBC calculation workbooks: NB V4.0, Homes V3.0, Factory V2.0, Logistics Parks & Warehouses V1.0, Service Buildings Pilot. Scorecard, Document Tracker, Data Request, credit tabs, Name Index. |
-| `assets/igbc/*_Narrative_Templates.docx` | Credit narrative templates for each IGBC rating (NB V3.0 has templates only, no workbook). |
+| `assets/igbc/*_Calculation_Workbook.xlsx` | IGBC calculation workbooks: NB V4.0, NB V3.0, Homes V3.0, Factory V2.0, Logistics Parks & Warehouses V1.0, Service Buildings Pilot. Scorecard, Document Tracker, Data Request, credit tabs, Name Index. |
+| `assets/igbc/*_Narrative_Templates.docx` | Credit narrative templates for each IGBC rating. |
 | `assets/igbc/IGBC_Consultant_Input_Templates/` | Input templates to send to consultants. |
 | `assets/igbc/IGBC_Portfolio_Tracker_TEMPLATE.xlsx` | Multi-project tracker. |
 | `assets/igbc/IGBC_Evidence_Desk_Guide.docx` | User guide for the Evidence Desk. |
 | `assets/leed-edge/workbooks/` | LEED v4.1 BD+C New Construction, LEED v4.1 O+M Existing Buildings and EDGE documentation workbooks (same layout as the IGBC ones). Builders and `edge_measures.json` alongside. |
-| `scripts/evidence_desk/` | The Evidence Desk (Python). `Rating_Workbooks/` holds blank copies of all eight workbooks; `narratives/` holds the narrative content per rating. |
+| `scripts/evidence_desk/` | The Evidence Desk (Python). `Rating_Workbooks/` holds blank copies of all nine workbooks; `narratives/` holds the narrative content per rating. |
 
 ## Before running any script
 
