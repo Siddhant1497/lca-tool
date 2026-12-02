@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IGBC Evidence Desk</title>
+<style>
+:root{--bg:#f7f9f8;--card:#fff;--ink:#1d2a24;--mut:#5f6f67;--line:#d6e0da;--acc:#1f7a4d;--acc2:#e3f2ea;--warn:#a35b00;--warnbg:#fff4e0;--bad:#b3261e;--badbg:#fdecea;--blue:#1d5fa8;--bluebg:#e8f0fb}
+*{box-sizing:border-box}body{margin:0;font-family:"Times New Roman",Times,serif;font-size:15px;background:var(--bg);color:var(--ink)}
+header{background:#fff;border-bottom:1px solid var(--line);padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+header h1{font-size:19px;margin:0 12px 0 0;color:var(--acc)}
+input,select,textarea,button{font-family:inherit;font-size:14px}
+input[type=text],select,textarea{border:1px solid var(--line);border-radius:6px;padding:5px 7px;background:#fff;color:var(--ink)}
+button{border:1px solid var(--acc);background:var(--acc);color:#fff;border-radius:6px;padding:6px 12px;cursor:pointer}
+button.alt{background:#fff;color:var(--acc)}button.bad{background:var(--bad);border-color:var(--bad)}button.warn{background:var(--warn);border-color:var(--warn)}
+button:disabled{opacity:.5;cursor:default}
+.wrap{display:grid;grid-template-columns:380px 1fr;gap:0;height:calc(100vh - 110px)}
+.list{border-right:1px solid var(--line);overflow:auto;background:#fff}
+.detail{overflow:auto;padding:14px 18px}
+.item{padding:8px 12px;border-bottom:1px solid var(--line);cursor:pointer}
+.item:hover{background:var(--acc2)}.item.sel{background:var(--acc2);border-left:4px solid var(--acc)}
+.item .n{font-weight:bold;word-break:break-all}.item .m{color:var(--mut);font-size:13px}
+.chip{display:inline-block;border-radius:10px;padding:1px 8px;font-size:12px;margin:2px 4px 0 0;background:#eef2f0;color:var(--mut)}
+.chip.ok{background:var(--acc2);color:var(--acc)}.chip.fix{background:var(--warnbg);color:var(--warn)}.chip.no{background:var(--badbg);color:var(--bad)}.chip.auto{background:var(--bluebg);color:var(--blue)}.chip.fl{background:var(--warnbg);color:var(--warn)}
+.bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);background:#fbfcfb;position:sticky;top:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:12px}
+.card h3{margin:0 0 8px;font-size:16px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--line);padding:4px 6px;vertical-align:top;text-align:left;font-size:14px}th{background:var(--acc2)}
+.q{color:var(--mut);font-size:13px}.flag{color:var(--warn)}.mut{color:var(--mut)}
+.tabs{display:flex;gap:4px;padding:0 16px;background:#fff;border-bottom:1px solid var(--line)}
+.tabs button{background:#fff;color:var(--mut);border:none;border-bottom:3px solid transparent;border-radius:0}
+.tabs button.on{color:var(--acc);border-bottom-color:var(--acc)}
+.prog{height:6px;background:#e5ece8;border-radius:3px;overflow:hidden;width:180px}.prog>div{height:100%;background:var(--acc)}
+pre{white-space:pre-wrap;font-family:Consolas,monospace;font-size:12px;max-height:300px;overflow:auto;background:#fafbfa;border:1px solid var(--line);padding:8px}
+.rowpick{max-height:240px;overflow:auto;border:1px solid var(--line);border-radius:6px;padding:4px 8px}
+.rowpick label{display:block;padding:2px 0}
+.hide{display:none}.grow{flex:1}
+iframe{width:100%;height:520px;border:1px solid var(--line);border-radius:6px;background:#fff}
+@media (max-width:900px){.wrap{grid-template-columns:1fr;height:auto}.list{max-height:45vh}}
+</style></head><body>
+<header>
+ <h1>IGBC Evidence Desk</h1>
+ <input type="text" id="folder" placeholder="Project document folder, e.g. D:\Projects\ABC\Submission" style="width:330px">
+ <input type="text" id="wbk" placeholder="Calculation workbook .xlsx (full path)" style="width:330px">
+ <button id="openBtn" class="alt">Open project</button>
+ <select id="llm" title="Local model use"><option value="off">Rules only (fast)</option><option value="low">Local model for unclear files</option><option value="all">Local model for every file</option></select>
+ <select id="model" title="Ollama model"></select>
+ <button id="scanBtn">Scan folder</button>
+ <div class="prog" title="Scan progress"><div id="pbar" style="width:0"></div></div><span id="ptxt" class="mut"></span><span id="ocr" class="chip"></span><span id="oda" class="chip"></span><span id="lrn" class="chip" title="Your earlier decisions that the tool now applies to similar files"></span>
+ <span class="grow"></span>
+ <label class="mut" title="Read AutoCAD DWG / DXF files for take-offs. Untick to rely on the PDF sheets only."><input type="checkbox" id="cadOn" checked> Read DWG/DXF</label>
+ <label class="mut" title="Re-run the full loop when files in the folder change"><input type="checkbox" id="watch"> Watch folder every <input type="text" id="wmin" value="10" style="width:36px"> min</label>
+ <button id="loopBtn">Run full loop</button>
+ <button id="exportBtn" class="warn">Export now</button>
+</header>
+<div class="tabs"><button data-v="review" class="on">Review documents</button><button data-v="live">Live results</button><button data-v="senior">Senior review</button><button data-v="vm">Versions &amp; materials</button><button data-v="coverage">Credit coverage</button><button data-v="gaps">Gaps &amp; flags</button><button data-v="help">How it works</button></div>
+<div id="v-review" class="wrap">
+ <div class="list">
+  <div class="bar">
+   <input type="text" id="q" placeholder="Search file / text" style="width:150px">
+   <select id="fStat"><option value="">All</option><option value="none">Not reviewed</option><option value="auto">Auto – pending review</option><option value="approved">Approved</option><option value="needs_fix">Needs fix</option><option value="rejected">Rejected</option><option value="flag">Flagged</option></select>
+   <select id="fTab"><option value="">All credit tabs</option></select>
+  </div>
+  <div id="list"></div>
+ </div>
+ <div class="detail" id="detail"><p class="mut">Open a project, scan the folder, then pick a file on the left.</p></div>
+</div>
+<div id="v-live" class="detail hide"><p class="mut">Start a scan or the full loop. Each file appears here the moment it has been read and matched.</p></div><div id="v-senior" class="detail hide"></div><div id="v-vm" class="detail hide"></div><div id="v-coverage" class="detail hide"></div>
+<div id="v-gaps" class="detail hide"></div>
+<div id="v-help" class="detail hide">
+ <div class="card"><h3>The closed loop</h3>
+ <p><b>Run full loop</b> reads every file in the project folder (PDF, Word, Excel, e-mail, photos with OCR, and AutoCAD DWG/DXF), matches each one to the Document Tracker lines of your workbook, writes the clear-cut figures into a copy of the workbook, recalculates it, builds the narratives and lists what is still missing. Tick <b>Watch folder</b> and it runs again by itself whenever files are added or changed.</p>
+ <p>The <b>Live results</b> tab shows each file as soon as it is read. You can sign files off while the scan runs, and <b>Export now</b> during a run builds an INTERIM set from the files done so far.</p>
+ <p>Automatic matches are marked <b>Auto – pending review</b>. Their tracker lines stay "Received – under review" and the narrative is labelled DRAFT until you sign them off in <b>Senior review</b>. Then press Rebuild outputs and the narrative is issued as REVIEWED.</p>
+ <p>Only unambiguous figures are written automatically (SRI, VOC, flow and flush rates, LPD, U-value, SHGC, VLT, kWp, KLD, star rating, GWP, ODP, recycled content, COP, and site, footprint, softscape, roof, tree and parking take-offs from drawings). Everything else is listed for you to place by hand. Nothing is written over a formula.</p></div>
+ <div class="card"><h3>Several projects at once</h3><p>Double-click Start_Evidence_Desk.bat once per project. Each window gets its own address (127.0.0.1:8765, 8766, 8767...) and its own browser tab named after the project folder, so scans and loops run side by side. One project can be open in only one window at a time; if you try to open it twice, the tool tells you which window already has it. For the same project, just press Run full loop again: only new or changed files are re-read and each run gets its own dated outputs folder.</p></div>
+ <div class="card"><h3>Versions and material totals</h3><p>The folder is indexed first. Files that are the same document (same name without revision marks or dates, same drawing number, or same certificate number) are grouped, and only the newest is used: folder name (Old, Superseded against Latest, GFC) decides first, then revision, validity, the date in the name and the file date. Older copies are marked as they arrive and nothing from them is written. Invoices are added up instead: quantities of the same material are totalled across invoices, counting each invoice number once. See the Versions &amp; materials tab.</p></div>
+ <div class="card"><h3>Checks and learning</h3><p>Every scan also checks across documents: a document naming another project (never matched automatically), site area that differs between drawing, area statement and workbook (not written automatically), products bought after their certificate expired, and photographs without a geotag or taken away from the site. Your approvals teach the tool: similar files from the same supplier or with the same naming are matched the way you matched them before.</p></div>
+ <div class="card"><h3>Where everything is saved</h3>
+ <p>Inside the project folder, in <b>_evidence_desk</b>: <b>outputs\&lt;date-time&gt;</b> holds the reviewed workbook, the narratives, the Evidence Register and the pending documents list and request letter for each run; <b>cad</b> holds the DXF and PDF made from each drawing with a source.json linking back to the original; <b>review.json</b> holds every decision. Your original workbook and drawings are never changed.</p></div>
+ <div class="card"><h3>Drawings</h3>
+ <p>DWG files need the free ODA File Converter; DXF files are read directly. Each drawing is first identified by its purpose (landscape, site, floor plan, elevation, lighting, plumbing) from its name, title block and layers, and only what that purpose needs is taken off: landscape areas and trees; site area, footprint and parking; rooms with their windows and window-to-floor ratio (sizes from the window schedule); WWR on elevations; light fittings, watts and LPD per room; plumbing fixtures per toilet. If the type is wrong, change it under Drawing type on the review page.</p></div>
+</div>
+<script>
+let S=null,cur=null,view="review";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+async function api(p,b){const r=await fetch(p,b?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}:{});const j=await r.json();if(!r.ok)throw new Error(j.error||r.status);return j}
+async function load(){S=await api("/api/state");$("folder").value=S.folder||"";$("wbk").value=S.workbook||"";$("llm").value=S.llm||"off";
+ const ms=S.models.length?S.models:["(Ollama not running)"];$("model").innerHTML=ms.map(m=>`<option ${m==S.model?"selected":""}>${esc(m)}</option>`).join("");
+ $("model").disabled=!S.models.length;$("llm").disabled=!S.models.length;if(!S.models.length)$("llm").value="off";
+ if(S.map){$("fTab").innerHTML='<option value="">All credit tabs</option>'+S.map.tabs.map(t=>`<option>${esc(t)}</option>`).join("")}
+ $("lrn").textContent="Learned from "+(S.learned||0)+" decision(s)";
+ $("oda").textContent=S.oda?"DWG: converter found":"DWG: ODA converter not found";$("oda").className="chip "+(S.oda?"ok":"fix");
+ if(S.cad!==undefined)$("cadOn").checked=S.cad;if(S.watch){$("watch").checked=S.watch.on;$("wmin").value=S.watch.minutes}if(view=="senior")renderSenior();
+ $("ocr").textContent=S.ocr?"OCR: Tesseract working":"OCR: Tesseract not found";$("ocr").className="chip "+(S.ocr?"ok":"no");
+ document.title=(S.map?(S.folder.split(/[\\/]/).filter(Boolean).pop()+" – "+S.map.title):"IGBC Evidence Desk")+" · port "+location.port;renderList();if(cur)renderDetail(cur);showProg(S.progress)}
+function stat(d){return d.decision?d.decision.status:"none"}
+function rowsOf(d){return d.decision?d.decision.rows:d.proposed_rows||[]}
+function rowInfo(r){return S.map.rows.find(x=>x.row==r)}
+function renderList(){if(!S||!S.docs)return;const q=$("q").value.toLowerCase(),fs=$("fStat").value,ft=$("fTab").value;
+ const L=S.docs.filter(d=>(!q||(d.rel+" "+(d.summary||"")).toLowerCase().includes(q))&&(!fs||(fs=="flag"?(d.flags||[]).length:stat(d)==fs))&&(!ft||rowsOf(d).some(r=>(rowInfo(r)||{}).tab==ft)));
+ const cls={approved:"ok",needs_fix:"fix",rejected:"no",auto:"auto"},lab={approved:"Approved",needs_fix:"Needs fix",rejected:"Rejected",auto:"Auto – pending review",none:"Not reviewed"};
+ $("list").innerHTML=`<div class="bar mut">${L.length} of ${S.docs.length} files · ${S.docs.filter(d=>d.decision).length} reviewed</div>`+L.map(d=>{const tabs=[...new Set(rowsOf(d).slice(0,3).map(r=>(rowInfo(r)||{}).tab))].filter(Boolean);
+  return `<div class="item ${cur==d.id?"sel":""}" data-id="${d.id}"><div class="n">${esc(d.rel)}</div><div class="m">${esc(S.types[(d.decision||{}).type||d.type]||"Type not found")}</div>
+  <span class="chip ${cls[stat(d)]||""}">${lab[stat(d)]}</span>${tabs.map(t=>`<span class="chip">${esc(t)}</span>`).join("")}${(d.version||{}).role=="superseded"?'<span class="chip no">Older version</span>':(d.version||{}).role=="unclear"?'<span class="chip fix">Version unclear</span>':(d.version||{}).role=="current"?'<span class="chip ok">Latest version</span>':""}${(d.items||[]).length?`<span class="chip">${d.items.length} material line(s)</span>`:""}${(d.flags||[]).length?`<span class="chip fl">${d.flags.length} flag</span>`:""}</div>`}).join("");
+ document.querySelectorAll(".item").forEach(e=>e.onclick=()=>{cur=e.dataset.id;renderList();renderDetail(cur)})}
+function renderDetail(id){const d=S.docs.find(x=>x.id==id);if(!d)return;const dec=d.decision||{};const rows=new Set(rowsOf(d));
+ const flds=(dec.fields&&dec.fields.length?dec.fields:d.fields)||[];
+ const tabsSel=new Set([...rows].map(r=>(rowInfo(r)||{}).tab));
+ const nameOpts=sel=>{const ns=S.map.names.filter(n=>tabsSel.has(n.sheet)||n.sheet=="Project Inputs"||n.name==sel);return '<option value="">— not written —</option>'+ns.map(n=>`<option value="${esc(n.name)}" ${n.name==sel?"selected":""}>${esc(n.sheet+" · "+n.label)}</option>`).join("")};
+ const prop=(d.proposed_rows||[]),others=S.map.rows.filter(r=>!prop.includes(r.row));
+ const rowLine=r=>{const i=rowInfo(r);return i?`<label><input type="checkbox" class="rw" value="${r}" ${rows.has(r)?"checked":""}> <b>${esc(i.tab)}</b> – ${esc(i.doc)} <span class="q">(${esc(i.stage)}${d.row_scores&&d.row_scores[r]?", match "+d.row_scores[r]:""})</span></label>`:""};
+ const canView=[".pdf",".jpg",".jpeg",".png",".txt",".csv",".webp",".bmp"].includes(d.ext);
+ $("detail").innerHTML=`
+ <div class="card"><h3>${esc(d.rel)}</h3><div class="mut">${esc(d.ext)} · ${d.pages?d.pages+" page(s) · ":""}${d.chars||0} characters read · scanned ${esc(d.scanned||"")}${dec.at?" · reviewed "+esc(dec.at):""}</div>
+  ${(d.flags||[]).map(f=>`<div class="flag">⚑ ${esc(f)}</div>`).join("")}
+  <p>${esc(d.summary||"")}</p>${d.learned?`<p class="q" style="color:var(--blue)">${esc(d.learned)}</p>`:""}${d.photo&&d.photo.lat!=null?`<p class="q">Geotag: ${d.photo.lat}, ${d.photo.lon}${d.photo.date?" · taken "+esc(d.photo.date):""} · <a href="https://www.google.com/maps?q=${d.photo.lat},${d.photo.lon}" target="_blank">map</a></p>`:""}
+  <button class="alt" id="viewBtn" ${canView?"":"disabled"}>Preview here</button> <button class="alt" id="openF">Open in its program</button> <button class="alt" id="txtBtn">Show text read</button>${d.cad_pdf?` <button class="alt" id="cadBtn">Drawing PDF (from CAD)</button>`:""}${(d.cad_tables||[]).length?` <button class="alt" id="roomBtn">Drawing take-off</button>`:""}
+  <div id="pv"></div></div>
+ ${(d.version||{}).family?`<div class="card"><h3>Version</h3><p>${(d.version.role=="current")?'<b style="color:var(--acc)">This is the latest version</b>; older: '+esc((d.version.others||[]).join(", ")):(d.version.role=="superseded"?'<b style="color:var(--bad)">Older version</b> – superseded by '+esc(d.version.by)+' ('+esc(d.version.basis)+'). Nothing from this file is written to the workbook.':'<b style="color:var(--warn)">Could not tell</b> whether this or '+esc(d.version.by)+' is newer.')}${d.rev_label?' · '+esc(d.rev_label):""}${d.drawing_no?' · drawing '+esc(d.drawing_no):""}</p>
+  <p>${d.version.role!="current"||d.version_override?`<button class="alt" id="mkCur">${d.version_override?"Undo my choice":"Treat this file as the latest version"}</button>`:""}</p></div>`:""}
+ ${[".dwg",".dxf"].includes(d.ext)?`<div class="card"><h3>Drawing type</h3><p>Read as: <b>${(d.cad_purposes||[]).map(p=>esc(S.purposes[p])).join(", ")||"not recognised – nothing taken off"}</b>${d.cad_purpose_override?" (your choice)":" (from the file name, title block and layers)"}</p>
+  <p>Only what this type needs is taken off: landscape areas and trees, site areas and parking, rooms and windows, WWR, light fittings and LPD by room, or plumbing fixtures by room. ${(d.cad_tables||[]).filter(t=>t.title.startsWith("Sheets in")||t.title.startsWith("Room schedule")).map(t=>`<h3>${esc(t.title)}</h3><table><tr>${t.headers.map(h=>`<th>${esc(h)}</th>`).join("")}</tr>${t.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</table>`).join("")}
+  Change it: <select id="cadP"><option value="">Automatic</option>${Object.entries(S.purposes||{}).map(([k,v])=>`<option value="${k}" ${k==d.cad_purpose_override?"selected":""}>${esc(v)}</option>`).join("")}</select></p></div>`:""}
+ ${(d.items||[]).length?`<div class="card"><h3>Material lines read from this invoice (${d.items.length})</h3><table><tr><th>Material</th><th>Quantity</th><th>Unit</th><th>Line as read</th></tr>${d.items.map(i=>`<tr><td>${esc(i.desc)}</td><td>${i.qty}</td><td>${esc(i.unit)}</td><td class="q">${esc(i.quote)}</td></tr>`).join("")}</table><p class="q">Totals across all invoices are in the Versions &amp; materials tab.</p></div>`:""}
+ ${(d.review||{}).rows&&d.review.rows.length?`<div class="card"><h3>Document review – ${esc(d.review.summary)}</h3><p class="q">Read as: ${esc(d.review.kind)}. Only what this rating asks for is checked; missing items go into the request letter to the author.</p>
+  <table><tr><th>Check</th><th>Status</th><th>Value</th><th>Credit tabs</th><th>Request if missing</th></tr>${d.review.rows.map(r=>`<tr><td>${esc(r.param)}</td><td>${r.status=="Found"?'<span class="chip ok">Found</span>':'<span class="chip no">Missing</span>'}</td><td>${esc(r.value)}</td><td class="q">${esc(r.credits)}</td><td class="q">${esc(r.request)}</td></tr>`).join("")}</table></div>`:""}
+ <div class="card"><h3>Document type</h3><select id="dtype">${Object.entries(S.types).map(([k,v])=>`<option value="${k}" ${k==(dec.type||d.type)?"selected":""}>${esc(v)}</option>`).join("")}<option value="" ${!(dec.type||d.type)?"selected":""}>Not identified</option></select>
+  <span class="q">Rule confidence ${d.confidence||0}. Other candidates: ${(d.type_alt||[]).map(t=>esc(S.types[t])).join(", ")}</span></div>
+ <div class="card"><h3>Which credits does it support? (Document Tracker lines)</h3>
+  <div class="rowpick">${prop.map(rowLine).join("")||'<span class="mut">No suggestion. Pick from the full list below.</span>'}</div>
+  <details style="margin-top:6px"><summary>All tracker lines (${others.length})</summary><input type="text" id="rq" placeholder="Filter lines" style="margin:6px 0;width:260px"><div class="rowpick" id="allrows">${others.map(r=>rowLine(r.row)).join("")}</div></details>
+  <p>Tracker status to set: <select id="dts">${["(Ready if approved)",...S.statuses].map(s=>`<option ${s==dec.dt_status?"selected":""}>${esc(s)}</option>`).join("")}</select></p></div>
+ <div class="card"><h3>Values found</h3>
+  ${flds.length?`<p><button class="alt" id="tickAll">Tick all that have a target</button> <span class="q">Only ticked values with a target cell are written.</span></p>
+  <table><tr><th>Write</th><th>Field</th><th>Value</th><th>Unit</th><th>Where it was found</th><th>Workbook input</th></tr>${flds.map((f,i)=>`<tr data-i="${i}">
+  <td><input type="checkbox" class="fa" ${f.accept?"checked":""}></td><td>${esc(f.label)}<div class="q">${esc(f.source||"")}</div></td>
+  <td><input type="text" class="fv" value="${esc(f.value)}" style="width:110px"></td><td>${esc(f.unit)}</td><td class="q">…${esc(f.quote)}…</td>
+  <td><select class="ft" style="max-width:300px">${nameOpts(f.target)}</select></td></tr>`).join("")}</table>`:'<p class="mut">No figures recognised. Add any value to the workbook directly.</p>'}</div>
+ <div class="card"><h3>Decision</h3><textarea id="note" rows="2" style="width:100%" placeholder="Reviewer note (goes to the Evidence Register)">${esc(dec.note||"")}</textarea>
+  <p><button id="apBtn">Approve</button> <button class="warn" id="fxBtn">Accept – needs fix</button> <button class="bad" id="rjBtn">Reject</button> <button class="alt" id="clBtn">Clear decision</button> <button class="alt" id="nxBtn">Next not reviewed →</button></p></div>`;
+ $("viewBtn").onclick=()=>{$("pv").innerHTML=`<iframe src="/file?id=${d.id}"></iframe>`};
+ if($("cadBtn"))$("cadBtn").onclick=()=>{$("pv").innerHTML=`<iframe src="/cadpdf?id=${d.id}"></iframe>`};
+ if($("roomBtn"))$("roomBtn").onclick=()=>{$("pv").innerHTML=d.cad_tables.map(t=>`<h3>${esc(t.title)}</h3><table><tr>${t.headers.map(h=>`<th>${esc(h)}</th>`).join("")}</tr>${t.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")||`<tr><td colspan="${t.headers.length}" class="mut">nothing found</td></tr>`}</table>`).join("")};
+ if($("cadP"))$("cadP").onchange=async()=>{try{await api("/api/cad-purpose",{id:d.id,purpose:$("cadP").value});poll()}catch(e){alert(e.message)}};
+ if($("mkCur"))$("mkCur").onclick=async()=>{await api("/api/version",{id:d.id,action:d.version_override?"auto":"current"});S=await api("/api/state");renderList();renderDetail(d.id)};
+ $("openF").onclick=()=>api("/api/open-file",{id:d.id}).catch(e=>alert(e.message));
+ $("txtBtn").onclick=async()=>{const t=await api("/api/text?id="+d.id);$("pv").innerHTML=`<pre>${esc(t.text||"(no text)")}</pre>`};
+ const rq=$("rq");if(rq)rq.oninput=()=>{const v=rq.value.toLowerCase();document.querySelectorAll("#allrows label").forEach(l=>l.style.display=l.textContent.toLowerCase().includes(v)?"":"none")};
+ const ta=$("tickAll");if(ta)ta.onclick=()=>document.querySelectorAll("tr[data-i]").forEach(tr=>{if(tr.querySelector(".ft").value)tr.querySelector(".fa").checked=true});
+ const decide=async st=>{const rws=[...document.querySelectorAll(".rw:checked")].map(e=>+e.value);
+  if((st=="approved"||st=="needs_fix")&&!rws.length&&!confirm("No tracker line ticked. Approve anyway?"))return;
+  if(st=="approved"&&(d.flags||[]).some(f=>f.startsWith("Expired"))&&!confirm("This certificate has expired. Approve it anyway? Its tracker line will stay 'Received – under review' unless you pick a status."))return;
+  const fields=[...document.querySelectorAll("tr[data-i]")].map(tr=>Object.assign({},flds[+tr.dataset.i],{accept:tr.querySelector(".fa").checked,value:tr.querySelector(".fv").value,target:tr.querySelector(".ft").value}));
+  const dts=$("dts").value.startsWith("(")?"":$("dts").value;
+  await api("/api/decide",{id:d.id,status:st,type:$("dtype").value,rows:rws,dt_status:dts,fields,note:$("note").value});S=await api("/api/state");renderList();if(st!="clear")nextOne();else renderDetail(d.id)};
+ $("apBtn").onclick=()=>decide("approved");$("fxBtn").onclick=()=>decide("needs_fix");$("rjBtn").onclick=()=>decide("rejected");$("clBtn").onclick=()=>decide("clear");$("nxBtn").onclick=nextOne}
+function nextOne(){const i=S.docs.findIndex(x=>x.id==cur);const n=S.docs.slice(i+1).concat(S.docs.slice(0,i+1)).find(x=>!x.decision);if(n){cur=n.id;renderList();renderDetail(cur);document.querySelector(".item.sel")?.scrollIntoView({block:"nearest"})}else{renderDetail(cur)}}
+function renderCoverage(){if(!S.map)return;const cov=S.map.tabs.map(t=>{const L=S.map.rows.filter(r=>r.tab==t);const got=L.filter(r=>S.docs.some(d=>d.decision&&["approved","needs_fix","auto"].includes(d.decision.status)&&d.decision.rows.includes(r.row)));return{t,L,got}});
+ $("v-coverage").innerHTML=`<div class="card"><h3>${esc(S.map.title)} – evidence by credit tab</h3><table><tr><th>Credit tab</th><th>Credits</th><th>Tracker lines</th><th>With evidence (approved or auto)</th><th>Open lines</th></tr>${cov.map(c=>`<tr><td><b>${esc(c.t)}</b></td><td class="q">${(S.map.credits[c.t]||[]).map(esc).join("<br>")}</td><td>${c.L.length}</td><td>${c.got.length}</td><td>${c.L.filter(r=>!c.got.includes(r)).map(r=>"• "+esc(r.doc)).join("<br>")}</td></tr>`).join("")}</table></div>`}
+async function renderGaps(){if(!S||!S.map){$("v-gaps").innerHTML='<div class="card"><p class="mut">Open a project first.</p></div>';return}let g;try{g=(await api("/api/gaps",{})).gaps}catch(e){$("v-gaps").innerHTML='<div class="card"><p class="flag">'+esc(e.message)+'</p></div>';return}$("v-gaps").innerHTML=`<div class="card"><h3>Gaps and flags (${g.length})</h3><table><tr><th>Type</th><th>Credit tab</th><th>Item</th><th>Detail</th></tr>${g.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</table></div>`}
+function showProg(p){if(!p)return;$("pbar").style.width=(p.total?100*p.done/p.total:0)+"%";$("ptxt").textContent=p.running?`${p.done}/${p.total} ${p.current.slice(-40)}`:(p.error?"Error: "+p.error:(p.current&&p.current.startsWith("Loop finished")?p.current:(p.total?`Scanned ${p.total} files`:"")));$("loopBtn").disabled=p.running||p.loop;$("scanBtn").disabled=p.running}
+let pollN=0;
+async function poll(){const p=await api("/api/progress");showProg(p);if(view=="live")renderLive(p);
+ if(p.running||p.loop){pollN++;if(pollN%3==0){S=await api("/api/state");renderList();if(view=="senior")renderSenior();if(view=="coverage")renderCoverage();if(view=="vm")renderVM()}setTimeout(poll,1500)}else{pollN=0;await load();if(view=="live")renderLive(p)}}
+function renderLive(p){if(!p)return;const c=p.counts||{},R=p.recent||[];const cls={approved:"ok",needs_fix:"fix",rejected:"no",auto:"auto",none:""},lab={approved:"Approved",needs_fix:"Needs fix",rejected:"Rejected",auto:"Auto – pending review",none:"Needs your review"};
+ $("v-live").innerHTML=`<div class="card"><h3>${p.running||p.loop?"Reading files – "+p.done+" of "+p.total:"Last scan – "+p.done+" of "+p.total+" files"}</h3>
+ <p><span class="chip auto">${c.auto||0} matched automatically</span><span class="chip">${c.open||0} need your review</span><span class="chip fl">${c.flagged||0} flagged</span></p>
+ <p class="mut">Results appear as each file finishes. You can open a file, sign it off in Senior review, or press <b>Export now</b> for an INTERIM workbook, narratives and pending list built from the files read so far – without waiting for the whole folder.</p>
+ ${p.index?`<p class="q">Folder index: ${p.index.files} files, ${p.index.families} group(s) of versions by name – newest of each group is read first, older copies are marked as they arrive.</p>`:""}
+ ${p.running||p.loop?`<p class="q">Now reading: ${esc(p.current)}</p>`:""}</div>
+ <div class="card"><table><tr><th>Time</th><th>File</th><th>Type</th><th>Status</th><th>Credit tabs</th><th>Values written</th><th>Flags</th></tr>
+ ${R.map(e=>`<tr><td class="q">${esc(e.at)}</td><td><a href="#" data-go="${e.id}">${esc(e.rel)}</a></td><td>${esc(e.type)}</td><td><span class="chip ${cls[e.status]||""}">${lab[e.status]||esc(e.status)}</span>${e.role=="superseded"?'<br><span class="chip no">Older version</span>':e.role=="current"?'<br><span class="chip ok">Latest version</span>':e.role=="unclear"?'<br><span class="chip fix">Version unclear</span>':""}${e.items?'<br><span class="chip">'+e.items+' material line(s)</span>':""}</td>
+ <td>${e.tabs.map(esc).join(", ")}</td><td>${e.values.map(esc).join("<br>")||'<span class="mut">'+e.found+' found, none written</span>'}</td><td class="flag">${e.flags.map(esc).join("<br>")}</td></tr>`).join("")}</table></div>`;
+ document.querySelectorAll("#v-live [data-go]").forEach(a=>a.onclick=async ev=>{ev.preventDefault();S=await api("/api/state");cur=a.dataset.go;document.querySelector('.tabs button[data-v="review"]').click();renderList();renderDetail(cur)})}
+$("openBtn").onclick=async()=>{try{await api("/api/open-project",{folder:$("folder").value,workbook:$("wbk").value});cur=null;await load()}catch(e){alert(e.message)}};
+$("scanBtn").onclick=async()=>{if(!S.map)return alert("Open a project first.");try{await api("/api/scan",{llm:$("llm").value,model:$("model").value,cad:$("cadOn").checked});poll()}catch(e){alert(e.message)}};
+function outMsg(r){return `${r.interim?"INTERIM outputs (files read so far) saved in:":"Outputs saved in:"}\n${r.folder}\n\n• Reviewed workbook (recalculated: ${r.recalc})\n• Narratives (${r.draft?"DRAFT – pending senior review":"reviewed"}), ${r.credits} credits\n• Evidence Register\n• Pending documents list and request letter: ${r.pending_docs} documents, ${r.pending_data} data items\n\n${r.pack&&r.pack.zip?`• Submission pack: ${r.pack.files} signed-off file(s) in ${r.pack.tabs} credit folder(s), zipped${r.pack.waiting?` (${r.pack.waiting} automatic match(es) left out until you sign them off)`:""}\n`:"• Submission pack: built once you have signed off files\n"}\n${r.written} value(s) and ${r.grid_rows||0} product row(s) written, ${r.tracker} tracker line(s) updated, ${r.skipped.length} skipped (see Write Log). ${r.auto_pending} file(s) await your sign-off in Senior review.`}
+$("exportBtn").onclick=async()=>{if(!S.map)return;const pr=await api("/api/progress");if(pr.running&&!confirm(`The folder is still being read (${pr.done} of ${pr.total} files). Build an INTERIM workbook, narratives and pending list from the files done so far? The scan keeps going.`))return;
+ try{const r=await api("/api/export",{});alert(outMsg(r));api("/api/open-folder",{path:r.workbook});load()}catch(e){alert(e.message)}};
+$("loopBtn").onclick=async()=>{if(!S.map)return alert("Open a project first.");try{await api("/api/run-loop",{llm:$("llm").value,model:$("model").value,cad:$("cadOn").checked});document.querySelector('.tabs button[data-v="live"]').click();poll()}catch(e){alert(e.message)}};
+$("watch").onchange=async()=>{await api("/api/watch",{on:$("watch").checked,minutes:+$("wmin").value||10})};
+async function renderVM(){if(!S||!S.map){$("v-vm").innerHTML='<div class="card"><p class="mut">Open a project first.</p></div>';return}
+ const r=await api("/api/materials",{});const fams=Object.entries(r.families||{});
+ const role={current:'<span class="chip ok">Latest</span>',superseded:'<span class="chip no">Older</span>',unclear:'<span class="chip fix">Unclear</span>'};
+ $("v-vm").innerHTML=`<div class="card"><h3>Versions – ${fams.length} group(s) of the same document</h3><p class="mut">Grouped by file name (revision, date and words like old / final removed), folder (Old, Superseded, Archive against Latest, GFC), drawing number and certificate number. Only the latest file in each group is used. Click a file to change the choice.</p>
+ <table><tr><th>Group</th><th>Files (latest first)</th></tr>${fams.map(([f,ms])=>`<tr><td>${esc(f.replace(/^(name|drg|cert):/,(m,a)=>({name:"Name: ",drg:"Drawing no. ",cert:"Certificate no. "})[a]))}</td><td>${ms.sort((a,b)=>(a.role=="current"?-1:1)).map(m=>`${role[m.role]||""} <a href="#" data-go="${m.id}">${esc(m.rel)}</a> <span class="q">${esc(m.rev||"")} ${m.basis?"– "+esc(m.basis):""}</span>`).join("<br>")}</td></tr>`).join("")||'<tr><td colspan="2" class="mut">No versions found.</td></tr>'}</table></div>
+ <div class="card"><h3>Material totals from invoices – ${r.totals.length} material(s)</h3><p class="mut">Each invoice line with a quantity is grouped by material and unit and added up. The same invoice number from the same supplier is counted once. Older and rejected files are left out.</p>
+ <table><tr><th>Material</th><th>Total</th><th>Unit</th><th>Files</th><th>Invoices</th><th>Status</th></tr>${r.totals.map(t=>`<tr><td>${esc(t.material)}</td><td><b>${t.total.toLocaleString("en-IN")}</b></td><td>${esc(t.unit)}</td><td>${t.n_files}</td><td class="q">${esc(t.invoices)}</td><td class="q">${esc(t.status)}</td></tr>`).join("")||'<tr><td colspan="6" class="mut">No invoice lines read yet.</td></tr>'}</table>
+ <details style="margin-top:8px"><summary>Every line read (${r.lines.length})</summary><table><tr><th>File</th><th>Line as read</th><th>Grouped as</th><th>Qty</th><th>Unit</th><th>Counted</th></tr>${r.lines.map(l=>`<tr><td>${esc(l.file)}</td><td class="q">${esc(l.quote)}</td><td>${esc(l.group||"")}</td><td>${l.qty}</td><td>${esc(l.unit)}</td><td>${l.counted?"Yes":'<span class="flag">No – '+esc(l.note)+'</span>'}</td></tr>`).join("")}</table></details></div>`;
+ document.querySelectorAll("#v-vm [data-go]").forEach(a=>a.onclick=async ev=>{ev.preventDefault();cur=a.dataset.go;document.querySelector('.tabs button[data-v="review"]').click();renderList();renderDetail(cur)})}
+function renderSenior(){if(!S.map)return;const rows=Object.fromEntries(S.map.rows.map(r=>[r.row,r]));const auto=S.docs.filter(d=>d.decision&&d.decision.status=="auto");
+ const by={};auto.forEach(d=>{const tabs=[...new Set(d.decision.rows.map(r=>(rows[r]||{}).tab).filter(Boolean))];(tabs.length?tabs:["(no credit)"]).forEach(t=>(by[t]=by[t]||[]).push(d))});
+ const last=S.progress&&S.progress.last;
+ $("v-senior").innerHTML=`<div class="card"><h3>Senior review – ${auto.length} file(s) matched automatically and waiting for sign-off</h3>
+ <p class="mut">Each file below was matched by the full loop. Until you sign it off, its tracker line stays "Received – under review" and the narrative is marked DRAFT. Click a file name to check or change it.</p>
+ <p><button id="soAll" ${auto.length?"":"disabled"}>Sign off all ${auto.length}</button> <button class="alt" id="soSel">Sign off ticked</button> <button class="warn" id="reBuild">Rebuild outputs</button></p>
+ ${last?`<p class="q">Last outputs: ${esc(last.at)} · ${esc(last.folder)} · narratives ${last.draft?"DRAFT":"reviewed"} · ${last.pending_docs} pending documents · recalculated with ${esc(last.recalc)} <button class="alt" id="openOut">Open outputs folder</button></p>`:""}</div>
+ ${Object.entries(by).map(([t,ds])=>`<div class="card"><h3>${esc(t)} <span class="q">${esc((S.map.credits[t]||[]).join(" · "))}</span></h3><table><tr><th><input type="checkbox" class="tabAll"></th><th>File</th><th>Type</th><th>Tracker lines</th><th>Values written</th><th>Flags</th></tr>
+ ${ds.map(d=>`<tr><td><input type="checkbox" class="so" value="${d.id}"></td><td><a href="#" data-go="${d.id}">${esc(d.rel)}</a></td><td>${esc(S.types[d.decision.type||d.type]||"")}</td>
+ <td class="q">${d.decision.rows.map(r=>esc((rows[r]||{}).doc||"")).join("<br>")}</td><td>${d.decision.fields.filter(f=>f.accept).map(f=>esc(f.label+": "+f.value+" "+(f.unit||""))).join("<br>")||'<span class="mut">none</span>'}</td>
+ <td class="flag">${(d.flags||[]).map(esc).join("<br>")}</td></tr>`).join("")}</table></div>`).join("")}`;
+ const so=async ids=>{if(!ids.length)return;await api("/api/signoff",{ids});await load();renderSenior()};
+ $("soAll").onclick=()=>confirm("Sign off all "+auto.length+" automatic matches?")&&so(auto.map(d=>d.id));
+ $("soSel").onclick=()=>so([...document.querySelectorAll(".so:checked")].map(e=>e.value));
+ $("reBuild").onclick=()=>$("exportBtn").onclick();
+ if($("openOut"))$("openOut").onclick=()=>api("/api/open-folder",{path:last.workbook});
+ document.querySelectorAll(".tabAll").forEach(c=>c.onchange=()=>c.closest("table").querySelectorAll(".so").forEach(x=>x.checked=c.checked));
+ document.querySelectorAll("[data-go]").forEach(a=>a.onclick=e=>{e.preventDefault();cur=a.dataset.go;document.querySelector('.tabs button[data-v="review"]').click();renderList();renderDetail(cur)})}
+["q","fStat","fTab"].forEach(i=>$(i).oninput=renderList);
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x==b));view=b.dataset.v;
+ ["review","live","senior","vm","coverage","gaps","help"].forEach(v=>$("v-"+v).classList.toggle("hide",v!=view));if(view=="vm")renderVM();if(view=="live")api("/api/progress").then(renderLive);if(view=="senior")renderSenior();if(view=="coverage")renderCoverage();if(view=="gaps")renderGaps()});
+if(location.protocol==="file:"){$("detail").innerHTML='<div class="card" style="border-color:var(--bad)"><h3 style="color:var(--bad)">This page was opened directly, so it cannot work</h3><p>Close this tab. In the IGBC_Evidence_Desk folder, double-click <b>Start_Evidence_Desk.bat</b>. A black window opens and the tool opens in your browser at <b>http://127.0.0.1:8765</b>. Keep the black window open while you work.</p><p>If the browser does not open by itself, type http://127.0.0.1:8765 in the address bar.</p></div>'}
+else load().then(()=>{if(S.progress&&S.progress.running)poll()}).catch(e=>{$("detail").innerHTML='<div class="card"><h3>Cannot reach the Evidence Desk program</h3><p>Start it with Start_Evidence_Desk.bat and keep its black window open. ('+esc(e.message)+')</p></div>'});
+</script></body></html>

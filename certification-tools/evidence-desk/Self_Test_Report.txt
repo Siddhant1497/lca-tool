@@ -1,0 +1,39 @@
+IGBC Evidence Desk self-test – 2026-12-02 03:40 – ALL PASSED
+
+INFO  Python  –  3.13.18 on Linux-6.18.44-fc-v1098-x86_64-with-glibc2.39
+INFO  Tesseract OCR  –  not found (scanned PDFs and photos will not be read)
+INFO  ODA File Converter  –  not found (DWG files will not be read; DXF still works)
+INFO  Ollama  –  not running (fine: rules-only mode)
+PASS  Full loop ran
+PASS  Every file read  –  35 of 35
+PASS  Material totals: OPC cement 350 bags (duplicate scan counted once)  –  {'aac blocks 600x200x150': 55.0, 'high sri cool roof tiles, white, 300x300': 1450.0, 'opc cement 53 grade': 350.0, 'vitrified tiles 600x600': 800.0}
+PASS  Material totals: AAC blocks 55 m3
+PASS  Older landscape layout (Old folder, R1) set aside
+PASS  Reissued drawing LS-02 Rev 1 set aside
+PASS  Expired GreenPro replaced by the renewed one
+PASS  Credit folder read: 'SSP Cr 05' narrative placed under SSP CR5  –  ['SSP CR5']
+PASS  Your own calculation sheet read: site area 12,500 found
+PASS  Document review ran on the architectural drawing  –  6 of 24 checks found, 18 missing
+PASS  Lighting layout: OFFICE 1 LPD 4.8 W/m2  –  [['OFFICE 1', 30.0, 4, 'LED_PANEL_36W × 4', 144.0, 4.8, ''], ['MEETING', 20.0, 2, 'L3 × 2', 36.0, 1.8, '']]
+PASS  Elevation: WWR 13.3%
+PASS  Floor plan: OFFICE 1 has 5.4 m2 of windows
+PASS  Multi-sheet drawing split into 3 sheets, typical floor × 6
+PASS  Photo taken away from site flagged
+PASS  Document for another project flagged
+PASS  Site area disagreement flagged
+PASS  Product bought after certificate expired flagged
+PASS  Outputs built (workbook, narratives, register, pending list)
+PASS  Product rows written to workbook grids  –  9
+INFO  Workbook recalculation  –  LibreOffice
+PASS  Reviewed workbook recalculated by Excel or LibreOffice  –  open it in Excel and save once if this fails
+PASS  No formula errors in the reviewed workbook  –  0 error cells
+PASS  After sign-off: narratives issued as REVIEWED
+PASS  Rating workbook works: EDGE  –  425 tracker lines, 64 credits in the narrative
+PASS  Rating workbook works: IGBC Green Factory Building V2.0  –  57 tracker lines, 48 credits in the narrative
+PASS  Rating workbook works: IGBC Green Homes V3.0  –  161 tracker lines, 39 credits in the narrative
+PASS  Rating workbook works: IGBC Green Logistics Parks and Warehouses V1.0  –  59 tracker lines, 49 credits in the narrative
+PASS  Rating workbook works: IGBC Green New Buildings V4.0  –  108 tracker lines, 46 credits in the narrative
+PASS  Rating workbook works: IGBC Green Service Buildings (Pilot)  –  43 tracker lines, 36 credits in the narrative
+PASS  Rating workbook works: LEED v4.1 BD+C: New Construction  –  90 tracker lines, 57 credits in the narrative
+PASS  Rating workbook works: LEED v4.1 O+M: Existing Buildings  –  29 tracker lines, 23 credits in the narrative
+PASS  Submission pack built and zipped

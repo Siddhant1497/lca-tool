@@ -1,0 +1,15 @@
+SPECS = [
+    ("Architect", "Buildings", "Project Inputs", "Building / tower name", None),
+    ("Architect", "Site surfaces", "Project Inputs", "Description (for example 'Central lawn')", None),
+    ("Architect", "Spaces", "Space Register", "Building / tower", None),
+    ("Architect", "Roof finishes", "SSP CR6-7", "Roof finish", None),
+    ("Developer - owner", "Occupancy", "Project Inputs", "Occupant group", None),
+    ("Plumbing - PHE consultant", "Fixtures", "WC MR2 & CR4", "Make and model", None),
+    ("MEP - HVAC consultant", "Refrigerants", "EE MR1 & CR1", "Equipment / refrigerant", None),
+    ("Contractor - procurement", "Green products", "Material Register", "Product (make and model)", None),
+    ("Contractor - procurement", "Material costs", "Material Register", "Material / BOQ group", None),
+    ("Contractor - procurement", "Paints adhesives sealants", "IEQ CR5", "Product (make and model)", None),
+    ("Contractor - procurement", "Construction waste", "BMR CR3-4", "Waste stream", None),
+    ("Energy and daylight modeller", "Daylight results", "Simulation Import", "Building (as on the building list)", None),
+    ("Energy and daylight modeller", "Energy cost results", "Simulation Import", "Building", None),
+]

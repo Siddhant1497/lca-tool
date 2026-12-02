@@ -1,0 +1,275 @@
+<title>IGBC Narrative Builder</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: sticky project bar on top; credit index on the left, narrative sheets on the right; one column on phones. */
+:root {
+  --bg: #f3f5f1; --paper: #ffffff; --fg: #1d2620; --muted: #5b6a60; --line: #d5ddd4;
+  --accent: #2f6b3f; --accent-ink: #ffffff;
+  --wb: #dcefe1; --wb-ink: #1f4d2b;           /* figure filled from the workbook */
+  --fill: #fff2cc; --fill-ink: #6b4e00;       /* yellow = typed by the team, as in the workbook */
+  --miss: #fde2e1; --miss-ink: #8a1f1b;
+  --ui: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --doc: "Times New Roman", Times, "Liberation Serif", serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #141a16; --paper: #1b231e; --fg: #e3ebe4; --muted: #9aab9f; --line: #2f3b33;
+  --accent: #6fbf83; --accent-ink: #0f1a12;
+  --wb: #21402a; --wb-ink: #bfe8c9; --fill: #4a3d12; --fill-ink: #ffe39a; --miss: #4a1f1d; --miss-ink: #ffc2bd; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #141a16; --paper: #1b231e; --fg: #e3ebe4; --muted: #9aab9f; --line: #2f3b33;
+  --accent: #6fbf83; --accent-ink: #0f1a12;
+  --wb: #21402a; --wb-ink: #bfe8c9; --fill: #4a3d12; --fill-ink: #ffe39a; --miss: #4a1f1d; --miss-ink: #ffc2bd; color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--fg); font-family: var(--ui); font-size: 15px; line-height: 1.5 }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--paper) }
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--paper); border-bottom: 1px solid var(--line);
+  padding-block: 12px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+.bar-in { max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center }
+.brand { font-weight: 600; font-size: 17px; letter-spacing: .01em; margin-right: auto }
+.brand small { display: block; font-weight: 400; font-size: 12.5px; color: var(--muted) }
+.btn { font: 500 14px var(--ui); border: 1px solid var(--line); background: var(--paper); color: var(--fg); padding: 8px 14px; border-radius: 6px; cursor: pointer }
+.btn:hover { border-color: var(--accent) }
+.btn:focus-visible, .fill:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent) }
+select { font: 14px var(--ui); padding: 7px 8px; border-radius: 6px; border: 1px solid var(--line); background: var(--paper); color: var(--fg) }
+.wrap { max-width: 1240px; margin: 0 auto; padding-block: 20px 60px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 24px }
+@media (max-width: 860px) { .wrap { grid-template-columns: minmax(0, 1fr) } .side { position: static !important; max-height: none !important } .bar { position: static } }
+.side { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 84px); align-self: start; max-height: calc(100vh - 110px); overflow: auto }
+.summary { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 14px; display: grid; gap: 8px; margin-bottom: 14px }
+.kv { display: flex; justify-content: space-between; gap: 10px; font-size: 13.5px }
+.kv b { font-variant-numeric: tabular-nums; text-align: right }
+.src { font-size: 12.5px; color: var(--muted) }
+.sample-tag { display: inline-block; font: 600 11px var(--ui); letter-spacing: .06em; text-transform: uppercase; background: var(--fill); color: var(--fill-ink); padding: 2px 7px; border-radius: 4px }
+.idx h3 { font-size: 11.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); margin: 14px 0 4px }
+.idx a { display: flex; gap: 8px; align-items: baseline; padding: 3px 6px; border-radius: 5px; color: var(--fg); text-decoration: none; font-size: 13.5px }
+.idx a:hover { background: var(--wb) }
+.idx code, .card code { font-family: var(--mono); font-size: 12px; color: var(--accent); white-space: nowrap }
+.dot { width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--line); transform: translateY(-1px) }
+.dot.ok { background: var(--accent) } .dot.todo { background: #d9a400 }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 13px; color: var(--muted); margin: 0 0 14px }
+.legend span.k { padding: 1px 6px; border-radius: 3px }
+.note { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; font-size: 14px; margin-bottom: 16px }
+.note.warn { border-color: var(--miss-ink); background: var(--miss); color: var(--miss-ink) }
+.sec-title { font-size: 13px; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); margin: 26px 0 10px }
+.card { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px; margin-bottom: 14px; scroll-margin-top: 96px }
+.card-head { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; margin-bottom: 8px }
+.card-head h2 { font-size: 17px; margin: 0; text-wrap: balance }
+.pts { font-size: 13px; color: var(--muted) }
+.chips { margin-left: auto; display: flex; gap: 6px; align-items: center }
+.chip { font-size: 12px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap }
+.chip.todo { border-color: #d9a400; color: var(--fill-ink); background: var(--fill) }
+.chip.done { border-color: var(--accent); color: var(--wb-ink); background: var(--wb) }
+.doc { font-family: var(--doc); font-size: 16.5px; line-height: 1.55; max-width: 72ch }
+.doc h4 { font: 600 12px var(--ui); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 12px 0 2px }
+.doc p { margin: 0 }
+.doc ul { margin: 0; padding-left: 1.2em }
+.doc li { margin: 0 }
+.v { background: var(--wb); color: var(--wb-ink); padding: 0 3px; border-radius: 3px; cursor: help }
+.v.miss { background: var(--miss); color: var(--miss-ink) }
+.fill { background: var(--fill); color: var(--fill-ink); padding: 0 3px; border-radius: 3px; border-bottom: 1px dashed var(--fill-ink); outline: none }
+.fill.done { border-bottom-style: solid; font-style: normal }
+.fill:empty::before { content: attr(data-ph); opacity: .75 }
+details.pre { margin-top: 10px; font-size: 13.5px; color: var(--muted) }
+details.pre summary { cursor: pointer }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px }
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(18px + env(safe-area-inset-bottom, 0px)); background: var(--fg); color: var(--bg); padding: 8px 14px; border-radius: 6px; font-size: 14px }
+.drop { border: 2px dashed var(--line); border-radius: 8px; padding: 14px; text-align: center; font-size: 14px; color: var(--muted); margin-bottom: 14px }
+.drop.on { border-color: var(--accent); color: var(--fg) }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important } }
+</style>
+
+<header class="bar"><div class="bar-in">
+  <div class="brand">IGBC Narrative Builder<small id="subtitle">Fills every credit narrative from your calculation workbook</small></div>
+  <label for="rating" class="src">Rating</label>
+  <select id="rating"><option value="nb">Green New Buildings V4.0</option><option value="nb3">Green New Buildings V3.0</option><option value="homes">Green Homes V3.0</option><option value="fac">Green Factory Building V2.0</option><option value="wh">Green Logistics Parks &amp; Warehouses V1.0</option><option value="svc">Green Service Buildings (Pilot)</option></select>
+  <label class="btn primary" for="file">Open filled workbook (.xlsx)</label>
+  <input id="file" type="file" accept=".xlsx,.xlsm" hidden>
+  <button class="btn" id="copyAll" type="button">Copy all for Word</button>
+</div></header>
+
+<main class="wrap">
+  <aside class="side">
+    <div class="summary" id="summary"></div>
+    <div class="drop" id="drop">Drop the filled workbook here</div>
+    <label class="src" style="display:flex;gap:6px;align-items:center;margin-bottom:6px"><input type="checkbox" id="showAll"> Show credits targeted "No"</label>
+    <nav class="idx" id="idx" aria-label="Credits"></nav>
+  </aside>
+  <section style="min-width:0">
+    <div id="notes"></div>
+    <div class="legend">
+      <span><span class="k v">green</span> figure read from the workbook (hover for its cell)</span>
+      <span><span class="k fill">yellow</span> project fact to type here, then confirm</span>
+      <span><span class="k v miss">red</span> figure not yet filled in the workbook</span>
+    </div>
+    <div id="out"></div>
+  </section>
+</main>
+<div class="toast" id="toast" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+const DATA = /*DATA*/null;
+const TOK = /\{\{([A-Za-z0-9_]+)\|([^}]*)\}\}|\[\[(.+?)\]\]/g;
+let state = { rating: "nb", src: null, edits: {} };
+
+function fmt(v, f) {
+  if (v === null || v === undefined || v === "") return "";
+  if (f === "@" || typeof v === "string") return String(v);
+  if (typeof v === "boolean") return v ? "TRUE" : "FALSE";
+  let x = Number(v); if (!isFinite(x)) return String(v);
+  let pct = f.endsWith("%"); if (pct) { x *= 100; f = f.slice(0, -1); }
+  const dec = f.includes(".") ? f.split(".")[1].length : 0;
+  const s = x.toLocaleString("en-IN", { minimumFractionDigits: dec, maximumFractionDigits: dec, useGrouping: f.includes(",") });
+  return s + (pct ? "%" : "");
+}
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+function storeKey() { return "igbc-ng:" + state.rating + ":" + (state.src ? state.src.project : ""); }
+function loadEdits() { try { state.edits = JSON.parse(localStorage.getItem(storeKey()) || "{}"); } catch (e) { state.edits = {}; } }
+function saveEdits() { try { localStorage.setItem(storeKey(), JSON.stringify(state.edits)); } catch (e) {} }
+
+// ---------- workbook reading ----------
+function parseRef(ref) {
+  const m = /^'?(.*?)'?!\$?([A-Z]+)\$?(\d+)(?::\$?([A-Z]+)\$?(\d+))?$/.exec(ref || "");
+  return m ? { sheet: m[1], c1: m[2], r1: +m[3], c2: m[4], r2: m[5] ? +m[5] : null } : null;
+}
+function readWorkbook(buf) {
+  const wb = XLSX.read(buf, { type: "array", cellFormula: false, cellNF: false });
+  const names = {}; (wb.Workbook && wb.Workbook.Names || []).forEach(n => { if (n.Sheet === undefined) names[n.Name] = n.Ref; });
+  const get = n => { const p = parseRef(names[n]); if (!p || p.c2) return undefined; const ws = wb.Sheets[p.sheet]; const c = ws && ws[p.c1 + p.r1]; return c ? c.v : undefined; };
+  const col = n => { const p = parseRef(names[n]); if (!p) return []; const ws = wb.Sheets[p.sheet]; const out = []; for (let r = p.r1; r <= (p.r2 || p.r1); r++) { const c = ws[p.c1 + r]; out.push(c ? c.v : undefined); } return out; };
+  const rating = names.SV_Type ? "svc" : names.WH_Category ? "wh" : names.Fac_Type ? "fac" : names.SA1_Meet ? "nb3" : names.Num_DU ? "homes" : names.BLD_NAME ? "nb" : null;
+  if (!rating || !DATA[rating]) throw new Error("This file has no IGBC workbook names. Open a filled calculation workbook from this set (New Buildings V4.0 / V3.0, Homes V3.0, Factory V2.0, Logistics Parks & Warehouses V1.0, Service Buildings).");
+  const values = {}; let blank = 0, total = 0;
+  for (const tok of DATA[rating].tokens) { const v = get(tok[0]); total++; if (v === undefined) blank++; values[tok[0] + "|" + tok[1]] = fmt(v, tok[1]); }
+  const labels = {}; const ni = wb.Sheets["Name Index"];
+  if (ni) { for (let r = 4; r < 3000; r++) { const b = ni["B" + r]; if (!b) { if (r > 10) break; else continue; } labels[b.v] = (ni["C" + r] ? ni["C" + r].v : "") + " (" + (ni["D" + r] ? ni["D" + r].v : "") + ")"; } }
+  const ids = col("SC_ID"), tg = col("SC_TARGET"); const targets = {}; ids.forEach((id, i) => { if (id) targets[id] = tg[i] || "Yes"; });
+  const uncached = get("Total_Points") === undefined;
+  return { rating, values, labels, targets, project: String(get("Proj_Name") || "the project"), sample: false, uncached, blank, total,
+    totals: { pts: get("Total_Points"), level: get("Cert_Level"), mand: get("Mandatory_All"), stage: get("Proj_Stage") } };
+}
+
+// ---------- rendering ----------
+function credits() {
+  const D = DATA[state.rating], S = state.src, all = document.getElementById("showAll").checked;
+  return D.sections.map(sec => ({ title: sec.title, credits: sec.credits.filter(c => all || c.id === "Project" || (c.sc || [c.id]).some(i => (S.targets[i] || "Yes") !== "No")) }));
+}
+function seg(text, cid, part) {
+  let html = "", last = 0, k = 0; TOK.lastIndex = 0; let m;
+  while ((m = TOK.exec(text))) {
+    html += esc(text.slice(last, m.index)); last = TOK.lastIndex;
+    if (m[1]) {
+      const v = state.src.values[m[1] + "|" + m[2]]; const lab = state.src.labels[m[1]] || m[1];
+      html += v ? `<span class="v" title="${esc(lab)}">${esc(v)}</span>` : `<span class="v miss" title="Not yet filled: ${esc(lab)}">[${esc(lab.split(" (")[0])}]</span>`;
+    } else {
+      const key = cid + ":" + part + ":" + (k++); const val = state.edits[key] || "";
+      html += `<span class="fill${val ? " done" : ""}" contenteditable="true" spellcheck="true" role="textbox" aria-label="${esc(m[3])}" data-k="${esc(key)}" data-ph="${esc(m[3])}">${esc(val)}</span>`;
+    }
+  }
+  return html + esc(text.slice(last));
+}
+function counts(c) {
+  let fills = 0, done = 0, miss = 0;
+  const parts = [["intent", [c.intent]], ["approach", c.approach], ["evidence", c.evidence], ["result", [c.result]]];
+  for (const [p, arr] of parts) arr.forEach((t, i) => { let m, k = 0; TOK.lastIndex = 0; while ((m = TOK.exec(t))) { if (m[3]) { fills++; if (state.edits[c.id + ":" + p + i + ":" + (k)]) done++; k++; } else if (!state.src.values[m[1] + "|" + m[2]]) miss++; } });
+  return { fills, done, miss };
+}
+function render() {
+  const S = state.src, D = DATA[state.rating];
+  document.getElementById("rating").value = state.rating;
+  document.getElementById("subtitle").textContent = D.title + " · " + S.project;
+  const t = S.totals || {};
+  document.getElementById("summary").innerHTML =
+    (S.sample ? `<div><span class="sample-tag">Worked example – sample data</span></div>` : "") +
+    `<div class="kv"><span>Project</span><b>${esc(S.project)}</b></div>` +
+    `<div class="kv"><span>Stage</span><b>${esc(t.stage || "–")}</b></div>` +
+    `<div class="kv"><span>Claimed points</span><b>${esc(t.pts ?? "–")}</b></div>` +
+    `<div class="kv"><span>Level</span><b>${esc(t.level || "–")}</b></div>` +
+    `<div class="kv"><span>Mandatory</span><b>${esc(t.mand || "–")}</b></div>` +
+    `<div class="src">${S.sample ? "Open your filled workbook to replace the example." : "Read from " + esc(S.file || "workbook") + "."}</div>`;
+  const notes = [];
+  if (S.uncached) notes.push(`<div class="note warn">This workbook has no calculated values stored. Open it in Excel, let it calculate, save, then open it here again.</div>`);
+  else if (S.blank) notes.push(`<div class="note">${S.total - S.blank} of ${S.total} workbook figures are filled. Red items are still blank in the workbook.</div>`);
+  notes.push(`<div class="note">Every figure, name and document reference must be checked by the project lead before submission. Typed text stays in this browser only.</div>`);
+  document.getElementById("notes").innerHTML = notes.join("");
+  const groups = credits(); let idx = "", out = "";
+  for (const g of groups) {
+    if (!g.credits.length) continue;
+    idx += `<h3>${esc(g.title)}</h3>`; out += `<h2 class="sec-title">${esc(g.title)}</h2>`;
+    for (const c of g.credits) {
+      const n = counts(c), anchor = "c-" + c.id.replace(/[^A-Za-z0-9]/g, "");
+      const st = n.fills === n.done && !n.miss ? "ok" : "todo";
+      idx += `<a href="#${anchor}"><span class="dot ${st}"></span><code>${esc(c.id)}</code><span>${esc(c.name)}</span></a>`;
+      const tg = (c.sc || [c.id]).map(i => S.targets[i]).filter(Boolean)[0];
+      out += `<article class="card" id="${anchor}" data-id="${esc(c.id)}"><div class="card-head"><code>${esc(c.id)}</code><h2>${esc(c.name)}</h2><span class="pts">${esc(c.pts || "")}</span>
+        <span class="chips">${tg ? `<span class="chip">Target: ${esc(tg)}</span>` : ""}<span class="chip ${n.fills === n.done ? "done" : "todo"}" data-cnt>${n.done}/${n.fills} facts typed</span></span></div>
+        <div class="doc"><h4>Intent</h4><p>${seg(c.intent, c.id, "intent0")}</p>
+        <h4>Approach</h4><ul>${c.approach.map((a, i) => `<li>${seg(a, c.id, "approach" + i)}</li>`).join("")}</ul>
+        <h4>Supporting documents</h4><ul>${c.evidence.map((a, i) => `<li>${seg(a, c.id, "evidence" + i)}</li>`).join("")}</ul>
+        <h4>Result</h4><p>${seg(c.result, c.id, "result0")}</p></div>
+        ${c.preempt && c.preempt.length ? `<details class="pre"><summary>Reviewer points to cover (team note, not copied)</summary><ul>${c.preempt.map(p => `<li>${esc(p)}</li>`).join("")}</ul></details>` : ""}
+        <div class="actions"><button class="btn" type="button" data-copy="${esc(c.id)}">Copy for Word</button></div></article>`;
+    }
+  }
+  document.getElementById("idx").innerHTML = idx; document.getElementById("out").innerHTML = out;
+}
+
+// ---------- copy ----------
+function cardText(card) {
+  const id = card.dataset.id, name = card.querySelector("h2").textContent, pts = card.querySelector(".pts").textContent;
+  const doc = card.querySelector(".doc").cloneNode(true);
+  doc.querySelectorAll(".fill").forEach(f => { f.replaceWith(document.createTextNode(f.textContent.trim() || "[[" + f.dataset.ph + "]]")); });
+  doc.querySelectorAll(".v").forEach(v => v.replaceWith(document.createTextNode(v.textContent)));
+  let text = id + " " + name + (pts ? " (" + pts + ")" : "") + "\n";
+  let html = `<h3 style="font-family:'Times New Roman';font-size:14pt">${esc(id + " " + name + (pts ? " (" + pts + ")" : ""))}</h3>`;
+  for (const el of doc.children) {
+    if (el.tagName === "H4") { text += el.textContent + "\n"; html += `<p style="font-family:'Times New Roman';font-size:12pt;font-weight:bold;margin:6pt 0 0">${esc(el.textContent)}</p>`; }
+    else if (el.tagName === "P") { text += el.textContent + "\n"; html += `<p style="font-family:'Times New Roman';font-size:12pt;margin:0">${esc(el.textContent)}</p>`; }
+    else if (el.tagName === "UL") { const items = [...el.children].map(li => li.textContent); text += items.map(i => "• " + i).join("\n") + "\n"; html += `<ul style="font-family:'Times New Roman';font-size:12pt;margin:0">${items.map(i => `<li>${esc(i)}</li>`).join("")}</ul>`; }
+  }
+  return { text, html };
+}
+async function copy(parts) {
+  const text = parts.map(p => p.text).join("\n"), html = parts.map(p => p.html).join("");
+  try {
+    if (window.ClipboardItem) await navigator.clipboard.write([new ClipboardItem({ "text/html": new Blob([html], { type: "text/html" }), "text/plain": new Blob([text], { type: "text/plain" }) })]);
+    else await navigator.clipboard.writeText(text);
+    toast("Copied. Paste into Word; headings and bullets carry over.");
+  } catch (e) {
+    try { await navigator.clipboard.writeText(text); toast("Copied as plain text."); }
+    catch (e2) { toast("Copy was blocked here. Select the text on the card and copy it."); }
+  }
+}
+function toast(msg) { const t = document.getElementById("toast"); t.textContent = msg; t.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(() => t.hidden = true, 2600); }
+
+// ---------- events ----------
+document.getElementById("out").addEventListener("click", e => { const b = e.target.closest("[data-copy]"); if (b) copy([cardText(b.closest(".card"))]); });
+document.getElementById("copyAll").addEventListener("click", () => copy([...document.querySelectorAll(".card")].map(cardText)));
+document.getElementById("out").addEventListener("input", e => {
+  const f = e.target.closest(".fill"); if (!f) return;
+  state.edits[f.dataset.k] = f.textContent.trim(); f.classList.toggle("done", !!state.edits[f.dataset.k]); saveEdits();
+  const card = f.closest(".card"); const fills = card.querySelectorAll(".fill"); const done = [...fills].filter(x => x.textContent.trim()).length;
+  const chip = card.querySelector("[data-cnt]"); chip.textContent = done + "/" + fills.length + " facts typed"; chip.className = "chip " + (done === fills.length ? "done" : "todo");
+});
+document.getElementById("out").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.closest(".fill")) e.preventDefault(); });
+document.getElementById("showAll").addEventListener("change", render);
+document.getElementById("rating").addEventListener("change", e => { if (state.src && !state.src.sample) { e.target.value = state.rating; toast("The rating follows the opened workbook."); return; } useSample(e.target.value); });
+function openFile(file) {
+  if (!file) return;
+  const rd = new FileReader();
+  rd.onload = () => { try { const src = readWorkbook(new Uint8Array(rd.result)); src.file = file.name; state.rating = src.rating; state.src = src; loadEdits(); render(); window.scrollTo(0, 0); toast("Workbook read: " + src.project); }
+    catch (err) { toast(err.message || "Could not read this file."); } };
+  rd.readAsArrayBuffer(file);
+}
+document.getElementById("file").addEventListener("change", e => openFile(e.target.files[0]));
+const drop = document.getElementById("drop");
+["dragover", "dragenter"].forEach(ev => document.addEventListener(ev, e => { e.preventDefault(); drop.classList.add("on"); }));
+["dragleave", "drop"].forEach(ev => document.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove("on"); }));
+document.addEventListener("drop", e => openFile(e.dataTransfer.files[0]));
+function useSample(r) { state.rating = r; state.src = Object.assign({ sample: true }, DATA[r].sample); loadEdits(); render(); }
+useSample("nb");
+</script>
