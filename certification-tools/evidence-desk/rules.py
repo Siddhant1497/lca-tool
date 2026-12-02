@@ -127,7 +127,7 @@ FIELDS = [
     ("kwp", "PV capacity", "kWp", NUM + r"\s*kwp\b", 1, ["kwp", "pv capacity", "solar"]),
     ("kwh", "Energy", "kWh", NUM + r"\s*kwh\b", 1, ["generation", "kwh"]),
     ("kld", "Water volume", "kL/day", NUM + r"\s*kld\b", 1, ["kl/day", "kld"]),
-    ("star", "BEE star rating", "star", r"\b([1-5])\s*[\-\s]?star\b", 1, ["star"]),
+    ("star", "BEE star rating", "star", r"\b([1-5])\s*[\-\s]?star\b(?!\s*(?:hotel|resort|propert|categor|accommodation|amenit|entry|green roof))", 1, ["star"]),
     ("refrigerant", "Refrigerant", "", r"\b(r[\-\s]?(?:32|410a|134a|407c|22|290|600a|1234yf|1234ze|513a|454b|717|744))\b", 1, ["refrigerant"]),
     ("gwp", "GWP", "", r"\bgwp\b\s*(?:of|is|=|:|-)?\s*" + NUM, 1, ["gwp"]),
     ("odp", "ODP", "", r"\bodp\b\s*(?:of|is|=|:|-)?\s*" + NUM, 1, ["odp"]),
@@ -149,6 +149,9 @@ def extract_fields(text, limit_each=6):
     for key, lab, unit, rx, g, hints in _COMPILED:
         seen = set()
         for m in rx.finditer(text):
+            # a star rating counts only next to energy-label wording (not "5-Star Hotel", "5-Star Pool Section")
+            if key == "star" and not re.search(r"\bbee\b|bureau of energy|energy|label|rated|rating|efficien|appliance", text[max(0, m.start() - 100):m.end() + 100], re.I):
+                continue
             if unit == "date":
                 d = parse_date(m.group(0))
                 if not d or not (1990 <= d.year <= 2100):

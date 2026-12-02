@@ -69,7 +69,8 @@ P = [
     # landscape
     ("landscape", "softscape", "Softscape / vegetated area", r"soft\s*scape|landscape\s*area|green\s*area|lawn", r"(?:soft\s*scape|landscape\s*area|green\s*area)[^0-9]{0,30}" + AREA, ["landscape", "vegetation", "softscape", "open space"], "State the softscape area (and the share on natural ground)."),
     ("landscape", "hardscape", "Hardscape area", r"hard\s*scape|paving|paved", r"(?:hard\s*scape|paving)[^0-9]{0,30}" + AREA, ["hardscape", "heat island", "paving"], "State the hardscape area and its treatment (shade, pavers, SRI)."),
-    ("landscape", "species", "Plant species list (native / adaptive)", r"species|botanical|native|adaptive", None, ["species", "native", "adaptive", "plant"], "Add the plant species list marking native / adaptive species."),
+    ("landscape", "species", "Plant species list", r"species|botanical|plant(ing)? (list|schedule|palette)|softscape palette", None, ["species", "native", "adaptive", "plant"], "Add the plant species list with botanical names and quantities."),
+    ("landscape", "native", "Native / adaptive / drought-tolerant marking", r"\bnative\b|\badaptive\b|drought[- ]tolerant|indigenous", None, ["native", "adaptive", "drought"], "Mark each species as native, adaptive or drought tolerant, with the source used."),
     ("landscape", "trees", "Tree count / canopy", r"\btree", r"(\d+)\s*(?:nos\.?\s*)?trees?", ["tree", "canopy", "shade"], "Give the number of trees and their canopy diameter at maturity."),
     ("landscape", "turf", "Turf / lawn area", r"turf|lawn", r"(?:turf|lawn)[^0-9]{0,30}" + AREA, ["turf", "lawn"], "State the turf area (it is limited by many water credits)."),
     ("landscape", "irrigation", "Irrigation system (drip / sprinkler, controls)", r"irrigation|drip|sprinkler", None, ["irrigation"], "Show the irrigation system type and its controls."),

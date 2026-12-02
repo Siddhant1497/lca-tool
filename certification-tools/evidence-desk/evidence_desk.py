@@ -22,7 +22,7 @@ STATE = {"folder": "", "workbook": "", "map": None, "docs": [], "llm": "off", "m
 PROG = {"running": False, "loop": False, "exporting": False, "recent": [], "counts": {}, "done": 0, "total": 0, "current": "", "error": "", "last": None}
 WATCH = {"on": False, "minutes": 10, "sig": None, "next": None}
 DRAWING_EXT = (".dwg", ".dxf")
-DOC_VER = "5"  # bump when matching changes: files are matched again from the text already read (no new OCR)
+DOC_VER = "7"  # bump when matching changes: files are matched again from the text already read (no new OCR)
 READ_NOTES = ("Scanned PDF", "Little or no text", "Image:", "Could not read", "PDF text layer", "Install python-pptx", "File type not read", "OCR failed",
               "Converted from DWG", "DWG", "Drawing", "Large drawing", "Reference PDF", "Units", "custom AutoCAD", "Archive", "Revit", "SketchUp", "Outlook", "Video")
 INDEX = {"families": {}, "of": {}}  # name families found by the first pass over the folder
