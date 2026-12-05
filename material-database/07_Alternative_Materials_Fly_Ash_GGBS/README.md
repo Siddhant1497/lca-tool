@@ -4,6 +4,7 @@ Fly ash, GGBS, slag cement, RCA, M-sand, C&D waste products and the relevant BIS
 
 ## Files
 
+- `README.md`
 - `alternative_material_register_TEMPLATE.csv`
 - `alternative_material_types.csv`
 - `bis_standards.csv`

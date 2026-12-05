@@ -4,6 +4,7 @@ Certified and rapidly renewable wood, no-added-urea-formaldehyde composite wood,
 
 ## Files
 
+- `README.md`
 - `credit_requirements.csv`
 - `furniture_emission_limits_igbc_nb.csv`
 - `wood_and_flooring_labels.csv`

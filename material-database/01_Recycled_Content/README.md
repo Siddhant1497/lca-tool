@@ -4,6 +4,7 @@ Recycled content by material type, ISO 14021 definitions and how each rating sys
 
 ## Files
 
+- `README.md`
 - `credit_requirements.csv`
 - `definitions_iso14021.csv`
 - `recycled_content_by_material.csv`

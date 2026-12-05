@@ -4,6 +4,7 @@ SRI thresholds, generic SRI values and cool-roof product data.
 
 ## Files
 
+- `README.md`
 - `credit_requirements.csv`
 - `sri_reference_values.csv`
 - `sri_register_TEMPLATE.csv`

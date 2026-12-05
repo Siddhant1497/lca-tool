@@ -4,6 +4,7 @@ IGBC baseline flow rates and fixture register.
 
 ## Files
 
+- `README.md`
 - `credit_requirements.csv`
 - `fixture_register_TEMPLATE.csv`
 - `igbc_nb_v3_fixture_baseline.csv`

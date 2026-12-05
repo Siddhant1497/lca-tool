@@ -4,6 +4,7 @@ Accepted eco-labels and GreenPro product leads found online. Every lead must be 
 
 ## Files
 
+- `README.md`
 - `accepted_ecolabels.csv`
 - `credit_requirements.csv`
 - `ecolabel_certificate_tracker_TEMPLATE.csv`

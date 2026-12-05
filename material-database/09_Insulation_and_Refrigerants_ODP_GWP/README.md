@@ -4,6 +4,7 @@ CFC/HCFC/HFC-free insulation and refrigerants, ODP and GWP values.
 
 ## Files
 
+- `README.md`
 - `credit_requirements.csv`
 - `refrigerant_insulation_register_TEMPLATE.csv`
 - `refrigerants_odp_gwp.csv`

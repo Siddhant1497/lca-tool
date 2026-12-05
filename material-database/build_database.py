@@ -101,6 +101,7 @@ def build_library():
     adh = [r for r in D.VOC_LIMITS if r[2] in ("Adhesives", "Sealants")]
     write_csv(os.path.join(folder("03"), "voc_limits_paints_coatings.csv"), D.VOC_COLS, paints)
     write_csv(os.path.join(folder("04"), "voc_limits_adhesives_sealants.csv"), D.VOC_COLS, adh)
+    write_csv(os.path.join(folder("03"), "voc_igbc_griha_vs_scaqmd.csv"), D.VOC_COMPARE_COLS, D.VOC_COMPARE)
     write_csv(os.path.join(folder("05"), "furniture_emission_limits_igbc_nb.csv"), ["Contaminant", "System furniture", "Seating"], D.FURNITURE_EMISSIONS)
     write_csv(os.path.join(folder("05"), "wood_and_flooring_labels.csv"), D.ECOLABEL_COLS, [r for r in D.ECOLABELS if r[0].split()[0] in ("FSC", "PEFC", "CRI", "FloorScore", "BIFMA", "GREENGUARD", "GreenPro")])
     write_csv(os.path.join(folder("07"), "bis_standards.csv"), D.BIS_COLS, D.BIS)
@@ -284,7 +285,7 @@ def sheet_readme(wb):
             "IGBC NB v3 local materials are counted at 400 km, IGBC Green Interiors v2 at 500 km by road. Both limits are on sheet 1.",
         ]),
         ("5. Known gaps in this build", None, [
-            "The live CII GreenPro directory, the SCAQMD rule texts, manufacturers' data sheets and the USGBC credit library could not be reached from the build environment. GreenPro rows are leads, not confirmed certificates.",
+            "Manufacturers' data sheets and the USGBC credit library could not be reached from the build environment. GreenPro rows are leads, not confirmed certificates: check each on ciigreenpro.com.",
             "LEED v4.1 rows give credit names and points only; check the requirement text against the USGBC reference guide.",
             "ECSBC 2024 / ECBC 2017 envelope limits are not included yet.",
         ]),
@@ -752,6 +753,8 @@ def build_workbook(path):
     n = len(D.VOC_LIMITS)
     add_name(wb, "VocKey", f"'R2 VOC Limits'!$A$5:$A${4 + n}")
     add_name(wb, "VocLimit", f"'R2 VOC Limits'!$E$5:$E${4 + n}")
+    ref_sheet(wb, "R2a IGBC v SCAQMD", "R2a. IGBC and GRIHA VOC limits against the current SCAQMD limits", D.VOC_COMPARE_COLS, D.VOC_COMPARE, [32, 18, 22, 18, 70],
+              "IGBC and GRIHA still use older limits for some paints. A product can pass IGBC and fail LEED.")
     ws = ref_sheet(wb, "R2b Furniture Emissions", "R2b. IGBC NB v3 Table 12 - new wood furniture emission limits", ["Contaminant", "System furniture", "Seating"], D.FURNITURE_EMISSIONS, [34, 18, 18])
     ref_sheet(wb, "R3 Recycled Content", "R3. Recycled content by material type", D.RC_COLS, D.RECYCLED_REF, [28, 22, 20, 40, 22, 26, 34, 24, 16],
               "TYPICAL-RANGE rows are for planning only. Submit the manufacturer's declaration for the product actually supplied.")

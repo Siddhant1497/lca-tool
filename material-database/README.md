@@ -42,4 +42,4 @@ Data lives in `seed_data.py`. Re-running overwrites the generated files, so work
 
 ## Gaps
 
-The live CII GreenPro directory, SCAQMD rule texts, manufacturers' data sheets and the USGBC credit library were not reachable from the build environment. The GreenPro list is a set of leads. ECSBC/ECBC envelope limits are not included.
+Manufacturers' data sheets and the USGBC credit library were not reachable from the build environment. The GreenPro list is a set of leads. SCAQMD 1113 and 1168 limits are now included. ECSBC/ECBC envelope limits are not included.

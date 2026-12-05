@@ -1,0 +1,13 @@
+﻿Product type,IGBC NB v3 / GI v2 limit (g/L),GRIHA limit (g/L),SCAQMD current limit (g/L),What it means
+Non-flat (glossy) paint,150,150 interior / 100 exterior,50,IGBC and GRIHA use the older SCAQMD value. A paint at 80 g/L passes IGBC and GRIHA but fails SCAQMD (LEED).
+Flat (mat) paint,50,50 interior / 200 exterior,50,Same as SCAQMD for interior.
+Floor coatings,100,-,50,IGBC is twice the current SCAQMD limit.
+Anti-corrosive / rust preventative,250,250,100,SCAQMD is much tighter.
+Clear wood varnish,350,-,275,SCAQMD tighter.
+Clear wood lacquer,550,-,275,SCAQMD tighter.
+Ceramic tile adhesive,65,65,65,Same.
+Drywall and panel adhesive,50,50,50,Same.
+Wood flooring adhesive,100,100,20,SCAQMD limit dropped to 20 from 1/1/2023. Pick a product under 20 g/L if the project may target LEED too.
+Multipurpose construction adhesive,70,70,70,Same.
+Glazing adhesive,100,100,100,Same (structural glazing).
+Indoor carpet adhesive,50,-,50,SCAQMD lists carpet pad and all other indoor floor covering adhesives at 50.

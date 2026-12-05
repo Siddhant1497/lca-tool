@@ -4,6 +4,7 @@ Every material-related credit across IGBC NB v3, IGBC Green Homes v3, IGBC Green
 
 ## Files
 
+- `README.md`
 - `credit_requirements_all_systems.csv`
 
 Status meanings are in the top-level README. Rows marked SOURCE-REPORTED, TYPICAL-RANGE or VERIFY need the manufacturer's own document before they go into a submission.

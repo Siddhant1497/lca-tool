@@ -206,6 +206,55 @@ for system, group, rows, src, table in _voc:
     for cat, lim in rows:
         VOC_LIMITS.append([f"{system} | {group} | {cat}", system, group, cat, lim, src, table, V])
 
+
+# ─────────────────────────────────────────────────────────────────────────────
+# SCAQMD limits (the standard LEED v4.1 EQ c2 points to for VOC content)
+# ─────────────────────────────────────────────────────────────────────────────
+S_1113 = "SCAQMD Rule 1113, Table of Standards (rule amended 5 Feb 2016; limits in force from 1 Jan 2014)"
+S_1168 = "SCAQMD Rule 1168, Table 1 (rule amended 4 Nov 2022)"
+_scaqmd = [
+    ("SCAQMD 1113 (LEED)", "Paints & coatings", S_1113, "Table of Standards 1 - current limit", [
+        ("Flat coatings", 50), ("Nonflat coatings", 50), ("Primers, sealers and undercoaters", 100), ("Specialty primers", 100),
+        ("Floor coatings", 50), ("Industrial maintenance (IM) coatings", 100), ("Zinc-rich IM primers", 100), ("Rust preventative coatings", 100),
+        ("Roof coatings", 50), ("Waterproofing sealers", 100), ("Waterproofing concrete/masonry sealers", 100), ("Traffic coatings", 100),
+        ("Clear wood finish: varnish", 275), ("Clear wood finish: sanding sealers", 275), ("Clear wood finish: lacquer", 275),
+        ("Stains", 100), ("Stains, interior", 250), ("Mastic coatings", 100), ("Concrete-curing compounds", 100), ("Form release compound", 100),
+        ("Wood preservatives", 350), ("Fire-proofing coatings", 150), ("Metallic pigmented coatings", 150), ("Multi-color coatings", 250),
+        ("Pre-treatment wash primers", 420), ("Recycled coatings", 250)]),
+    ("SCAQMD 1168 (LEED)", "Adhesives", S_1168, "Table 1 - architectural applications", [
+        ("Building envelope membrane adhesive", 250), ("Carpet pad adhesive", 50), ("Ceramic glass, porcelain and stone tile adhesive", 65),
+        ("Cove base adhesive", 50), ("Dry wall and panel adhesive", 50), ("Multi-purpose construction adhesive", 70), ("Rubber floor adhesive", 60),
+        ("Structural glazing adhesive", 100), ("Structural wood member adhesive", 140), ("Subfloor adhesive", 50), ("VCT and asphalt tile adhesive", 50),
+        ("Wood flooring adhesive (future limit 20 from 1/1/2023; was 100)", 20), ("All other indoor floor covering adhesives", 50),
+        ("Contact adhesive", 80), ("All other adhesives", 250),
+        ("Substrate specific: metal", 30), ("Substrate specific: plastic foams", 50), ("Substrate specific: porous material (except wood)", 50),
+        ("Substrate specific: wood", 30), ("Substrate specific: fiberglass", 80), ("Substrate specific: reinforced plastic composite", 200)]),
+    ("SCAQMD 1168 (LEED)", "Sealants", S_1168, "Table 1 - sealants and sealant primers", [
+        ("Clear, paintable, immediately water-resistant sealant (250 from 1/1/2026; was 380)", 250), ("Grout", 65), ("Roadway sealant", 250),
+        ("Non-staining plumbing putty (future limit 50)", 50), ("Potable water sealant", 100), ("All other roof sealants", 300),
+        ("All other architectural sealants", 50), ("All other sealants (future limit 250)", 250),
+        ("Sealant primer - architectural non-porous", 250), ("Sealant primer - architectural porous", 775), ("Roof sealant primers", 750)]),
+]
+for system, group, src, table, rows in _scaqmd:
+    for cat, lim in rows:
+        VOC_LIMITS.append([f"{system} | {group} | {cat}", system, group, cat, lim, src, table, V])
+
+VOC_COMPARE_COLS = ["Product type", "IGBC NB v3 / GI v2 limit (g/L)", "GRIHA limit (g/L)", "SCAQMD current limit (g/L)", "What it means"]
+VOC_COMPARE = [
+    ["Non-flat (glossy) paint", 150, "150 interior / 100 exterior", 50, "IGBC and GRIHA use the older SCAQMD value. A paint at 80 g/L passes IGBC and GRIHA but fails SCAQMD (LEED)."],
+    ["Flat (mat) paint", 50, "50 interior / 200 exterior", 50, "Same as SCAQMD for interior."],
+    ["Floor coatings", 100, "-", 50, "IGBC is twice the current SCAQMD limit."],
+    ["Anti-corrosive / rust preventative", 250, 250, 100, "SCAQMD is much tighter."],
+    ["Clear wood varnish", 350, "-", 275, "SCAQMD tighter."],
+    ["Clear wood lacquer", 550, "-", 275, "SCAQMD tighter."],
+    ["Ceramic tile adhesive", 65, 65, 65, "Same."],
+    ["Drywall and panel adhesive", 50, 50, 50, "Same."],
+    ["Wood flooring adhesive", 100, 100, 20, "SCAQMD limit dropped to 20 from 1/1/2023. Pick a product under 20 g/L if the project may target LEED too."],
+    ["Multipurpose construction adhesive", 70, 70, 70, "Same."],
+    ["Glazing adhesive", 100, 100, 100, "Same (structural glazing)."],
+    ["Indoor carpet adhesive", 50, "-", 50, "SCAQMD lists carpet pad and all other indoor floor covering adhesives at 50."],
+]
+
 FURNITURE_EMISSIONS = [  # IGBC NB Table 12
     ["TVOC", "0.5 mg/m3", "0.25 mg/m3"], ["Formaldehyde", "50 ppb", "25 ppb"],
     ["Total aldehydes", "100 ppb", "50 ppb"], ["4-Phenylcyclohexene (4-PCH)", "0.0065 mg/m3", "0.325 mg/m3"],
@@ -399,9 +448,10 @@ SOURCES = [
     ["GRIHA Version 6.0 Manual (Sep 2025)", "https://grihaindia.org/sites/default/files/2026-01/GRIHA-Version-6-V1_1%20%281%29.pdf", "Read"],
     ["EDGE User Guide Part 5 - Material Measures v3", "https://edgebuildings.com/wp-content/uploads/2024/11/Part-5-User-Guide-Material-Measures-Rev-1.pdf", "Read"],
     ["EDGE certification levels", "https://edgebuildings.com/certify/certification/", "Read (via fetch)"],
-    ["CII GreenPro product directory (live)", "https://ciigreenpro.com/ecolabelled-products/get-filtered-products", "Not reachable from the build environment - verify every GreenPro row here"],
-    ["CII GreenPro Directory 2024", "https://ciigreenpro.com/user-assets/img/uploads/pdfs/GreenPro%20Directory%20-2024.pdf", "Search excerpts only"],
+    ["CII GreenPro product directory (live)", "https://ciigreenpro.com/ecolabelled-products/get-filtered-products", "Product list (11,007 names) and detail pages are reachable; the detail page needs the category, company and product slugs plus the base64 product id, so it cannot be fetched by id alone"],
+    ["CII GreenPro Directory 2024", "https://ciigreenpro.com/user-assets/img/uploads/pdfs/GreenPro%20Directory%20-2024.pdf", "Read. Lists companies by category with contacts, not product certificates. Its copyright page limits use to individual use and bars display on a website, so the extract is kept in local_only/ and not committed"],
     ["GRIHA Product Catalogue", "https://grihaindia.org/product-catalogue", "Read (landing page)"],
-    ["SCAQMD Rule 1113 / 1168 (referenced by LEED)", "https://www.aqmd.gov/home/rules-compliance/rules/scaqmd-rule-book/regulation-xi", "Not reachable; IGBC and GRIHA publish their own VOC tables, which are used here"],
+    ["SCAQMD Rule 1113 Table of Standards", "https://www.aqmd.gov/docs/default-source/planning/architectural-coatings/tableofstandards.pdf", "Read in full; current limits added"],
+    ["SCAQMD Rule 1168 (amended 4 Nov 2022)", "https://www.aqmd.gov/docs/default-source/rule-book/reg-xi/rule-1168.pdf", "Read; Table 1 limits added"],
     ["GHG Protocol GWP values v2.0 (Aug 2024)", "https://ghgprotocol.org/sites/default/files/2024-08/Global-Warming-Potential-Values%20(August%202024).pdf", "Bundled in this repository (src/data/packs)"],
 ]

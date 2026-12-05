@@ -4,6 +4,7 @@ VOC limits for adhesives and sealants, and the adhesive/sealant register.
 
 ## Files
 
+- `README.md`
 - `adhesive_sealant_register_TEMPLATE.csv`
 - `credit_requirements.csv`
 - `voc_limits_adhesives_sealants.csv`

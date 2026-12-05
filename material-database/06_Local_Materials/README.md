@@ -4,6 +4,7 @@ Local material rules: 400 km (IGBC NB, Homes), 500 km road distance (IGBC Interi
 
 ## Files
 
+- `README.md`
 - `credit_requirements.csv`
 - `local_material_register_TEMPLATE.csv`
 

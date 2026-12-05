@@ -4,8 +4,10 @@ VOC limits for paints and coatings, and the paint register.
 
 ## Files
 
+- `README.md`
 - `credit_requirements.csv`
 - `paint_register_TEMPLATE.csv`
+- `voc_igbc_griha_vs_scaqmd.csv`
 - `voc_limits_paints_coatings.csv`
 
 ## Requirements covered

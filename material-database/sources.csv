@@ -6,8 +6,9 @@ GRIHA V.2019 Manual Vol 1,https://www.grihaindia.org/sites/default/files/pdf/Man
 GRIHA Version 6.0 Manual (Sep 2025),https://grihaindia.org/sites/default/files/2026-01/GRIHA-Version-6-V1_1%20%281%29.pdf,Read
 EDGE User Guide Part 5 - Material Measures v3,https://edgebuildings.com/wp-content/uploads/2024/11/Part-5-User-Guide-Material-Measures-Rev-1.pdf,Read
 EDGE certification levels,https://edgebuildings.com/certify/certification/,Read (via fetch)
-CII GreenPro product directory (live),https://ciigreenpro.com/ecolabelled-products/get-filtered-products,Not reachable from the build environment - verify every GreenPro row here
-CII GreenPro Directory 2024,https://ciigreenpro.com/user-assets/img/uploads/pdfs/GreenPro%20Directory%20-2024.pdf,Search excerpts only
+CII GreenPro product directory (live),https://ciigreenpro.com/ecolabelled-products/get-filtered-products,"Product list (11,007 names) and detail pages are reachable; the detail page needs the category, company and product slugs plus the base64 product id, so it cannot be fetched by id alone"
+CII GreenPro Directory 2024,https://ciigreenpro.com/user-assets/img/uploads/pdfs/GreenPro%20Directory%20-2024.pdf,"Read. Lists companies by category with contacts, not product certificates. Its copyright page limits use to individual use and bars display on a website, so the extract is kept in local_only/ and not committed"
 GRIHA Product Catalogue,https://grihaindia.org/product-catalogue,Read (landing page)
-SCAQMD Rule 1113 / 1168 (referenced by LEED),https://www.aqmd.gov/home/rules-compliance/rules/scaqmd-rule-book/regulation-xi,"Not reachable; IGBC and GRIHA publish their own VOC tables, which are used here"
+SCAQMD Rule 1113 Table of Standards,https://www.aqmd.gov/docs/default-source/planning/architectural-coatings/tableofstandards.pdf,Read in full; current limits added
+SCAQMD Rule 1168 (amended 4 Nov 2022),https://www.aqmd.gov/docs/default-source/rule-book/reg-xi/rule-1168.pdf,Read; Table 1 limits added
 GHG Protocol GWP values v2.0 (Aug 2024),https://ghgprotocol.org/sites/default/files/2024-08/Global-Warming-Potential-Values%20(August%202024).pdf,Bundled in this repository (src/data/packs)

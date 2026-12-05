@@ -4,6 +4,7 @@ Glazing performance data (VLT, SHGC, U-value) for energy-model and envelope subm
 
 ## Files
 
+- `README.md`
 - `glazing_products.csv`
 - `glazing_register_TEMPLATE.csv`
 

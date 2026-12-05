@@ -4,6 +4,7 @@ EDGE material measures (MEM01-MEM11) and LEED product disclosure credits.
 
 ## Files
 
+- `README.md`
 - `credit_requirements.csv`
 - `edge_material_measures.csv`
 
