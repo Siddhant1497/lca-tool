@@ -1,0 +1,13 @@
+﻿Document,URL,Use in this build
+IGBC Green New Buildings v3.0 (Fifth Addendum),https://d1owjfc1d3lv0e.cloudfront.net/website-assets/frontend-assets/html_pdfs/IGBC_Green_New_Buildings_Rating_System_(Version_3.0_with_Fifth_Addendum).pdf,Read in full for this build
+IGBC Green Homes v3.0 Abridged Reference Guide,https://d1owjfc1d3lv0e.cloudfront.net/website-assets/frontend-assets/html_pdfs/abridged/IGBC%20Green%20Homes%20Rating%20System%20Ver%203.0.pdf,Read; IGBC has issued Nov 2025 addenda incl. one on green products - check igbc.in/igbcgreenhomes
+IGBC Green Interiors v2 Detailed Reference Guide 2024,https://d1owjfc1d3lv0e.cloudfront.net/website-assets/frontend-assets/html_pdfs/abridged/IGBC_GreenInteriors_Ver_2_Detailed_Reference_Guide_2024.pdf,Read
+GRIHA V.2019 Manual Vol 1,https://www.grihaindia.org/sites/default/files/pdf/Manuals/griha-manual-vol1.pdf,Read
+GRIHA Version 6.0 Manual (Sep 2025),https://grihaindia.org/sites/default/files/2026-01/GRIHA-Version-6-V1_1%20%281%29.pdf,Read
+EDGE User Guide Part 5 - Material Measures v3,https://edgebuildings.com/wp-content/uploads/2024/11/Part-5-User-Guide-Material-Measures-Rev-1.pdf,Read
+EDGE certification levels,https://edgebuildings.com/certify/certification/,Read (via fetch)
+CII GreenPro product directory (live),https://ciigreenpro.com/ecolabelled-products/get-filtered-products,Not reachable from the build environment - verify every GreenPro row here
+CII GreenPro Directory 2024,https://ciigreenpro.com/user-assets/img/uploads/pdfs/GreenPro%20Directory%20-2024.pdf,Search excerpts only
+GRIHA Product Catalogue,https://grihaindia.org/product-catalogue,Read (landing page)
+SCAQMD Rule 1113 / 1168 (referenced by LEED),https://www.aqmd.gov/home/rules-compliance/rules/scaqmd-rule-book/regulation-xi,"Not reachable; IGBC and GRIHA publish their own VOC tables, which are used here"
+GHG Protocol GWP values v2.0 (Aug 2024),https://ghgprotocol.org/sites/default/files/2024-08/Global-Warming-Potential-Values%20(August%202024).pdf,Bundled in this repository (src/data/packs)

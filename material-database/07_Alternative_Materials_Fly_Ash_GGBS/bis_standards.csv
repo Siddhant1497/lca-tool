@@ -1,0 +1,10 @@
+﻿Standard,Title (short),Relevance,Status
+IS 269,Ordinary Portland Cement,Base case cement for replacement calculations,VERIFY
+IS 1489 (Part 1),Portland Pozzolana Cement - fly ash based,"Fly ash share in PPC (GRIHA C19, IGBC RC)",VERIFY
+IS 455,Portland Slag Cement,Slag 25-70% by mass,VERIFY
+IS 16415,Composite Cement,Fly ash + slag blended cement,VERIFY
+IS 3812 (Part 1),"Pulverized fuel ash for use as pozzolana in cement, mortar and concrete",Fly ash quality,VERIFY
+IS 16714,"Ground granulated blast furnace slag for use in cement, mortar and concrete",GGBS quality,VERIFY
+IS 2185 (Part 3),Autoclaved cellular (aerated) concrete blocks,AAC blocks,VERIFY
+IS 12894,Pulverized fuel ash-lime bricks,Fly ash bricks,VERIFY
+IS 383,Coarse and fine aggregate for concrete,Covers manufactured sand and recycled aggregates,VERIFY

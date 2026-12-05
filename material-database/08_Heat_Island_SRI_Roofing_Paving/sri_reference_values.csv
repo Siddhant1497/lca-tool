@@ -1,0 +1,14 @@
+﻿Item,SRI / value,Type,Source,Status
+IGBC NB v3 - low-sloped roof (< 2:12) minimum SRI,78,Threshold,"IGBC Green New Buildings Rating System v3.0 with Fifth Addendum Table 2, p. 39",VERIFIED-OFFICIAL
+IGBC NB v3 - steep-sloped roof (> 2:12) SRI range,29-64,Threshold,"IGBC Green New Buildings Rating System v3.0 with Fifth Addendum Table 2, p. 39",VERIFIED-OFFICIAL
+IGBC NB v3 / Homes - non-roof hardscape SRI range,29-64,Threshold,IGBC Green New Buildings Rating System v3.0 with Fifth Addendum p. 37,VERIFIED-OFFICIAL
+IGBC Homes - low-sloped roof (< 1:6) / steep (> 1:6),78 / 29,Threshold,"IGBC Green Homes Rating System v3.0, Abridged Reference Guide (Sep 2019) SD Credit 2",VERIFIED-OFFICIAL
+Gray asphalt shingle,22,Generic material,"IGBC Green Homes Rating System v3.0, Abridged Reference Guide (Sep 2019) SD Credit 2 table",VERIFIED-OFFICIAL
+Unpainted cement tile,25,Generic material,"IGBC Green Homes Rating System v3.0, Abridged Reference Guide (Sep 2019)",VERIFIED-OFFICIAL
+Light gravel on built-up roof,37,Generic material,"IGBC Green Homes Rating System v3.0, Abridged Reference Guide (Sep 2019)",VERIFIED-OFFICIAL
+White-coated gravel on built-up roof,79,Generic material,"IGBC Green Homes Rating System v3.0, Abridged Reference Guide (Sep 2019)",VERIFIED-OFFICIAL
+White cement tile,90,Generic material,"IGBC Green Homes Rating System v3.0, Abridged Reference Guide (Sep 2019)",VERIFIED-OFFICIAL
+"White coating - 2 coats, 20 mm",107,Generic material,"IGBC Green Homes Rating System v3.0, Abridged Reference Guide (Sep 2019)",VERIFIED-OFFICIAL
+"SRI scale anchors: standard black (SR 0.05, e 0.90) = 0; standard white (SR 0.80, e 0.90) = 100",0 / 100,Definition,ASTM E1980,VERIFIED-OFFICIAL
+COOLROOF cool roof paint,"122 (SR 95%, e 91%)",Vendor claim,coolroofpaint.com,SOURCE-REPORTED
+KAY-COAT cool roof coating,107,Vendor claim,kay-coat.com,SOURCE-REPORTED

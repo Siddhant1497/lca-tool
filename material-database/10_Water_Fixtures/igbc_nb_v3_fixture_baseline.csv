@@ -1,0 +1,7 @@
+﻿Fixture,Baseline flow / consumption,Unit,Duration,Uses per FTE - male,Uses per FTE - female
+Water closet - full flush,6,LPF,1 flush,1,1
+Water closet - half flush,3,LPF,1 flush,0,2
+Urinal,4,LPF,1 flush,2,0
+Faucet / tap (at 3 bar),6,LPM,15 seconds,4,4
+Health faucet (at 3 bar),6,LPM,15 seconds,1,1
+Showerhead / handheld spray (at 3 bar),10,LPM,8 minutes,0.1,0.1
