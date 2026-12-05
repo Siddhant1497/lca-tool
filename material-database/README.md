@@ -43,3 +43,19 @@ Data lives in `seed_data.py`. Re-running overwrites the generated files, so work
 ## Gaps
 
 Manufacturers' data sheets and the USGBC credit library were not reachable from the build environment. The GreenPro list is a set of leads. SCAQMD 1113 and 1168 limits are now included. ECSBC/ECBC envelope limits are not included.
+
+## Checking products against GreenPro (live)
+
+`tools/greenpro_check.py` looks products up on ciigreenpro.com and returns the certificate ID, category,
+manufacturer, validity and a Valid / Expired status against the invoice date.
+
+```bash
+python3 tools/greenpro_check.py "UltraTech Premium, Composite Cement"
+python3 tools/greenpro_check.py --csv products.csv --out checked.csv   # columns: Product, Manufacturer, Invoice date (YYYY-MM-DD)
+```
+
+Paste Certificate ID and Valid till into the Material Register. A broad name (for example "Fevicol") returns
+several certified products and is flagged "Check manually"; use the full product name from the invoice.
+The site gives validity as month and year, so the script treats it as valid to month end. Download the
+certificate PDF from the detail page for the submission file. Answers are cached in `local_only/`
+(not committed, per the directory's terms).
