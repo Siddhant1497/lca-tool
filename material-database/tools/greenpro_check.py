@@ -42,7 +42,7 @@ from datetime import date, datetime
 BASE = "https://ciigreenpro.com/ecolabelled-products"
 HERE = os.path.dirname(os.path.abspath(__file__))
 CACHE_PATH = os.path.join(HERE, "..", "local_only", "greenpro_cache.json")
-PAUSE = 1.0  # seconds between requests; be polite to the site
+PAUSE = 0.5  # seconds between requests; be polite to the site
 UA = "Mozilla/5.0 (compatible; greenpro-check/1.0; individual use)"
 
 # Category names from the site's own category list (id order not needed; the detail URL takes a slug).
@@ -116,19 +116,32 @@ def search(keyword, cache):
     return res
 
 
+STOP = {"the", "and", "pvt", "ltd", "limited", "india", "all", "range", "products", "product", "series", "units", "not", "named", "incl"}
+
+
+def _words(text):
+    return [w.lower() for w in re.findall(r"[A-Za-z0-9]{3,}", text) if w.lower() not in STOP]
+
+
 def best_candidates(query, cache):
-    """Substring search on the full name, then on the longest word, then on word pairs."""
+    """Substring search on the full name. If nothing, search on single words, but only keep a result that contains the
+    first word of the query and (when the query has more words) at least one of the others, so a brand-less word like
+    'rebars' or 'house' cannot pull in an unrelated product."""
     q = re.sub(r"\s+", " ", query).strip()
     res = search(q, cache)
     if res:
         return res
-    words = [w for w in re.findall(r"[A-Za-z0-9]{3,}", q) if w.lower() not in ("the", "and", "pvt", "ltd", "limited", "india")]
-    for w in sorted(words, key=len, reverse=True)[:2]:
-        res = search(w, cache)
+    words = _words(q)
+    if not words:
+        return []
+    first, rest = words[0], words[1:]
+    def ok(name):
+        n = name.lower()
+        return first in n and (not rest or any(w in n for w in rest))
+    for w in sorted(set(words), key=len, reverse=True)[:3]:
+        res = [r for r in search(w, cache) if ok(r["value"])]
         if res:
-            # keep results that contain the most query words
-            scored = sorted(res, key=lambda r: -sum(x.lower() in r["value"].lower() for x in words))
-            return scored[:6]
+            return sorted(res, key=lambda r: -sum(x in r["value"].lower() for x in words))[:6]
     return []
 
 
@@ -149,23 +162,31 @@ def parse_detail(page):
     return d if d["certificate_id"] else None
 
 
-def detail(pid, query, cache):
+def detail(pid, query, cache, hint=""):
     k = str(pid)
     if k in cache["detail"] and cache["detail"][k]:
         return cache["detail"][k]
     b64 = base64.b64encode(k.encode()).decode()
-    ql = query.lower()
+    ql = (query + " " + hint).lower()
     ordered = []
     for words, slug in HINTS:
         if any(w in ql for w in words) and slug not in ordered:
             ordered.append(slug)
-    ordered += [s for s in SLUGS if s not in ordered]
+    # then the categories that have matched most often before (learned in the cache), then the rest
+    freq = cache.setdefault("slug_freq", {})
+    for d in cache["detail"].values():
+        if d and d.get("url") and not freq.get("_seeded"):
+            sl = d["url"].split("/details/")[1].split("/")[0]
+            freq[sl] = freq.get(sl, 0) + 1
+    freq["_seeded"] = 1
+    ordered += sorted((s for s in SLUGS if s not in ordered), key=lambda s: -freq.get(s, 0))
     for slug in ordered:
         _pause()
         d = parse_detail(_req(f"{BASE}/details/{slug}/x/y/{b64}"))
         if d:
             d["url"] = f"{BASE}/details/{slug}/x/y/{b64}"
             cache["detail"][k] = d
+            freq[slug] = freq.get(slug, 0) + 1
             return d
     cache["detail"][k] = None
     return None
@@ -180,7 +201,7 @@ def valid_until(text):
         return None
 
 
-def check(query, manufacturer, invoice, cache, max_candidates=3):
+def check(query, manufacturer, invoice, cache, max_candidates=3, hint=""):
     out = {"Query": query, "Match": "", "Certificate ID": "", "Category": "", "Manufacturer": "", "Valid till": "", "Status": "", "Detail page": ""}
     cands = best_candidates(query, cache)
     if manufacturer:
@@ -194,7 +215,7 @@ def check(query, manufacturer, invoice, cache, max_candidates=3):
     pick = exact[:1] or cands[:max_candidates]
     rows = []
     for c in pick:
-        d = detail(c["id"], query, cache)
+        d = detail(c["id"], query, cache, hint)
         if d:
             rows.append(d)
     if not rows:

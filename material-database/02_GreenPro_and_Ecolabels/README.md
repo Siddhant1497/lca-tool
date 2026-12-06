@@ -8,6 +8,7 @@ Accepted eco-labels and GreenPro product leads found online. Every lead must be 
 - `accepted_ecolabels.csv`
 - `credit_requirements.csv`
 - `ecolabel_certificate_tracker_TEMPLATE.csv`
+- `greenpro_leads_validity_check.csv`
 - `greenpro_product_leads.csv`
 
 ## Requirements covered

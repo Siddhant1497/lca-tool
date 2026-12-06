@@ -322,6 +322,7 @@ def sheet_settings(wb):
         ("Default material cost factor when labour is unknown", 0.6, "MatCostFactor"),
         ("Local material distance - IGBC NB v3 / Green Homes (km)", 400, "LocalKmIGBC"),
         ("Local material distance - IGBC Green Interiors v2 (km, road)", 500, "LocalKmGI"),
+        ("Expiry warning window - flag certificates expiring within (days)", 90, "ExpiryWarnDays"),
         ("Prepared by", "", None), ("Date", BUILD_DATE, None),
     ]
     for i, (k, v, name) in enumerate(rows, 4):
@@ -733,6 +734,18 @@ def sheet_checklist(wb):
             ws.cell(row=r, column=j).fill = FILL_INPUT
 
 
+EXPIRY = ('=IF({v}="","",IF({v}<TODAY(),"Expired - recheck registry",'
+          'IF({v}-TODAY()<=ExpiryWarnDays,"Expiring in "&({v}-TODAY())&" days","Valid")))')
+
+
+def expiry_colours(ws, rng):
+    red = PatternFill("solid", fgColor="F4CCCC")
+    amber = PatternFill("solid", fgColor="FCE5CD")
+    first = rng.split(":")[0]
+    ws.conditional_formatting.add(rng, FormulaRule(formula=[f'LEFT({first},7)="Expired"'], fill=red))
+    ws.conditional_formatting.add(rng, FormulaRule(formula=[f'LEFT({first},8)="Expiring"'], fill=amber))
+
+
 EPD_CSV = os.path.join(HERE, "14_EPD_and_Product_Disclosures", "epd_india_international_epd_system.csv")
 
 
@@ -764,8 +777,8 @@ def sheet_epd_mir(wb):
     title(ws, "10. LEED v4.1 BPDO Option 1 counts - MR c2 EPD, MR c3 Sourcing, MR c4 Material Ingredients",
           "Enter permanently installed products. Each credit's Option 1 needs the target product count from enough manufacturers. Valuations are SOURCE-REPORTED: confirm with the USGBC credit text for your registration.")
     cols = ["Product", "Manufacturer", "Material group", "Credit", "Disclosure type", "EPD / HPD / cert. no.", "Valid until", "Invoice date",
-            "Permanently installed?", "LEED value", "Valid at purchase?", "Counted value", "Manufacturer key"]
-    widths = [30, 26, 22, 9, 44, 22, 12, 12, 11, 9, 11, 10, 2]
+            "Permanently installed?", "LEED value", "Valid at purchase?", "Counted value", "Manufacturer key", "Expiry watch (today)"]
+    widths = [30, 26, 22, 9, 44, 22, 12, 12, 11, 9, 11, 10, 2, 26]
     for j, h in enumerate(cols, 1):
         c = ws.cell(row=4, column=j, value=h)
         c.font, c.fill, c.border, c.alignment = F_HEAD, FILL_HEAD, BORDER, CENTER
@@ -783,10 +796,11 @@ def sheet_epd_mir(wb):
         ws.cell(row=r, column=11, value=f'=IF(E{r}="","",IF(OR(G{r}="",H{r}=""),"Dates missing",IF(G{r}>=H{r},"Yes","No")))')
         ws.cell(row=r, column=12, value=f'=IF(AND(J{r}<>"",K{r}="Yes",I{r}="Y"),J{r},0)')
         ws.cell(row=r, column=13, value=f'=IF(L{r}>0,D{r}&"|"&LOWER(TRIM(B{r})),"")')
-        for j in range(1, 14):
+        ws.cell(row=r, column=14, value=EXPIRY.format(v=f"G{r}"))
+        for j in range(1, 15):
             c = ws.cell(row=r, column=j)
             c.border, c.font = BORDER, F_DATA
-            c.fill = FILL_CALC if j in (4, 10, 11, 12, 13) else FILL_INPUT
+            c.fill = FILL_CALC if j in (4, 10, 11, 12, 13, 14) else FILL_INPUT
         for j in (7, 8):
             ws.cell(row=r, column=j).number_format = "yyyy-mm-dd"
         dt.add(f"E{r}")
@@ -813,6 +827,7 @@ def sheet_epd_mir(wb):
     note = ws.cell(row=top + 5, column=1, value="Targets: 20 products from 5 manufacturers is the BD+C figure reported by guides; CI and Core & Shell use 10 products. "
                    "MR c3 and MR c4 manufacturer counts are VERIFY. Option 2 (optimisation, by cost) is not calculated here.")
     note.font = Font(name=FONT, size=11, italic=True)
+    expiry_colours(ws, f"N5:N{e}")
     ws.freeze_panes = "A5"
 
 
@@ -863,8 +878,19 @@ def build_workbook(path):
     hdr, epd = load_epd_india()
     if epd:
         ref_sheet(wb, "R14 EPD India", f"R14. EPD-certified products registered for India - International EPD System ({len(epd)} EPDs)", hdr, epd,
-                  [24, 40, 30, 20, 14, 10, 20, 12, 12, 22, 36, 40, 14],
-                  "Metadata from environdec.com/library?c=IN on the build date. Download the EPD PDF from the link and check validity on the purchase date.")
+                  ([24, 40, 30, 20, 14, 10, 20, 12, 12, 22, 36, 40, 26, 10, 12, 40] + [14] * 10)[:len(hdr)],
+                  "Metadata from environdec.com/library?c=IN. Last column recalculates against today; run tools/recheck_validity.py to recheck expired ones on the registry.")
+        ws14 = wb["R14 EPD India"]
+        vcol = get_column_letter(hdr.index("Valid until") + 1)
+        ncol = len(hdr) + 1
+        h = ws14.cell(row=4, column=ncol, value="Expiry watch (today)")
+        h.font, h.fill, h.border, h.alignment = F_HEAD, FILL_HEAD, BORDER, CENTER
+        ws14.column_dimensions[get_column_letter(ncol)].width = 26
+        for r in range(5, 5 + len(epd)):
+            c = ws14.cell(row=r, column=ncol, value=EXPIRY.format(v=f"IF(ISNUMBER({vcol}{r}),{vcol}{r},IFERROR(DATEVALUE({vcol}{r}),\"\"))"))
+            c.font, c.border, c.fill = F_DATA, BORDER, FILL_CALC
+        expiry_colours(ws14, f"{get_column_letter(ncol)}5:{get_column_letter(ncol)}{4 + len(epd)}")
+        ws14.auto_filter.ref = f"A4:{get_column_letter(ncol)}{4 + len(epd)}"
     ref_sheet(wb, "R15 Disclosure Programmes", "R15. LEED v4.1 product disclosure programmes and how they are valued", D.DISC_COLS, D.DISC, [34, 22, 20, 40, 34, 40, 30, 26, 16])
     dts = [[c, t, v] for c, t, v in DISC_TYPES]
     ws15 = wb["R15 Disclosure Programmes"]

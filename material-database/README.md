@@ -74,3 +74,25 @@ Workbook sheet `10 LEED EPD-MIR Calc`: enter permanently installed products, pic
 It values each product (1.5 for externally verified product-specific EPDs and third-party verified HPDs, 1 for others), drops expired
 or non-permanent items, and counts valued products and distinct manufacturers for MR c2, MR c3 and MR c4 Option 1 (target 20 from 5
 for BD+C; change to 10 for CI/C&S). Sheet `R14 EPD India` is the India EPD list with download links.
+
+## Expiry watch: expired and renewed certificates
+
+Certificates expire, so run this before each submission and once a month:
+
+```bash
+python3 material-database/tools/recheck_validity.py                                   # EPD list + GreenPro leads
+python3 material-database/tools/recheck_validity.py --register path/to/project_tracker.csv
+```
+
+- Every row gets a status: **Valid**, **Expiring in N days** (default window 90, `--warn-days`), **Renewed**, **Expired - not renewed**,
+  or **Expired now, valid on invoice date** (still fine for the submission: a certificate only has to be valid on the purchase date).
+- Expired or expiring items are rechecked on the live site: EPDs on environdec.com (a renewal shows as a new version or a new
+  registration for the same product and owner) and GreenPro on ciigreenpro.com. A renewed date replaces the old one.
+- HPD, Declare, C2C, UL SPOT (GREENGUARD), FSC and other labels have no machine-readable registry; the row says where to recheck by hand.
+- Expired, not-renewed EPDs move from `epd_india_international_epd_system.csv` to `epd_india_expired_archive.csv`. They are not
+  deleted, and come back automatically if renewed later. GreenPro lead results go to `greenpro_leads_validity_check.csv`.
+- Project registers are updated in place with four columns (Status, Days to expiry, Last checked, Recheck note); a `.bak` copy is kept.
+  The register needs a `Valid till` / `Valid until` column; `Certificate no.`, `Label` and `Invoice date` columns are used when present.
+- Every change is appended to `validity_check_log.csv` (date, item, old and new validity, result).
+- In the workbook, sheet 10 and sheet R14 have an "Expiry watch (today)" column that turns amber inside the window and red when
+  expired; the window is set on sheet 1 (`ExpiryWarnDays`). Sheet 2 already tests validity against the invoice date.
