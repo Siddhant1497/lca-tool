@@ -39,6 +39,7 @@ FOLDERS = {
     "11": ("11_Glazing", None, "Glazing performance data (VLT, SHGC, U-value) for energy-model and envelope submissions."),
     "12": ("12_EDGE_and_Embodied_Carbon", {"Embodied carbon", "EPD", "Ingredients", "Recycled content / responsible sourcing"}, "EDGE material measures (MEM01-MEM11) and LEED product disclosure credits."),
     "13": ("13_Submission_Templates", None, "The submission workbook and declaration letter templates."),
+    "14": ("14_EPD_and_Product_Disclosures", {"EPD", "Ingredients"}, "EPD-certified products registered for India (International EPD System, 457 EPDs), the LEED v4.1 product disclosure programmes (EPD, HPD, Declare, C2C, CSR, FSC, GREENGUARD/CDPH) with how each is valued, and where to verify them."),
 }
 
 # ── helpers ──────────────────────────────────────────────────────────────────
@@ -80,6 +81,7 @@ REGISTER_HINT = {
     "08": ("sri_register_TEMPLATE.csv", ["Surface", "Roof / non-roof", "Slope (low / steep)", "Area m2", "Treatment", "SRI", "Test standard / report ref"]),
     "09": ("refrigerant_insulation_register_TEMPLATE.csv", ["Equipment / insulation", "Refrigerant or blowing agent", "Capacity kW", "Charge kg", "CFC/HCFC free (Y/N)", "HFC free (Y/N)", "Spec sheet ref"]),
     "10": ("fixture_register_TEMPLATE.csv", ["Fixture type", "Make / model", "Flow at 3 bar (LPM or LPF)", "Quantity", "Cut-sheet ref"]),
+    "14": ("epd_and_disclosure_register_TEMPLATE.csv", ["Product", "Manufacturer", "Material group", "LEED credit (MR c2 / MR c3 / MR c4)", "Disclosure type", "EPD / HPD / certificate no.", "Programme operator / registry", "Valid until", "Invoice date", "Permanently installed (Y/N)", "Registry link"]),
     "11": ("glazing_register_TEMPLATE.csv", ["Location / facade", "Product", "Configuration", "VLT %", "SHGC", "U-value W/m2K", "Data sheet ref"]),
 }
 
@@ -112,6 +114,8 @@ def build_library():
     write_csv(os.path.join(folder("10"), "igbc_nb_v3_fixture_baseline.csv"), D.FIXTURE_COLS, D.FIXTURES)
     write_csv(os.path.join(folder("11"), "glazing_products.csv"), D.GLAZING_COLS, D.GLAZING)
     write_csv(os.path.join(folder("12"), "edge_material_measures.csv"), ["Code", "Measure", "What is entered"], D.EDGE_MEMS)
+    write_csv(os.path.join(folder("14"), "leed_product_disclosure_programmes.csv"), D.DISC_COLS, D.DISC)
+    write_csv(os.path.join(folder("14"), "epd_and_disclosure_registries.csv"), D.EPD_REGISTRY_COLS, D.EPD_REGISTRY)
     write_csv(os.path.join(HERE, "sources.csv"), ["Document", "URL", "Use in this build"], D.SOURCES)
 
     for key, (name, topics, blurb) in FOLDERS.items():
@@ -729,6 +733,89 @@ def sheet_checklist(wb):
             ws.cell(row=r, column=j).fill = FILL_INPUT
 
 
+EPD_CSV = os.path.join(HERE, "14_EPD_and_Product_Disclosures", "epd_india_international_epd_system.csv")
+
+
+def load_epd_india():
+    if not os.path.exists(EPD_CSV):
+        return [], []
+    with open(EPD_CSV, encoding="utf-8-sig") as f:
+        rows = list(csv.reader(f))
+    return rows[0], rows[1:]
+
+
+DISC_TYPES = [  # credit, disclosure type, LEED v4.1 value (SOURCE-REPORTED, confirm against USGBC text)
+    ("MR c2", "Product-specific Type III EPD - externally verified", 1.5),
+    ("MR c2", "Product-specific Type III EPD - internal critical review", 1),
+    ("MR c2", "Industry-wide (sector) EPD", 1),
+    ("MR c2", "Critically reviewed LCA (ISO 14044)", 1),
+    ("MR c3", "Corporate sustainability report - self-declared", 1),
+    ("MR c3", "Corporate sustainability report - third-party verified", 1.5),
+    ("MR c4", "HPD v2 - third-party verified", 1.5),
+    ("MR c4", "HPD v2 - self-published", 1),
+    ("MR c4", "Declare label", 1),
+    ("MR c4", "Cradle to Cradle Certified / Material Health certificate", 1),
+    ("-", "None / not compliant", 0),
+]
+
+
+def sheet_epd_mir(wb):
+    ws = wb.create_sheet("10 LEED EPD-MIR Calc")
+    title(ws, "10. LEED v4.1 BPDO Option 1 counts - MR c2 EPD, MR c3 Sourcing, MR c4 Material Ingredients",
+          "Enter permanently installed products. Each credit's Option 1 needs the target product count from enough manufacturers. Valuations are SOURCE-REPORTED: confirm with the USGBC credit text for your registration.")
+    cols = ["Product", "Manufacturer", "Material group", "Credit", "Disclosure type", "EPD / HPD / cert. no.", "Valid until", "Invoice date",
+            "Permanently installed?", "LEED value", "Valid at purchase?", "Counted value", "Manufacturer key"]
+    widths = [30, 26, 22, 9, 44, 22, 12, 12, 11, 9, 11, 10, 2]
+    for j, h in enumerate(cols, 1):
+        c = ws.cell(row=4, column=j, value=h)
+        c.font, c.fill, c.border, c.alignment = F_HEAD, FILL_HEAD, BORDER, CENTER
+        ws.column_dimensions[get_column_letter(j)].width = widths[j - 1]
+    ws.column_dimensions["M"].hidden = True
+    n = 80
+    e = 4 + n
+    dt = DataValidation(type="list", formula1="=DiscType", allow_blank=True)
+    yn = DataValidation(type="list", formula1='"Y,N"', allow_blank=True)
+    for d in (dt, yn):
+        ws.add_data_validation(d)
+    for r in range(5, e + 1):
+        ws.cell(row=r, column=4, value=f'=IF(E{r}="","",IFERROR(INDEX(DiscCredit,MATCH(E{r},DiscType,0)),""))')
+        ws.cell(row=r, column=10, value=f'=IF(E{r}="","",IFERROR(INDEX(DiscValue,MATCH(E{r},DiscType,0)),0))')
+        ws.cell(row=r, column=11, value=f'=IF(E{r}="","",IF(OR(G{r}="",H{r}=""),"Dates missing",IF(G{r}>=H{r},"Yes","No")))')
+        ws.cell(row=r, column=12, value=f'=IF(AND(J{r}<>"",K{r}="Yes",I{r}="Y"),J{r},0)')
+        ws.cell(row=r, column=13, value=f'=IF(L{r}>0,D{r}&"|"&LOWER(TRIM(B{r})),"")')
+        for j in range(1, 14):
+            c = ws.cell(row=r, column=j)
+            c.border, c.font = BORDER, F_DATA
+            c.fill = FILL_CALC if j in (4, 10, 11, 12, 13) else FILL_INPUT
+        for j in (7, 8):
+            ws.cell(row=r, column=j).number_format = "yyyy-mm-dd"
+        dt.add(f"E{r}")
+        yn.add(f"I{r}")
+    top = e + 2
+    hdr = ["Credit (Option 1)", "Target valued products", "Target manufacturers", "Valued products", "Distinct manufacturers", "Option 1 met?"]
+    for j, h in enumerate(hdr, 1):
+        c = ws.cell(row=top, column=j, value=h)
+        c.font, c.fill, c.border, c.alignment = F_HEAD, FILL_HEAD, BORDER, CENTER
+    for i, cr in enumerate(["MR c2", "MR c3", "MR c4"]):
+        r = top + 1 + i
+        vals = [cr, 20, 5,
+                f'=SUMIFS(L5:L{e},D5:D{e},A{r})',
+                f'=SUMPRODUCT((M5:M{e}<>"")*(LEFT(M5:M{e},5)=A{r})/COUNTIF(M5:M{e},M5:M{e}&""))',
+                f'=IF(AND(D{r}>=B{r},E{r}>=C{r}),"Yes","No")']
+        for j, v in enumerate(vals, 1):
+            c = ws.cell(row=r, column=j, value=v)
+            c.border, c.font = BORDER, F_BODY
+            c.fill = FILL_INPUT if j in (2, 3) else FILL_CALC
+            if j == 4:
+                c.number_format = "0.0"
+            if j == 5:
+                c.number_format = "0"
+    note = ws.cell(row=top + 5, column=1, value="Targets: 20 products from 5 manufacturers is the BD+C figure reported by guides; CI and Core & Shell use 10 products. "
+                   "MR c3 and MR c4 manufacturer counts are VERIFY. Option 2 (optimisation, by cost) is not calculated here.")
+    note.font = Font(name=FONT, size=11, italic=True)
+    ws.freeze_panes = "A5"
+
+
 def ref_sheet(wb, name, heading, cols, rows, widths, sub=None):
     ws = wb.create_sheet(name)
     title(ws, heading, sub)
@@ -748,6 +835,7 @@ def build_workbook(path):
     sheet_refrigerant(wb)
     sheet_griha19(wb)
     sheet_checklist(wb)
+    sheet_epd_mir(wb)
     ref_sheet(wb, "R1 Criteria", "R1. Credit requirements (all systems)", D.CRITERIA_COLS, D.CRITERIA, [16, 14, 26, 16, 60, 30, 34, 34, 30, 16, 16])
     ref_sheet(wb, "R2 VOC Limits", "R2. VOC limits (the lookup key is what you pick on sheets 2 and 4)", D.VOC_COLS, D.VOC_LIMITS, [62, 18, 16, 34, 12, 40, 18, 16])
     n = len(D.VOC_LIMITS)
@@ -772,6 +860,22 @@ def build_workbook(path):
     ref_sheet(wb, "R10 BIS Standards", "R10. BIS standards referenced", D.BIS_COLS, D.BIS, [18, 56, 40, 14])
     ref_sheet(wb, "R11 EDGE MEMs", "R11. EDGE v3 material measures", ["Code", "Measure", "What is entered"], D.EDGE_MEMS, [10, 34, 70])
     ref_sheet(wb, "R12 Glazing", "R12. Glazing product data", D.GLAZING_COLS, D.GLAZING, [34, 24, 24, 8, 8, 12, 18, 40, 16])
+    hdr, epd = load_epd_india()
+    if epd:
+        ref_sheet(wb, "R14 EPD India", f"R14. EPD-certified products registered for India - International EPD System ({len(epd)} EPDs)", hdr, epd,
+                  [24, 40, 30, 20, 14, 10, 20, 12, 12, 22, 36, 40, 14],
+                  "Metadata from environdec.com/library?c=IN on the build date. Download the EPD PDF from the link and check validity on the purchase date.")
+    ref_sheet(wb, "R15 Disclosure Programmes", "R15. LEED v4.1 product disclosure programmes and how they are valued", D.DISC_COLS, D.DISC, [34, 22, 20, 40, 34, 40, 30, 26, 16])
+    dts = [[c, t, v] for c, t, v in DISC_TYPES]
+    ws15 = wb["R15 Disclosure Programmes"]
+    start = 6 + len(D.DISC)
+    ws15.cell(row=start - 1, column=1, value="Lookup used by sheet 10 (credit, disclosure type, LEED value)").font = F_H3
+    table(ws15, start, ["Credit", "Disclosure type", "LEED value"], dts, [34, 22, 20], freeze=False)
+    add_name(wb, "DiscCredit", f"'R15 Disclosure Programmes'!$A${start + 1}:$A${start + len(dts)}")
+    add_name(wb, "DiscType", f"'R15 Disclosure Programmes'!$B${start + 1}:$B${start + len(dts)}")
+    add_name(wb, "DiscValue", f"'R15 Disclosure Programmes'!$C${start + 1}:$C${start + len(dts)}")
+    ws15.auto_filter.ref = f"A4:I{4 + len(D.DISC)}"
+    ref_sheet(wb, "R16 EPD Registries", "R16. EPD and disclosure registries - where to verify", D.EPD_REGISTRY_COLS, D.EPD_REGISTRY, [36, 60, 44, 34, 30])
     ref_sheet(wb, "R13 Sources", "R13. Source documents", ["Document", "URL", "Use in this build"], D.SOURCES, [44, 80, 50])
     sheet_lists(wb)
     # sheet index on the read-me

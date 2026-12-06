@@ -455,3 +455,88 @@ SOURCES = [
     ["SCAQMD Rule 1168 (amended 4 Nov 2022)", "https://www.aqmd.gov/docs/default-source/rule-book/reg-xi/rule-1168.pdf", "Read; Table 1 limits added"],
     ["GHG Protocol GWP values v2.0 (Aug 2024)", "https://ghgprotocol.org/sites/default/files/2024-08/Global-Warming-Potential-Values%20(August%202024).pdf", "Bundled in this repository (src/data/packs)"],
 ]
+
+
+# ── LEED product disclosure programmes (EPD, ingredients, sourcing) ─────────
+# Valuations are LEED v4.1 BD+C as reported by secondary guides (OneClickLCA, LEEDuser, Green Badger, HPDC); confirm against the USGBC
+# credit language and addenda in force for the project's registration date.
+DISC_COLS = ["Programme / label", "Type", "LEED v4.1 credit", "How LEED values it (v4.1, SOURCE-REPORTED)", "Who operates it / registry",
+             "How to verify a product", "India coverage", "Also useful for", "Status"]
+DISC = [
+    ["EPD - product-specific Type III (ISO 14025, EN 15804 / ISO 21930)", "Environmental Product Declaration", "MR c2 Option 1",
+     "1.5 products when third-party (externally) verified; 1 product if only internally critically reviewed",
+     "Programme operators: International EPD System (EPD-IES), IBU, UL Environment, ASTM, NSF, SCS, Smart EPD, EPD Norge, others",
+     "Open the registry page and check the EPD number, owner, product, scope (cradle-to-gate minimum) and validity date",
+     "Strong: 450+ India EPDs on the International EPD System (folder file epd_india_international_epd_system.csv)",
+     "IGBC/GRIHA innovation, GRIHA v6 LCA, EDGE custom materials, One Click LCA / EC3 embodied carbon", SR],
+    ["EPD - industry-wide (sector) Type III", "Environmental Product Declaration", "MR c2 Option 1", "1 product",
+     "Trade associations through a programme operator", "Check that the manufacturer is listed as a participant in the sector EPD",
+     "Limited for India", "Embodied carbon baselines", SR],
+    ["Critically reviewed LCA (ISO 14044)", "Life-cycle assessment", "MR c2 Option 1", "1 product (cradle-to-gate minimum, publicly available)",
+     "Manufacturer", "Ask for the LCA report and the critical-review statement", "Some Indian manufacturers", "-", SR],
+    ["Embodied carbon / LCA optimisation", "Optimisation report or action plan", "MR c2 Option 2",
+     "By cost; products with a compliant optimisation report or action plan. Read the current credit text for the valuation", "Manufacturer",
+     "Ask for the optimisation report / action plan referenced to the EPD", "Rare", "-", VF],
+    ["Health Product Declaration (HPD v2.x)", "Material ingredient disclosure", "MR c4 Option 1",
+     "1 product; 1.5 products when third-party verified. Expired HPD v1.0 does not count", "HPD Collaborative - hpdrepository.hpd-collaborative.org",
+     "Search the HPD Public Repository by manufacturer / product; check version, disclosure threshold (100 or 1000 ppm) and expiry",
+     "Few Indian manufacturers; many multinational brands sold in India", "WELL X06 / X07 (materials transparency)", SR],
+    ["Declare label (ILFI)", "Material ingredient disclosure", "MR c4 Option 1 (and Option 2 per level)",
+     "Counts as ingredient reporting; LBC Red List Free / Compliant levels may also count toward optimisation. Confirm level valuation",
+     "International Living Future Institute - declare.living-future.org", "Search the Declare database; check label expiry and level",
+     "Few Indian manufacturers", "WELL X06 / X07, Living Building Challenge", SR],
+    ["Cradle to Cradle Certified (v3 / v4)", "Multi-attribute certification", "MR c4 Option 1 (Material Health certificate), MR c3/c4 Option 2",
+     "Counts for ingredient reporting; Silver or higher reported at 1.5 products in some guides. Confirm against USGBC text",
+     "Cradle to Cradle Products Innovation Institute - c2ccertified.org/certified-products", "Search the C2C registry; download the certificate and check expiry and level",
+     "Few Indian manufacturers", "WELL X06 / X07", SR],
+    ["GreenScreen for Safer Chemicals / Chemical Hazard Assessment", "Chemical hazard assessment", "MR c4 Option 2 (optimisation)",
+     "Products with GreenScreen benchmarked ingredients; read the current credit text", "Clean Production Action", "Ask the manufacturer for the GreenScreen report",
+     "Rare", "-", VF],
+    ["Corporate Sustainability Report (GRI, UN Global Compact, ISO 26000, OECD)", "Raw material sourcing / extraction report", "MR c3 Option 1",
+     "1 product (self-declared); 1.5 when third-party verified", "Manufacturer", "Check the report covers the manufacturer's raw-material extraction and is current",
+     "Common for large Indian manufacturers (BRSR / sustainability reports)", "ESG / BRSR", SR],
+    ["FSC (Chain of Custody)", "Responsible wood sourcing", "MR c3 Option 2", "Valued by cost (leadership extraction practices)",
+     "Forest Stewardship Council - info.fsc.org", "Search the FSC certificate database by certificate code; COC code must appear on the invoice",
+     "Many Indian plywood / furniture / paper suppliers", "IGBC certified wood, GRIHA", SR],
+    ["Recycled content (ISO 14021)", "Self-declared / verified claim", "MR c3 Option 2", "Valued by cost: post-consumer + 1/2 pre-consumer",
+     "Manufacturer", "Manufacturer letter or EPD stating pre/post split", "Common", "IGBC BMR 1.3, GRIHA", SR],
+    ["Extended producer responsibility / take-back", "Sourcing", "MR c3 Option 2", "Valued by cost at 50%", "Manufacturer",
+     "Take-back programme document", "Limited", "-", SR],
+    ["UL GREENGUARD / GREENGUARD Gold", "Low-emitting (VOC emissions) certification", "EQ c2 Low-Emitting Materials (not MR)",
+     "Emissions testing per CDPH Standard Method v1.2", "UL Solutions - spot.ul.com (SPOT database)", "Search UL SPOT; keep the certificate PDF with expiry",
+     "Many multinational and some Indian brands", "IGBC / GRIHA low-emitting interiors, WELL X06", SR],
+    ["CDPH Standard Method v1.2 compliant test report", "VOC emissions test", "EQ c2 Low-Emitting Materials", "Required evaluation for most categories",
+     "Accredited labs (UL, SCS Indoor Advantage, Eurofins Indoor Air Comfort Gold etc.)", "Test report naming CDPH v1.2-2017 and the exposure scenario",
+     "Mostly multinational brands", "WELL X06", SR],
+    ["UL ECOLOGO / UL 2818 / UL 2768", "Multi-attribute ecolabel / emissions", "EQ c2 (emissions), MR (some categories)", "As per category", "UL Solutions - spot.ul.com",
+     "Search UL SPOT", "Some", "-", SR],
+    ["GreenPro (CII)", "Type-1 ecolabel (India)", "Not a LEED credit route; use for IGBC BMR 4 / GRIHA", "-", "CII-GBC - ciigreenpro.com",
+     "Use tools/greenpro_check.py or the directory", "India-wide", "IGBC, GRIHA", SR],
+]
+
+EPD_REGISTRY_COLS = ["Registry", "URL", "What it holds", "Machine-readable?", "Used in this build"]
+EPD_REGISTRY = [
+    ["International EPD System (EPD-IES, Sweden)", "https://www.environdec.com/library", "Largest set of India EPDs (filter country = India)", "Public search pages; scraped by tools/epd_library.py", "Yes - 457 India EPDs"],
+    ["IBU (Institut Bauen und Umwelt, Germany)", "https://ibu-epd.com/en/published-epds/", "European building-product EPDs; some multinational brands sold in India", "Search page (JavaScript)", "Lookup source only"],
+    ["UL Environment / UL SPOT", "https://spot.ul.com", "UL EPDs, GREENGUARD, ECOLOGO", "Blocks automated access", "Lookup source only"],
+    ["ASTM International EPD programme", "https://www.astm.org/products-services/certification/environmental-product-declarations.html", "North American EPDs", "Blocks automated access", "Lookup source only"],
+    ["NSF Sustainability EPDs", "https://info.nsf.org/Certified/Sustain/", "EPDs and sustainability certifications", "Public listing", "Lookup source only"],
+    ["SCS Global Services", "https://www.scsglobalservices.com/certified-green-products-guide", "EPDs, Indoor Advantage, recycled content certification", "Search page", "Lookup source only"],
+    ["Smart EPD", "https://www.smartepd.com", "Digital EPDs, growing India content", "Not reachable from this build", "Lookup source only"],
+    ["EC3 (Building Transparency)", "https://buildingtransparency.org/ec3", "Aggregates EPDs from many programmes incl. EPD-IES; embodied-carbon comparison", "Free account + API key needed", "Recommended for embodied-carbon comparison"],
+    ["ECO Platform", "https://www.eco-platform.org", "Umbrella of European programme operators; ECO Portal data", "Not reachable from this build", "Lookup source only"],
+    ["HPD Public Repository", "https://hpdrepository.hpd-collaborative.org", "Health Product Declarations", "SharePoint search; no anonymous query API", "Lookup source only"],
+    ["Declare (ILFI)", "https://declare.living-future.org", "Declare ingredient labels", "Search page (JavaScript)", "Lookup source only"],
+    ["Cradle to Cradle Certified registry", "https://c2ccertified.org/certified-products", "C2C certificates", "Search page (JavaScript)", "Lookup source only"],
+    ["FSC certificate database", "https://info.fsc.org", "FSC CoC / FM certificates by code", "Search page", "Lookup source only"],
+    ["mindful MATERIALS", "https://www.mindfulmaterials.com", "Free product library aggregating EPD/HPD/Declare/C2C", "Search page", "Lookup source only"],
+]
+
+SOURCES += [
+    ["International EPD System - EPD Library (country = India)", "https://www.environdec.com/library?c=IN", "457 India EPDs listed in folder 14 (metadata only; download each EPD PDF from the link)"],
+    ["OneClickLCA help - LEED v4.1 BD+C MRc2 EPD credit", "https://help.oneclicklca.com/en/articles/275688-leed-v4-1-bd-c-mrc2-building-product-disclosure-and-optimization-bdpo-epd-credit-international-north-america", "EPD valuation (1.5 / 1); note on v4.1 internal-review wording"],
+    ["LEEDuser - LEED v4.1 MRc2", "https://leeduser.buildinggreen.com/credit/Hospitality-NC-v4.1/MRc2", "EPD credit valuation"],
+    ["Glass Magazine - Deciphering LEED credits: EPDs", "https://glassmagazine.com/blog/2022/deciphering-leed-credits-environmental-product-declarations", "Industry-wide vs product-specific valuation"],
+    ["HPDC - LEED v4.1 and HPDs", "https://hpdc.freshdesk.com/support/solutions/articles/8000079154", "HPD 1.5x for third-party verification; v1.0 expired"],
+    ["Green Badger - LEED Guide to EPD and MIR Options 1-2", "https://getgreenbadger.com/wp-content/uploads/2024/04/LEED-Guide-to-EPD-and-MIR-Options-1-2.pdf", "Product-count thresholds"],
+]

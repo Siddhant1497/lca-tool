@@ -24,6 +24,8 @@ Reference library and submission workbook for material credits in IGBC, GRIHA, E
 | `10_Water_Fixtures` | IGBC baseline flow rates |
 | `11_Glazing` | VLT, SHGC and U-value data |
 | `12_EDGE_and_Embodied_Carbon` | EDGE MEM01-MEM11, LEED product disclosure credits |
+| `13_Submission_Templates` | Submission workbook and declaration letter templates |
+| `14_EPD_and_Product_Disclosures` | 457 EPD-certified products registered for India (International EPD System), LEED v4.1 disclosure programmes (EPD, HPD, Declare, C2C, CSR, FSC, GREENGUARD/CDPH) with valuations, registries to verify, EPD register template |
 
 ## Status of each row
 
@@ -38,11 +40,17 @@ Reference library and submission workbook for material credits in IGBC, GRIHA, E
 python3 material-database/build_database.py
 ```
 
-Data lives in `seed_data.py`. Re-running overwrites the generated files, so work in a copy of the workbook.
+Data lives in `seed_data.py`. Refresh the India EPD list first (about 1 minute):
+
+```bash
+python3 material-database/tools/epd_library.py --country IN --out material-database/14_EPD_and_Product_Disclosures/epd_india_international_epd_system.csv
+```
+
+`--query cement` narrows the search; `--country` takes other ISO codes (AE, GB, DE...). Re-running overwrites the generated files, so work in a copy of the workbook.
 
 ## Gaps
 
-Manufacturers' data sheets and the USGBC credit library were not reachable from the build environment. The GreenPro list is a set of leads. SCAQMD 1113 and 1168 limits are now included. ECSBC/ECBC envelope limits are not included.
+Manufacturers' data sheets and the USGBC credit library were not reachable from the build environment. The GreenPro list is a set of leads. SCAQMD 1113 and 1168 limits are now included. ECSBC/ECBC envelope limits are not included. EPDs come from the International EPD System only; HPD, Declare, C2C and UL SPOT have no public query interface, so R16 lists them as lookup sources. Indian EPDs on other programmes (IBU, UL, Smart EPD) are not in the list. LEED v4.1 disclosure valuations come from secondary guides (OneClickLCA, LEEDuser, HPDC, Green Badger) and are marked SOURCE-REPORTED.
 
 ## Checking products against GreenPro (live)
 
@@ -59,3 +67,10 @@ several certified products and is flagged "Check manually"; use the full product
 The site gives validity as month and year, so the script treats it as valid to month end. Download the
 certificate PDF from the detail page for the submission file. Answers are cached in `local_only/`
 (not committed, per the directory's terms).
+
+## LEED EPD / ingredient / sourcing counts
+
+Workbook sheet `10 LEED EPD-MIR Calc`: enter permanently installed products, pick the disclosure type, and give the EPD/HPD validity and invoice date.
+It values each product (1.5 for externally verified product-specific EPDs and third-party verified HPDs, 1 for others), drops expired
+or non-permanent items, and counts valued products and distinct manufacturers for MR c2, MR c3 and MR c4 Option 1 (target 20 from 5
+for BD+C; change to 10 for CI/C&S). Sheet `R14 EPD India` is the India EPD list with download links.
