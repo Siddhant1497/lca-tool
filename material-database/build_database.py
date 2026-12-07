@@ -21,6 +21,7 @@ from openpyxl.formatting.rule import CellIsRule, FormulaRule
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import seed_data as D  # noqa: E402
+import manufacturer_data as M  # noqa: E402
 
 BUILD_DATE = date.today().isoformat()
 
@@ -39,7 +40,8 @@ FOLDERS = {
     "11": ("11_Glazing", None, "Glazing performance data (VLT, SHGC, U-value) for energy-model and envelope submissions."),
     "12": ("12_EDGE_and_Embodied_Carbon", {"Embodied carbon", "EPD", "Ingredients", "Recycled content / responsible sourcing"}, "EDGE material measures (MEM01-MEM11) and LEED product disclosure credits."),
     "13": ("13_Submission_Templates", None, "The submission workbook and declaration letter templates."),
-    "14": ("14_EPD_and_Product_Disclosures", {"EPD", "Ingredients"}, "EPD-certified products registered for India (International EPD System, 457 EPDs), the LEED v4.1 product disclosure programmes (EPD, HPD, Declare, C2C, CSR, FSC, GREENGUARD/CDPH) with how each is valued, and where to verify them."),
+    "14": ("14_EPD_and_Product_Disclosures", {"EPD", "Ingredients"}, "EPD-certified products registered for India (International EPD System, 457 EPDs), the LEED v4.1 product disclosure programmes (EPD, HPD, Declare, C2C, CSR, FSC, GREENGUARD/CDPH) with how each is valued, and where to verify them. Also every EPD on the International EPD System owned by brands sold in India (India / Asia / ME / global plants first; other regions in a separate file)."),
+    "15": ("15_Manufacturer_Product_Data", None, "Product-level green data from manufacturers' own documents (TDS, PIS, EPD, product pages) for the brands most used in India: VOC, recycled content, fly ash / slag share, SRI, glazing values, flow rates, formaldehyde class, NRC / LR. Every value carries its source link and a status (SOURCE-REPORTED, CLAIM-ONLY, VERIFY). Also how many GreenPro listings each brand has."),
 }
 
 # ── helpers ──────────────────────────────────────────────────────────────────
@@ -116,6 +118,25 @@ def build_library():
     write_csv(os.path.join(folder("12"), "edge_material_measures.csv"), ["Code", "Measure", "What is entered"], D.EDGE_MEMS)
     write_csv(os.path.join(folder("14"), "leed_product_disclosure_programmes.csv"), D.DISC_COLS, D.DISC)
     write_csv(os.path.join(folder("14"), "epd_and_disclosure_registries.csv"), D.EPD_REGISTRY_COLS, D.EPD_REGISTRY)
+    mcats = {
+        "paints_coatings_voc.csv": ("Paint", "Primer", "Wood finish", "Roof coating", "Floor coating"),
+        "adhesives_sealants_chemicals.csv": ("Adhesive", "Sealant", "Waterproofing", "Tile adhesive", "Grout", "Construction chemical", "ETICS"),
+        "cement_concrete_blocks.csv": ("Cement", "Concrete", "RMC", "Block", "AAC", "GGBS"),
+        "steel_metals.csv": ("Steel", "Rebar", "Aluminium", "Metal"),
+        "glass.csv": ("Glass",),
+        "gypsum_ceilings_insulation.csv": ("Gypsum", "Ceiling", "Insulation", "Board"),
+        "tiles_flooring_roofing.csv": ("Tile", "Flooring", "Carpet", "Roof", "Paver"),
+        "water_fixtures.csv": ("Fixture", "Faucet", "WC", "Urinal", "Shower", "Tap", "Sanitary", "Health faucet"),
+        "wood_panels_furniture.csv": ("Wood", "Ply", "Panel", "Laminate", "Furniture", "MDF", "Particle"),
+    }
+    used = set()
+    for name, keys in mcats.items():
+        rows = [r for r in M.MFR if any(r[0].lower().startswith(k.lower()) for k in keys) and id(r) not in used]
+        used.update(id(r) for r in rows)
+        write_csv(os.path.join(folder("15"), name), M.MFR_COLS, rows)
+    rest = [r for r in M.MFR if id(r) not in used]
+    write_csv(os.path.join(folder("15"), "other_products.csv"), M.MFR_COLS, rest)
+    write_csv(os.path.join(folder("15"), "all_manufacturer_product_data.csv"), M.MFR_COLS, M.MFR)
     write_csv(os.path.join(HERE, "sources.csv"), ["Document", "URL", "Use in this build"], D.SOURCES)
 
     for key, (name, topics, blurb) in FOLDERS.items():
@@ -831,6 +852,32 @@ def sheet_epd_mir(wb):
     ws.freeze_panes = "A5"
 
 
+def add_expiry_col(ws, hdr, n):
+    """Adds an 'Expiry watch (today)' formula column after the last column, keyed on the 'Valid until' column."""
+    vcol = get_column_letter(hdr.index("Valid until") + 1)
+    ncol = len(hdr) + 1
+    h = ws.cell(row=4, column=ncol, value="Expiry watch (today)")
+    h.font, h.fill, h.border, h.alignment = F_HEAD, FILL_HEAD, BORDER, CENTER
+    ws.column_dimensions[get_column_letter(ncol)].width = 26
+    for r in range(5, 5 + n):
+        c = ws.cell(row=r, column=ncol, value=EXPIRY.format(v=f"IF(ISNUMBER({vcol}{r}),{vcol}{r},IFERROR(DATEVALUE({vcol}{r}),\"\"))"))
+        c.font, c.border, c.fill = F_DATA, BORDER, FILL_CALC
+    expiry_colours(ws, f"{get_column_letter(ncol)}5:{get_column_letter(ncol)}{4 + n}")
+    ws.auto_filter.ref = f"A4:{get_column_letter(ncol)}{4 + n}"
+
+
+def load_csv(path):
+    if not os.path.exists(path):
+        return [], []
+    with open(path, encoding="utf-8-sig") as f:
+        rows = list(csv.reader(f))
+    return (rows[0], rows[1:]) if rows else ([], [])
+
+
+BRAND_EPD_CSV = os.path.join(HERE, "14_EPD_and_Product_Disclosures", "epd_brands_sold_in_india.csv")
+GP_COUNTS_CSV = os.path.join(HERE, "15_Manufacturer_Product_Data", "greenpro_listing_counts_by_brand.csv")
+
+
 def ref_sheet(wb, name, heading, cols, rows, widths, sub=None):
     ws = wb.create_sheet(name)
     title(ws, heading, sub)
@@ -880,17 +927,7 @@ def build_workbook(path):
         ref_sheet(wb, "R14 EPD India", f"R14. EPD-certified products registered for India - International EPD System ({len(epd)} EPDs)", hdr, epd,
                   ([24, 40, 30, 20, 14, 10, 20, 12, 12, 22, 36, 40, 26, 10, 12, 40] + [14] * 10)[:len(hdr)],
                   "Metadata from environdec.com/library?c=IN. Last column recalculates against today; run tools/recheck_validity.py to recheck expired ones on the registry.")
-        ws14 = wb["R14 EPD India"]
-        vcol = get_column_letter(hdr.index("Valid until") + 1)
-        ncol = len(hdr) + 1
-        h = ws14.cell(row=4, column=ncol, value="Expiry watch (today)")
-        h.font, h.fill, h.border, h.alignment = F_HEAD, FILL_HEAD, BORDER, CENTER
-        ws14.column_dimensions[get_column_letter(ncol)].width = 26
-        for r in range(5, 5 + len(epd)):
-            c = ws14.cell(row=r, column=ncol, value=EXPIRY.format(v=f"IF(ISNUMBER({vcol}{r}),{vcol}{r},IFERROR(DATEVALUE({vcol}{r}),\"\"))"))
-            c.font, c.border, c.fill = F_DATA, BORDER, FILL_CALC
-        expiry_colours(ws14, f"{get_column_letter(ncol)}5:{get_column_letter(ncol)}{4 + len(epd)}")
-        ws14.auto_filter.ref = f"A4:{get_column_letter(ncol)}{4 + len(epd)}"
+        add_expiry_col(wb["R14 EPD India"], hdr, len(epd))
     ref_sheet(wb, "R15 Disclosure Programmes", "R15. LEED v4.1 product disclosure programmes and how they are valued", D.DISC_COLS, D.DISC, [34, 22, 20, 40, 34, 40, 30, 26, 16])
     dts = [[c, t, v] for c, t, v in DISC_TYPES]
     ws15 = wb["R15 Disclosure Programmes"]
@@ -902,6 +939,21 @@ def build_workbook(path):
     add_name(wb, "DiscValue", f"'R15 Disclosure Programmes'!$C${start + 1}:$C${start + len(dts)}")
     ws15.auto_filter.ref = f"A4:I{4 + len(D.DISC)}"
     ref_sheet(wb, "R16 EPD Registries", "R16. EPD and disclosure registries - where to verify", D.EPD_REGISTRY_COLS, D.EPD_REGISTRY, [36, 60, 44, 34, 30])
+    ws17 = ref_sheet(wb, "R17 Manufacturer Data", f"R17. Manufacturer product data for the main Indian brands ({len(M.MFR)} values)", M.MFR_COLS, M.MFR,
+                     [24, 22, 40, 18, 34, 32, 34, 50, 14, 18, 44],
+                     "From manufacturers' own TDS / PIS / EPD / product pages. CLAIM-ONLY = no number published: ask for the test report. Attach the current document for the product supplied.")
+    ws17.auto_filter.ref = f"A4:K{4 + len(M.MFR)}"
+    bh, be = load_csv(BRAND_EPD_CSV)
+    if be:
+        ws18 = ref_sheet(wb, "R18 Brand EPDs", f"R18. EPDs of brands sold in India - India, Asia / Middle East and global plants ({len(be)} EPDs)", bh, be,
+                         ([16, 20, 24, 44, 34, 20, 14, 10, 20, 12, 12, 22, 36, 40, 16, 10, 16] + [14] * 10)[:len(bh)],
+                         "International EPD System, matched on the EPD owner. An EPD counts for LEED only for the plant / product actually supplied: check the plant on the EPD. Other regions: 14_EPD_and_Product_Disclosures/epd_brands_sold_in_india_other_regions.csv")
+        add_expiry_col(ws18, bh, len(be))
+    gh, ge = load_csv(GP_COUNTS_CSV)
+    if ge:
+        ref_sheet(wb, "R19 GreenPro by Brand", "R19. GreenPro-certified listings per brand (counts)", gh, ge,
+                  [{"Brand": 26, "Brand category": 20, "GreenPro manufacturer entries": 60, "Note": 70}.get(h, 13) for h in gh],
+                  "Counts from ciigreenpro.com (products-by-manufacturer pages). The product list itself stays in local_only/ (directory terms: individual use). Run tools/greenpro_brands.py to refresh.")
     ref_sheet(wb, "R13 Sources", "R13. Source documents", ["Document", "URL", "Use in this build"], D.SOURCES, [44, 80, 50])
     sheet_lists(wb)
     # sheet index on the read-me

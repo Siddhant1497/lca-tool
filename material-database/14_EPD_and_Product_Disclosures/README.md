@@ -1,6 +1,6 @@
 # 14 EPD and Product Disclosures
 
-EPD-certified products registered for India (International EPD System, 457 EPDs), the LEED v4.1 product disclosure programmes (EPD, HPD, Declare, C2C, CSR, FSC, GREENGUARD/CDPH) with how each is valued, and where to verify them.
+EPD-certified products registered for India (International EPD System, 457 EPDs), the LEED v4.1 product disclosure programmes (EPD, HPD, Declare, C2C, CSR, FSC, GREENGUARD/CDPH) with how each is valued, and where to verify them. Also every EPD on the International EPD System owned by brands sold in India (India / Asia / ME / global plants first; other regions in a separate file).
 
 ## Files
 
@@ -8,6 +8,8 @@ EPD-certified products registered for India (International EPD System, 457 EPDs)
 - `credit_requirements.csv`
 - `epd_and_disclosure_register_TEMPLATE.csv`
 - `epd_and_disclosure_registries.csv`
+- `epd_brands_sold_in_india.csv`
+- `epd_brands_sold_in_india_other_regions.csv`
 - `epd_india_expired_archive.csv`
 - `epd_india_international_epd_system.csv`
 - `leed_product_disclosure_programmes.csv`

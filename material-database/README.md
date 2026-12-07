@@ -25,7 +25,8 @@ Reference library and submission workbook for material credits in IGBC, GRIHA, E
 | `11_Glazing` | VLT, SHGC and U-value data |
 | `12_EDGE_and_Embodied_Carbon` | EDGE MEM01-MEM11, LEED product disclosure credits |
 | `13_Submission_Templates` | Submission workbook and declaration letter templates |
-| `14_EPD_and_Product_Disclosures` | 457 EPD-certified products registered for India (International EPD System), LEED v4.1 disclosure programmes (EPD, HPD, Declare, C2C, CSR, FSC, GREENGUARD/CDPH) with valuations, registries to verify, EPD register template |
+| `14_EPD_and_Product_Disclosures` | 457 EPD-certified products registered for India (International EPD System), LEED v4.1 disclosure programmes (EPD, HPD, Declare, C2C, CSR, FSC, GREENGUARD/CDPH) with valuations, registries to verify, EPD register template. Also `epd_brands_sold_in_india.csv`: EPDs owned by ~115 brands sold in India from India, Asia, Middle East and global plants (other regions in `..._other_regions.csv`) |
+| `15_Manufacturer_Product_Data` | Product values from manufacturers' own TDS / PIS / EPD / product pages for the main Indian brands (Asian Paints, Berger, Nippon, Nerolac, Pidilite, UltraTech, Tata, JSW, Saint-Gobain, AIS, Armstrong/Knauf, Kajaria, Somany, Jaquar, Kohler, Greenply, Century and more), split by category, each with its source link; GreenPro listing counts per brand |
 
 ## Status of each row
 
@@ -33,6 +34,7 @@ Reference library and submission workbook for material credits in IGBC, GRIHA, E
 - `SOURCE-REPORTED`: seen on a manufacturer, press or directory page. The certificate was not seen. Get it before use.
 - `TYPICAL-RANGE`: a range for the material type. Never submit it as a product value.
 - `VERIFY`: from a secondary source; check the standard or reference guide.
+- `CLAIM-ONLY` (folder 15): the manufacturer states a claim such as "Low VOC" without a number. Ask for the test report.
 
 ## Rebuild
 
@@ -96,3 +98,24 @@ python3 material-database/tools/recheck_validity.py --register path/to/project_t
 - Every change is appended to `validity_check_log.csv` (date, item, old and new validity, result).
 - In the workbook, sheet 10 and sheet R14 have an "Expiry watch (today)" column that turns amber inside the window and red when
   expired; the window is set on sheet 1 (`ExpiryWarnDays`). Sheet 2 already tests validity against the invoice date.
+
+## Brand research (folders 14 and 15)
+
+```bash
+python3 material-database/tools/epd_brands.py --out material-database/14_EPD_and_Product_Disclosures/epd_brands_sold_in_india.csv
+python3 material-database/tools/greenpro_brands.py            # every GreenPro listing of the brands (local_only/, counts in folder 15)
+python3 material-database/tools/tds_harvest.py --urls my_tds_links.csv --out harvested.csv
+```
+
+- `epd_brands.py` searches the International EPD System for each brand and keeps an EPD only when the EPD owner matches the
+  brand as a whole word. Each EPD is tagged with a Region: India, Asia / ME / Global, or Other. For LEED MR c2 the EPD
+  must cover the plant and product actually supplied: a European Saint-Gobain or Holcim EPD does not cover an Indian plant.
+- `greenpro_brands.py` walks the GreenPro directory manufacturer by manufacturer (manufacturer -> categories -> products),
+  so it finds products whose names do not carry the brand. The product list stays in `local_only/` because the directory
+  terms allow individual use only; the per-brand counts are in `15_Manufacturer_Product_Data/greenpro_listing_counts_by_brand.csv`.
+  A manufacturer with an entry but 0 products currently has no live listing (usually lapsed certificates).
+- `tds_harvest.py` downloads TDS / PIS documents and pulls VOC g/L, recycled %, fly ash / slag %, SRI, VLT, SHGC, U-value,
+  flow rate, formaldehyde class, NRC and LR, each with the sentence it came from. Check every value before it goes into
+  `manufacturer_data.py`. Most Indian TDSs say "Low VOC" with no number: those are kept as CLAIM-ONLY.
+- Sites that refused automated downloads from the build environment: jaquar.com (403), tatatiscon.co.in (403),
+  armstrongceilings.com, old.bergerpaints.com. Use their documents by hand.
