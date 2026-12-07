@@ -1,0 +1,12 @@
+﻿Code,Measure,What is entered
+MEM01,Bottom Floor Construction,Embodied carbon per m2 of ground floor slab; insulation via MEM11
+MEM02,Intermediate Floor Construction,Embodied carbon per m2 of upper floor slabs
+MEM03,Floor Finish,Finish layer thickness (excluding screed); predominant + second type if > 10% area
+MEM04,Roof Construction,Roof slab/structure; insulation via MEM09
+MEM05,Exterior Walls,Wall type and thickness; insulation via MEM10
+MEM06,Interior Walls,Wall type and thickness; area from internal wall ratio factor
+MEM07,Window Frames,Frame material
+MEM08,Window Glazing,Glazing type and thickness
+MEM09,Roof Insulation,Insulation material and thickness
+MEM10,Wall Insulation,Insulation material and thickness
+MEM11,Floor Insulation,Insulation material and thickness

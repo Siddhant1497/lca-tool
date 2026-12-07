@@ -1,0 +1,12 @@
+﻿Refrigerant,Type,ODP,GWP AR5,GWP AR6,GRIHA C9 status,Source
+R-22 (HCFC-22),HCFC,0.055,1760,1960,Not allowed (HCFC),Montreal Protocol ODP; IPCC AR5/AR6 GWP
+R-32,HFC,0,677,771,Allowed; HFC (no v2019 HFC-free point),GHG Protocol GWP v2.0 (repo pack)
+R-134a,HFC,0,1300,1530,Allowed; HFC,GHG Protocol GWP v2.0
+R-410A (50% R-32 / 50% R-125),HFC blend,0,1924,2256,Allowed; HFC,Mass-weighted from GHG Protocol GWP v2.0
+R-407C (23/25/52 R-32/125/134a),HFC blend,0,1624,1908,Allowed; HFC,Mass-weighted from GHG Protocol GWP v2.0
+R-404A (44/52/4 R-125/143a/134a),HFC blend,0,3943,4728,Allowed; HFC,Mass-weighted from GHG Protocol GWP v2.0
+R-1234yf,HFO,0,<1,0.501,HFC-free,GHG Protocol GWP v2.0
+R-1234ze(E),HFO,0,<1,1.37,HFC-free,GHG Protocol GWP v2.0
+R-744 (CO2),Natural,0,1,1,HFC-free,GHG Protocol GWP v2.0
+R-717 (ammonia),Natural,0,0,0,HFC-free,Common reference value - verify
+R-290 (propane),Natural (HC),0,~3 (verify),~0.02 (verify),HFC-free,Verify against IPCC AR6 Table 7.SM.7

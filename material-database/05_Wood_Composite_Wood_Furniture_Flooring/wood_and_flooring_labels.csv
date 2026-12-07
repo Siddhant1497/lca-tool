@@ -1,0 +1,8 @@
+﻿Label / certificate,Issued by,Covers,Accepted under (as published),Where to verify,Notes
+GreenPro,CII - Green Products & Services Council,"Type 1 ecolabel for building products, materials and equipment (accredited through GEN GENICES)","IGBC NB v3 (BMR 1.3-1.5, BMR 4, IEQ 5, SSP 6, WC 4), IGBC Homes (MR 3, RHW 5, SD 2), IGBC GI (IM 4, IM 8, IE 10)",ciigreenpro.com product directory (filter by category; check 'valid till'),Certificate must be valid when the product is purchased. Keep the certificate PDF and the invoice together.
+FSC (CoC),Forest Stewardship Council,Certified wood chain of custody,"IGBC BMR 1.5, IGBC Homes MR 5; LEED MR c3",info.fsc.org certificate search,"Record the CoC number and claim (FSC 100%, Mix, Recycled) on the invoice."
+PEFC (CoC),PEFC,Certified wood chain of custody,"IGBC BMR 1.5, IGBC Homes MR 5",pefc.org certificate search,As FSC.
+CRI Green Label Plus,Carpet and Rug Institute,Carpet emissions,"IGBC NB IEQ 5 (carpets), IGBC GI IE 10 (carpets)",carpet-rug.org,Carpet must cover >= 10% of carpet area for the point.
+FloorScore,SCS Global Services / RFCI,Hard-surface flooring emissions,IGBC GI IE 10 (wooden flooring),scsglobalservices.com,-
+BIFMA LEVEL,BIFMA,Furniture sustainability,IGBC GI IM 8 (eco-certified furniture),levelcertified.org,Check the level required in the current IGBC GI text.
+GREENGUARD / GREENGUARD Gold,UL,Product emissions,LEED EQ c2; supporting evidence elsewhere,spot.ul.com,IGBC GI notes it does not prove no-added urea-formaldehyde.

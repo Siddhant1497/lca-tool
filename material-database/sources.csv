@@ -1,0 +1,20 @@
+﻿Document,URL,Use in this build
+IGBC Green New Buildings v3.0 (Fifth Addendum),https://d1owjfc1d3lv0e.cloudfront.net/website-assets/frontend-assets/html_pdfs/IGBC_Green_New_Buildings_Rating_System_(Version_3.0_with_Fifth_Addendum).pdf,Read in full for this build
+IGBC Green Homes v3.0 Abridged Reference Guide,https://d1owjfc1d3lv0e.cloudfront.net/website-assets/frontend-assets/html_pdfs/abridged/IGBC%20Green%20Homes%20Rating%20System%20Ver%203.0.pdf,Read; IGBC has issued Nov 2025 addenda incl. one on green products - check igbc.in/igbcgreenhomes
+IGBC Green Interiors v2 Detailed Reference Guide 2024,https://d1owjfc1d3lv0e.cloudfront.net/website-assets/frontend-assets/html_pdfs/abridged/IGBC_GreenInteriors_Ver_2_Detailed_Reference_Guide_2024.pdf,Read
+GRIHA V.2019 Manual Vol 1,https://www.grihaindia.org/sites/default/files/pdf/Manuals/griha-manual-vol1.pdf,Read
+GRIHA Version 6.0 Manual (Sep 2025),https://grihaindia.org/sites/default/files/2026-01/GRIHA-Version-6-V1_1%20%281%29.pdf,Read
+EDGE User Guide Part 5 - Material Measures v3,https://edgebuildings.com/wp-content/uploads/2024/11/Part-5-User-Guide-Material-Measures-Rev-1.pdf,Read
+EDGE certification levels,https://edgebuildings.com/certify/certification/,Read (via fetch)
+CII GreenPro product directory (live),https://ciigreenpro.com/ecolabelled-products/get-filtered-products,"Product list (11,007 names) and detail pages are reachable; the detail page needs the category, company and product slugs plus the base64 product id, so it cannot be fetched by id alone"
+CII GreenPro Directory 2024,https://ciigreenpro.com/user-assets/img/uploads/pdfs/GreenPro%20Directory%20-2024.pdf,"Read. Lists companies by category with contacts, not product certificates. Its copyright page limits use to individual use and bars display on a website, so the extract is kept in local_only/ and not committed"
+GRIHA Product Catalogue,https://grihaindia.org/product-catalogue,Read (landing page)
+SCAQMD Rule 1113 Table of Standards,https://www.aqmd.gov/docs/default-source/planning/architectural-coatings/tableofstandards.pdf,Read in full; current limits added
+SCAQMD Rule 1168 (amended 4 Nov 2022),https://www.aqmd.gov/docs/default-source/rule-book/reg-xi/rule-1168.pdf,Read; Table 1 limits added
+GHG Protocol GWP values v2.0 (Aug 2024),https://ghgprotocol.org/sites/default/files/2024-08/Global-Warming-Potential-Values%20(August%202024).pdf,Bundled in this repository (src/data/packs)
+International EPD System - EPD Library (country = India),https://www.environdec.com/library?c=IN,457 India EPDs listed in folder 14 (metadata only; download each EPD PDF from the link)
+OneClickLCA help - LEED v4.1 BD+C MRc2 EPD credit,https://help.oneclicklca.com/en/articles/275688-leed-v4-1-bd-c-mrc2-building-product-disclosure-and-optimization-bdpo-epd-credit-international-north-america,EPD valuation (1.5 / 1); note on v4.1 internal-review wording
+LEEDuser - LEED v4.1 MRc2,https://leeduser.buildinggreen.com/credit/Hospitality-NC-v4.1/MRc2,EPD credit valuation
+Glass Magazine - Deciphering LEED credits: EPDs,https://glassmagazine.com/blog/2022/deciphering-leed-credits-environmental-product-declarations,Industry-wide vs product-specific valuation
+HPDC - LEED v4.1 and HPDs,https://hpdc.freshdesk.com/support/solutions/articles/8000079154,HPD 1.5x for third-party verification; v1.0 expired
+Green Badger - LEED Guide to EPD and MIR Options 1-2,https://getgreenbadger.com/wp-content/uploads/2024/04/LEED-Guide-to-EPD-and-MIR-Options-1-2.pdf,Product-count thresholds

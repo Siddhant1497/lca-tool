@@ -1,0 +1,15 @@
+﻿Registry,URL,What it holds,Machine-readable?,Used in this build
+"International EPD System (EPD-IES, Sweden)",https://www.environdec.com/library,Largest set of India EPDs (filter country = India),Public search pages; scraped by tools/epd_library.py,Yes - 457 India EPDs
+"IBU (Institut Bauen und Umwelt, Germany)",https://ibu-epd.com/en/published-epds/,European building-product EPDs; some multinational brands sold in India,Search page (JavaScript),Lookup source only
+UL Environment / UL SPOT,https://spot.ul.com,"UL EPDs, GREENGUARD, ECOLOGO",Blocks automated access,Lookup source only
+ASTM International EPD programme,https://www.astm.org/products-services/certification/environmental-product-declarations.html,North American EPDs,Blocks automated access,Lookup source only
+NSF Sustainability EPDs,https://info.nsf.org/Certified/Sustain/,EPDs and sustainability certifications,Public listing,Lookup source only
+SCS Global Services,https://www.scsglobalservices.com/certified-green-products-guide,"EPDs, Indoor Advantage, recycled content certification",Search page,Lookup source only
+Smart EPD,https://www.smartepd.com,"Digital EPDs, growing India content",Not reachable from this build,Lookup source only
+EC3 (Building Transparency),https://buildingtransparency.org/ec3,Aggregates EPDs from many programmes incl. EPD-IES; embodied-carbon comparison,Free account + API key needed,Recommended for embodied-carbon comparison
+ECO Platform,https://www.eco-platform.org,Umbrella of European programme operators; ECO Portal data,Not reachable from this build,Lookup source only
+HPD Public Repository,https://hpdrepository.hpd-collaborative.org,Health Product Declarations,SharePoint search; no anonymous query API,Lookup source only
+Declare (ILFI),https://declare.living-future.org,Declare ingredient labels,Search page (JavaScript),Lookup source only
+Cradle to Cradle Certified registry,https://c2ccertified.org/certified-products,C2C certificates,Search page (JavaScript),Lookup source only
+FSC certificate database,https://info.fsc.org,FSC CoC / FM certificates by code,Search page,Lookup source only
+mindful MATERIALS,https://www.mindfulmaterials.com,Free product library aggregating EPD/HPD/Declare/C2C,Search page,Lookup source only

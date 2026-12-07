@@ -1,0 +1,58 @@
+name: Material certificate expiry check
+
+# Monthly: refresh the India EPD list, recheck expired / expiring EPDs and GreenPro leads on the live registries,
+# rebuild the workbook, and commit the results with a change log (material-database/validity_check_log.csv).
+# Can also be run by hand from the Actions tab (Run workflow).
+on:
+  schedule:
+    - cron: "17 3 1 * *"   # 03:17 UTC (08:47 IST) on the 1st of every month
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: certificate-expiry-check
+  cancel-in-progress: false
+
+jobs:
+  recheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install openpyxl python-docx
+
+      - name: Refresh India EPD list (International EPD System)
+        run: python3 material-database/tools/epd_library.py --country IN --out material-database/14_EPD_and_Product_Disclosures/epd_india_international_epd_system.csv
+
+      - name: Recheck expired and expiring certificates
+        run: python3 material-database/tools/recheck_validity.py --warn-days 90 | tee recheck_summary.txt
+
+      - name: Rebuild workbook
+        run: python3 material-database/build_database.py
+
+      - name: Commit changes
+        run: |
+          git config user.name "certificate-expiry-check"
+          git config user.email "actions@users.noreply.github.com"
+          git add material-database
+          if git diff --cached --quiet; then
+            echo "No validity changes this month."
+          else
+            git commit -m "Monthly certificate expiry check $(date -u +%Y-%m-%d)" -m "$(cat recheck_summary.txt)"
+            git push
+          fi
+
+      - name: Summary
+        run: |
+          echo "## Certificate expiry check" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          cat recheck_summary.txt >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
